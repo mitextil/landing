@@ -169,7 +169,7 @@ const celular = ({ id, vistas, hojas = [], f = '0.62', fd = '0.78' }) => `
   ${vistas.join('')}
   ${barra()}
   <div class="velo"></div>${hojas.join('')}
-  <div class="aviso"></div><div class="dedo"></div><div class="home"></div>
+  <div class="aviso"></div><div class="foco"></div><div class="dedo"></div><div class="home"></div>
 </div></div></div>`
 
 // ── Las demos: qué se ve en el celular y los 3 pasos que lo cuentan ──
@@ -362,11 +362,20 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 .dedo{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:rgba(255,255,255,.38);border:2.5px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.12);z-index:28;opacity:0;transform:translate(150px,560px);transition:transform .75s var(--curva),opacity .3s;pointer-events:none}
 .dedo::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid rgba(255,255,255,.9);opacity:0}
 .dedo.toca::after{animation:onda .5s ease-out}
-.globo{position:absolute;left:0;top:0;z-index:5;display:flex;align-items:center;gap:10px;max-width:min(330px,calc(100vw - 16px));padding:9px 15px 9px 9px;border-radius:16px;background:#1b1e29;color:#fff;text-align:left;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 36px -12px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:transform .75s var(--curva),opacity .3s}
-.globo.on{opacity:1}
-.globo .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:800;font-size:14px;color:#fff;background:var(--c)}
-.globo>span:last-child{min-width:0}.globo b{display:block;font-size:15px;line-height:1.2}.globo small{display:block;font-size:13px;line-height:1.3;color:rgba(255,255,255,.68)}
-.globo::after{content:"";position:absolute;left:var(--ax,50%);width:14px;height:14px;margin-left:-7px;background:#1b1e29;border-radius:3px;transform:rotate(45deg)}
+/* la instrucción: el resto se difumina y queda nítido solo lo que se toca; el globo sale al lado, sin taparlo */
+@property --fx{syntax:'<length>';inherits:false;initial-value:150px}
+@property --fy{syntax:'<length>';inherits:false;initial-value:560px}
+@property --fw{syntax:'<length>';inherits:false;initial-value:40px}
+@property --fh{syntax:'<length>';inherits:false;initial-value:40px}
+.foco{position:absolute;inset:0;z-index:22;pointer-events:none;background:rgba(8,10,16,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;
+  -webkit-mask:radial-gradient(var(--fw) var(--fh) at var(--fx) var(--fy),transparent 88%,#000 100%);mask:radial-gradient(var(--fw) var(--fh) at var(--fx) var(--fy),transparent 88%,#000 100%);
+  transition:opacity .35s,--fx .7s var(--curva),--fy .7s var(--curva),--fw .7s var(--curva),--fh .7s var(--curva)}
+.foco.on{opacity:1}.foco.salta{transition:opacity .35s}
+.globo{position:absolute;left:0;top:0;z-index:5;max-width:min(300px,calc(100vw - 16px));padding:10px 16px;border-radius:14px;background:#1b1e29;color:#fff;text-align:left;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 36px -12px rgba(0,0,0,.6);opacity:0;scale:.92;pointer-events:none;transition:opacity .22s,scale .3s var(--curva)}
+.globo.arriba{transform-origin:var(--ax,50%) 100%}.globo.abajo{transform-origin:var(--ax,50%) 0}
+.globo.on{opacity:1;scale:1}
+.globo b{display:block;font-size:15px;line-height:1.25}
+.globo::after{content:"";position:absolute;left:var(--ax,50%);width:12px;height:12px;margin-left:-6px;background:#1b1e29;border-radius:2px;transform:rotate(45deg)}
 .globo.arriba::after{bottom:-5px}.globo.abajo::after{top:-5px}
 @keyframes onda{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(2.1)}}
 /* cómo se usa */
@@ -464,7 +473,7 @@ footer .logo{font-size:18px}
   .plan h3{font-size:17px}.plan .pr{font-size:24px}.plan .pr small{font-size:12.5px}.plan p{font-size:13.5px}.plan ul{font-size:13.5px;gap:4px}.plan li .ic{width:16px;height:16px}.plan .cta,.plan .sec{min-height:44px}
   .tp b{font-size:16px}.tp small{font-size:13.5px}.tp i{width:44px;height:44px;border-radius:14px}.tp i .ic,.tp i.gi .logo-g{width:22px;height:22px}.tp .nn{font-size:11.5px}
   .pasos b{font-size:15px}.pasos small{font-size:13px}
-  .globo b{font-size:14px}.globo small{font-size:12px}
+  .globo b{font-size:14px}
 }
 @media (max-height:700px){.precios .in{gap:12px}.plan p{display:none}.hl{font-size:14px}.pq{gap:5px}.cuenta .in{gap:12px}.tp{padding:12px 14px}.arr .in{gap:16px}.precios .k,.cuenta .k{display:none}.plan{padding:13px 16px}.plan ul{margin:4px 0 9px;gap:3px;font-size:14px}.plan .cta,.plan .sec{min-height:44px}.ancla{padding:10px 14px;gap:6px}.opq{height:34px}.cin{gap:8px;padding:10px 12px}.res{padding:12px 14px;gap:8px}.rh{padding-top:8px}.big{font-size:28px}}
 @media (min-width:640px){.tres-pasos{grid-template-columns:repeat(3,1fr)}.tp{flex-direction:column;text-align:center;padding:24px 18px}}
@@ -601,7 +610,7 @@ const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // el celular se achica según el alto de la pantalla
 // cada texto en una línea: si no entra, la letra se achica (hasta 60%)
-const UNA='h1 .ln,h2 .ln,.lead,.k,.tp b,.tp small,.pasos b,.pasos small,.plan p,.plan li,.plan h3,footer div,.hl,.opq,.lb,.ab span,.ab b,.plan .pr,.big,.hs,.globo b,.globo small';
+const UNA='h1 .ln,h2 .ln,.lead,.k,.tp b,.tp small,.pasos b,.pasos small,.plan p,.plan li,.plan h3,footer div,.hl,.opq,.lb,.ab span,.ab b,.plan .pr,.big,.hs,.globo b';
 function una(r=document){$$(UNA,r).forEach(e=>{if(!e.offsetParent)return;e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);const min=fs*.6;while(e.scrollWidth>e.clientWidth+1&&fs>min){fs-=.5;e.style.fontSize=fs+'px'}})}
 // el celular ocupa el lugar que queda en su tramo, dejando aire arriba y abajo
 function fit(){const d=innerWidth>=960;$$('.sl').forEach(sec=>{const cs=$$('.celw',sec);if(!cs.length)return;cs.forEach(c=>c.style.setProperty('--s','.5'));
@@ -618,20 +627,23 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 // ── el motor de las demos: un guion por celular, que se repite mientras se ve ──
 function motor(cel,guion,onPaso){
   const pant=cel.querySelector('.pant'),orig=pant.innerHTML;let tk={v:false};
-  // el globo con la instrucción del paso: afuera de la pantalla (no se achica con el celular) y siguiendo al dedo
+  // el globo: afuera de la pantalla (la letra no se achica con el celular), al lado de lo que se toca
   const celw=cel.parentNode,ol=celw.dataset.demo&&document.querySelector('.pasos[data-demo="'+celw.dataset.demo+'"]');
-  let g=null,pt={x:150,y:560};
+  let g=null;
   if(ol){g=document.createElement('div');g.className='globo';g.setAttribute('aria-hidden','true');g.style.setProperty('--c',ol.style.getPropertyValue('--c'));celw.appendChild(g)}
-  function ubicar(){if(!g)return;const s=cel.getBoundingClientRect().width/320||1,cw=celw.getBoundingClientRect();
-    const fx=(10+pt.x)*s,fy=(10+pt.y)*s,bw=g.offsetWidth,bh=g.offsetHeight,sep=18*s+14;
-    let top=fy-sep-bh,arriba=true;if(top<50*s){top=fy+sep;arriba=false}
-    const left=Math.max(8,Math.min(innerWidth-8-bw,cw.left+fx-bw/2))-cw.left;
+  function ubicar(el){const cw=celw.getBoundingClientRect(),cr=cel.getBoundingClientRect(),r=el.getBoundingClientRect(),s=cr.width/320||1;
+    const bw=g.offsetWidth,bh=g.offsetHeight,sep=12,techo=cr.top+56*s;
+    let top=r.top-sep-bh,arriba=true;if(top<techo){top=r.bottom+sep;arriba=false}
+    const cx=r.left+r.width/2,left=Math.max(8,Math.min(innerWidth-8-bw,cx-bw/2));
     g.classList.toggle('arriba',arriba);g.classList.toggle('abajo',!arriba);
-    g.style.setProperty('--ax',Math.max(18,Math.min(bw-18,fx-left)).toFixed(1)+'px');
-    g.style.transform='translate('+left.toFixed(1)+'px,'+top.toFixed(1)+'px)'}
-  function globo(i){if(!g)return;const li=ol.querySelectorAll('li')[i];if(!li)return;
-    g.innerHTML='<span class="n">'+(i+1)+'</span><span><b>'+li.querySelector('b').textContent+'</b><small>'+li.querySelector('small').textContent+'</small></span>';
-    una(g);if(g.classList.contains('on'))ubicar();else{g.style.transition='none';ubicar();void g.offsetWidth;g.style.transition='';g.classList.add('on')}}
+    g.style.setProperty('--ax',Math.max(16,Math.min(bw-16,cx-left)).toFixed(1)+'px');
+    g.style.left=(left-cw.left).toFixed(1)+'px';g.style.top=(top-cw.top).toFixed(1)+'px'}
+  function iluminar(el){const f=pant.querySelector('.foco');if(!f||!g)return;const r=el.getBoundingClientRect(),p=pant.getBoundingClientRect(),k=p.width/pant.offsetWidth||1;
+    const on=f.classList.contains('on');f.classList.toggle('salta',!on);
+    const v={fx:(r.left+r.width/2-p.left)/k,fy:(r.top+r.height/2-p.top)/k,fw:(r.width/k*.71+6)/.9,fh:(r.height/k*.71+6)/.9};
+    for(const n in v)f.style.setProperty('--'+n,v[n].toFixed(1)+'px');if(!on){void f.offsetWidth;f.classList.remove('salta')}f.classList.add('on')}
+  function decir(el,txt){if(!g)return;g.innerHTML='<b>'+txt+'</b>';una(g);ubicar(el);g.classList.add('on')}
+  function soltar(){g&&g.classList.remove('on');const f=pant.querySelector('.foco');f&&f.classList.remove('on')}
   const esp=(ms,t)=>new Promise((ok,no)=>setTimeout(()=>t.v?ok():no('fin'),ms));
   function api(t){
     const q=s=>pant.querySelector(s);
@@ -641,31 +653,38 @@ function motor(cel,guion,onPaso){
       abrir(s){q(s).classList.add('on');q('.velo').classList.add('on')},
       cerrar(s){q(s).classList.remove('on');if(!q('.hj.on'))q('.velo').classList.remove('on')},
       mostrar(s){const e=q(s);e.classList.remove('oculto');e.classList.add('entra')},
-      paso(i){globo(i);onPaso&&onPaso(i)},
-      aviso(txt){const a=q('.aviso');a.textContent=txt;setTimeout(()=>a.classList.add('on'),q('.hj.on')?0:380);setTimeout(()=>a.classList.remove('on'),2600)},
-      async tap(s){const el=q(s),d=q('.dedo');const r=el.getBoundingClientRect(),p=pant.getBoundingClientRect(),k=p.width/pant.offsetWidth||1;
-        pt={x:(r.left+r.width/2-p.left)/k,y:(r.top+r.height/2-p.top)/k};d.style.opacity=1;d.style.transform='translate('+pt.x.toFixed(1)+'px,'+pt.y.toFixed(1)+'px)';ubicar();
-        await x.esp(780);d.classList.remove('toca');void d.offsetWidth;d.classList.add('toca');el.classList.add('apretado');await x.esp(220);el.classList.remove('apretado');await x.esp(180)},
+      paso(i){onPaso&&onPaso(i)},
+      soltar,
+      aviso(txt){soltar();const a=q('.aviso');a.textContent=txt;setTimeout(()=>a.classList.add('on'),q('.hj.on')?0:380);setTimeout(()=>a.classList.remove('on'),2600)},
+      // el dedo va hasta s; con txt, antes se ilumina y se explica (y se suelta después, salvo queda)
+      async ir(s,txt){const el=q(s),d=q('.dedo');g&&g.classList.remove('on');const r=el.getBoundingClientRect(),p=pant.getBoundingClientRect(),k=p.width/pant.offsetWidth||1;
+        if(txt)iluminar(el);else soltar();
+        d.style.opacity=1;d.style.transform='translate('+((r.left+r.width/2-p.left)/k).toFixed(1)+'px,'+((r.top+r.height/2-p.top)/k).toFixed(1)+'px)';
+        await x.esp(760);if(txt&&g){decir(el,txt);await x.esp(1100)}return el},
+      async mirar(s,txt){await x.ir(s,txt)},
+      async tap(s,txt,queda){const el=await x.ir(s,txt),d=q('.dedo');
+        d.classList.remove('toca');void d.offsetWidth;d.classList.add('toca');el.classList.add('apretado');await x.esp(220);el.classList.remove('apretado');
+        if(!queda){g&&g.classList.remove('on');await x.esp(120);soltar()}await x.esp(160)},
       async escribir(s,txt,ms=95){const el=q(s);el.classList.add('escribe');el.textContent='';for(const ch of txt){el.textContent+=ch;await x.esp(ms)}await x.esp(250);el.classList.remove('escribe')},
     };return x}
   return{
-    start(){if(tk.v)return;tk={v:true};const t=tk;(async()=>{while(t.v){pant.innerHTML=orig;pt={x:150,y:560};g&&g.classList.remove('on');const x=api(t);try{await guion(x);await x.esp(2400)}catch(e){if(e!=='fin')console.error('demo',e);return}}})()},
+    start(){if(tk.v)return;tk={v:true};const t=tk;(async()=>{while(t.v){pant.innerHTML=orig;g&&g.classList.remove('on');const x=api(t);try{await guion(x);await x.esp(2400)}catch(e){if(e!=='fin')console.error('demo',e);return}}})()},
     stop(){tk.v=false;pant.innerHTML=orig;g&&g.classList.remove('on');const v=pant.querySelector('.vista');if(v){v.classList.add('on');pant.dataset.m=v.dataset.m}},
   }
 }
 
 const GUION={
   hero:async x=>{x.ver('hoy');await x.esp(2600);await x.tap('.cf-ent');x.ver('ventas');await x.esp(2400);await x.tap('.b-masmenu');x.ver('stock');await x.esp(2400);await x.tap('.b-caja');x.ver('caja');await x.esp(2400);await x.tap('.b-hoy')},
-  pedido:async x=>{x.ver('hoy');x.paso(0);await x.esp(900);await x.tap('.b-mas .masb');x.abrir('.s-menu');await x.esp(650);await x.tap('.op-ped');x.cerrar('.s-menu');x.abrir('.s-ped');x.paso(1);await x.esp(650);
-    await x.tap('.f-cli');await x.escribir('.f-cli','Moda Sur');await x.tap('.mas-prenda');x.mostrar('.s-ped .renglon');await x.esp(350);await x.tap('.s-ped .cant');await x.escribir('.s-ped .cant','10',160);x.mostrar('.total');
-    x.paso(2);await x.esp(500);await x.tap('.s-ped .guardar');x.cerrar('.s-ped');x.ver('ventas');await x.esp(350);x.mostrar('.vista[data-v=ventas] .nuevo');x.aviso('Pedido de Moda Sur anotado');await x.esp(1800)},
-  contar:async x=>{x.ver('stock');x.paso(0);await x.esp(900);await x.tap('.at-contar');x.abrir('.s-contar');x.paso(1);await x.esp(700);await x.tap('.t-buzo');x.q('.s-contar').classList.add('paso2');x.paso(2);await x.esp(500);
-    for(const [c,n] of [['.c-m','12'],['.c-l','8'],['.c-xl','5']]){await x.tap(c);x.q(c).classList.add('cambio');await x.escribir(c+' b',n,170)}
-    await x.esp(300);await x.tap('.s-contar .guardar');x.cerrar('.s-contar');const nb=x.q('.f-buzo .nb');nb.textContent='12';nb.parentNode.classList.remove('rojo');x.q('.f-buzo').style.setProperty('--f','var(--borde)');x.q('.f-buzo .chip').className='chip verde';x.q('.f-buzo .chip').textContent='Hay';x.aviso('Buzo canguro: hay 25');await x.esp(1800)},
-  taller:async x=>{x.ver('ventas');x.paso(0);await x.esp(900);await x.tap('.f-moda');x.abrir('.s-ficha');await x.esp(700);x.paso(1);await x.tap('.s-ficha .mandar');x.cerrar('.s-ficha');x.abrir('.s-mandar');await x.esp(900);await x.tap('.s-mandar .mandar');x.cerrar('.s-mandar');
-    x.ver('taller');await x.esp(300);x.mostrar('.vista[data-v=taller] .nuevo');x.aviso('Moda Sur: va para el taller');x.paso(2);await x.esp(1800);await x.tap('.vista[data-v=taller] .nuevo .red');x.q('.vista[data-v=taller] .nuevo').classList.add('lista');x.aviso('Lista · Moda Sur pasó a Entregar');await x.esp(1800)},
-  cobrar:async x=>{x.ver('entregar');x.paso(0);await x.esp(900);await x.tap('.f-moda');x.abrir('.s-ficha');await x.esp(700);await x.tap('.s-ficha .cobrar');x.cerrar('.s-ficha');x.abrir('.s-cobrar');x.paso(1);await x.esp(650);
-    await x.escribir('.monto b','195.000',120);await x.tap('.fo.ef');x.q('.fo.ef').classList.add('on');x.paso(2);await x.esp(400);await x.tap('.s-cobrar .guardar');x.cerrar('.s-cobrar');x.ver('caja');await x.esp(350);x.mostrar('.vista[data-v=caja] .nuevo');x.q('.sb').textContent='$380.000';x.aviso('Entró $195.000 de Moda Sur');await x.esp(1800)},
+  pedido:async x=>{x.ver('hoy');x.paso(0);await x.esp(700);await x.tap('.b-mas .masb','Tocá +');x.abrir('.s-menu');await x.esp(650);await x.tap('.op-ped','Elegí Pedido');x.cerrar('.s-menu');x.abrir('.s-ped');x.paso(1);await x.esp(650);
+    await x.tap('.f-cli','Escribí el cliente',true);await x.escribir('.f-cli','Moda Sur');await x.tap('.mas-prenda','Sumá la prenda');x.mostrar('.s-ped .renglon');await x.esp(450);await x.tap('.s-ped .cant','Poné cuántas',true);await x.escribir('.s-ped .cant','10',160);x.soltar();x.mostrar('.total');
+    x.paso(2);await x.esp(500);await x.tap('.s-ped .guardar','Guardá');x.cerrar('.s-ped');x.ver('ventas');await x.esp(350);x.mostrar('.vista[data-v=ventas] .nuevo');x.aviso('Pedido de Moda Sur anotado');await x.esp(1800)},
+  contar:async x=>{x.ver('stock');x.paso(0);await x.esp(700);await x.tap('.at-contar','Tocá Contar');x.abrir('.s-contar');x.paso(1);await x.esp(700);await x.tap('.t-buzo','Elegí la prenda');x.q('.s-contar').classList.add('paso2');x.paso(2);await x.esp(550);
+    for(const [c,n,t] of [['.c-m','12','¿Cuántas del M?'],['.c-l','8','Ahora el L'],['.c-xl','5','Y el XL']]){await x.tap(c,t,true);x.q(c).classList.add('cambio');await x.escribir(c+' b',n,170)}
+    x.soltar();await x.esp(300);await x.tap('.s-contar .guardar','Guardá');x.cerrar('.s-contar');const nb=x.q('.f-buzo .nb');nb.textContent='12';nb.parentNode.classList.remove('rojo');x.q('.f-buzo').style.setProperty('--f','var(--borde)');x.q('.f-buzo .chip').className='chip verde';x.q('.f-buzo .chip').textContent='Hay';x.aviso('Buzo canguro: hay 25');await x.esp(1800)},
+  taller:async x=>{x.ver('ventas');x.paso(0);await x.esp(700);await x.tap('.f-moda','Abrí el pedido');x.abrir('.s-ficha');await x.esp(700);x.paso(1);await x.tap('.s-ficha .mandar','Tocá Mandar');x.cerrar('.s-ficha');x.abrir('.s-mandar');await x.esp(800);await x.tap('.s-mandar .mandar','Confirmá');x.cerrar('.s-mandar');
+    x.ver('taller');await x.esp(300);x.mostrar('.vista[data-v=taller] .nuevo');x.aviso('Moda Sur: va para el taller');x.paso(2);await x.esp(1800);await x.tap('.vista[data-v=taller] .nuevo .red','Cuando vuelve, Listo');x.q('.vista[data-v=taller] .nuevo').classList.add('lista');x.aviso('Lista · Moda Sur pasó a Entregar');await x.esp(1800)},
+  cobrar:async x=>{x.ver('entregar');x.paso(0);await x.esp(700);await x.tap('.f-moda','Abrí el pedido');x.abrir('.s-ficha');await x.esp(700);await x.tap('.s-ficha .cobrar','Tocá Cobrar');x.cerrar('.s-ficha');x.abrir('.s-cobrar');x.paso(1);await x.esp(650);
+    await x.mirar('.monto','Poné cuánto te dio');await x.escribir('.monto b','195.000',120);await x.tap('.fo.ef','¿Efectivo o transferencia?');x.q('.fo.ef').classList.add('on');x.paso(2);await x.esp(400);await x.tap('.s-cobrar .guardar','Guardá');x.cerrar('.s-cobrar');x.ver('caja');await x.esp(350);x.mostrar('.vista[data-v=caja] .nuevo');x.q('.sb').textContent='$380.000';x.aviso('Entró $195.000 de Moda Sur');await x.esp(1800)},
 };
 
 // ── la calculadora: pedidos por semana × lo que vale un pedido, y cuántos son ──

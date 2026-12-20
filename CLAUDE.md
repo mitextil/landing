@@ -14,8 +14,10 @@
   nuevo puede no entrar, sumarlo a `UNA` y al chequeo de `capturas.mjs`.
 - El celular muestra la app de verdad (mismos colores por sección que `app.mitextil.com`). Si la app cambia una
   pantalla que sale en una demo, actualizar acá su copia (`V` y `H` en build.mjs).
-- **La instrucción de cada paso va en un globo que sigue al dedo** (`.globo`, lo arma `motor()` a partir de la lista
-  `.pasos`): no se pone abajo del celular. En celular la lista se esconde; en la compu queda al costado.
+- **Cada toque de una demo lleva su texto**: `x.tap(sel, 'Tocá +')` ilumina lo que se toca (`.foco` difumina el resto),
+  saca el globo al lado sin taparlo y lo suelta después del toque; `x.tap(sel, txt, true)` lo deja (para escribir) y
+  `x.mirar` apunta sin tocar. El texto va con el toque que corresponde, nunca adelantado. En celular la lista `.pasos`
+  se esconde; en la compu queda al costado.
 - En celular la letra va más chica (bloque `@media (max-width:959px)` "minimalista"): no agrandarla.
 - **`demo.html`** es una demo sola (`#pedido`, `#contar`, `#taller`, `#cobrar`) que la app muestra en "Así se hace".
   `build.mjs` la copia también a `../mitextil/public/demo.html`: si cambia una demo, hay que subir también la app.

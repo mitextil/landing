@@ -12,7 +12,7 @@ for (const [w, h] of [[360, 800], [1366, 720]]) {
   for (const [k, txt] of Object.entries(FIN)) {
     await p.click(`.pe[data-demo="${k}"]`)
     const t0 = Date.now(); let ok = false
-    while (Date.now() - t0 < 32000) { if (await p.locator(`#cel-${k} .aviso.on`).filter({ hasText: txt }).count()) { ok = true; break } await p.waitForTimeout(250) }
+    while (Date.now() - t0 < 40000) { if (await p.locator(`#cel-${k} .aviso.on`).filter({ hasText: txt }).count()) { ok = true; break } await p.waitForTimeout(250) }
     await p.screenshot({ path: `shots/demo-${k}-${w}.png` })
     console.log(ok ? 'OK  ' : 'FALLA', w, k, ok ? `${((Date.now() - t0) / 1000).toFixed(1)} s` : '')
   }
