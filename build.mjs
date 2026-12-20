@@ -32,8 +32,22 @@ const P = {
   google: [],
 }
 const ic = (n, c = 'ic') => `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n].map(d => `<path d="${d}"/>`).join('')}</svg>`
-// La prenda dibujada como en la app: la remera pintada de su color.
-const remera = (color, talle = '') => `<span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l6 2v5h-3v8a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-8h-3v-5l6 -2a3 3 0 0 0 6 0" fill="${color}" stroke="${color === '#f4f2ec' ? '#b9b6ad' : color}" stroke-width="1.4" stroke-linejoin="round"/></svg>${talle ? `<em>${talle}</em>` : ''}</span>`
+// La prenda dibujada como en la app (src/components/base.jsx, FORMAS): buzo con capucha, pantalón o remera,
+// pintada de su color. Si cambia una forma allá, se copia acá.
+const FORMAS = {
+  remera: { cuerpo: ['M8 3 L4 5.5 L2 9.5 L5 11 L6 9.8 V21 H18 V9.8 L19 11 L22 9.5 L20 5.5 L16 3 C15.3 4.6 13.8 5.5 12 5.5 C10.2 5.5 8.7 4.6 8 3 Z'], detalle: [] },
+  buzo: {
+    cuerpo: ['M9 5.5 L5 7 L3 11 L2.5 19.5 H5 L6 12.5 V21.5 H18 V12.5 L19 19.5 H21.5 L21 11 L19 7 L15 5.5 Z',
+      'M8.5 7 C8 4 9.6 2 12 2 C14.4 2 16 4 15.5 7 C14.5 8.4 13.3 9 12 9 C10.7 9 9.5 8.4 8.5 7 Z'],
+    detalle: ['M10 6.4 C10.5 7.3 11.2 7.7 12 7.7 C12.8 7.7 13.5 7.3 14 6.4', 'M8.5 15.5 H15.5 L16.5 19 H7.5 Z', 'M6 20 H18', 'M10.6 9 V11.5', 'M13.4 9 V11.5'],
+  },
+  pantalon: {
+    cuerpo: ['M6 2.5 H18 L19 20 L18.6 21.5 H13.4 L13 20 L12 9.5 L11 20 L10.6 21.5 H5.4 L5 20 Z'],
+    detalle: ['M6 5 H18', 'M5.2 19.6 H10.8', 'M13.2 19.6 H18.8', 'M11 5 L10.6 7.4', 'M13 5 L13.4 7.4'],
+  },
+}
+const remera = (color, talle = '', forma = 'remera') => { const fm = FORMAS[forma], claro = color === BLANCO
+  return `<span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true" fill="${color}" stroke-linejoin="round" stroke-linecap="round">${fm.cuerpo.map(d => `<path d="${d}" stroke="${claro ? 'rgba(28,28,30,.4)' : 'rgba(0,0,0,.18)'}" stroke-width="1"/>`).join('')}${fm.detalle.map(d => `<path d="${d}" fill="none" stroke="${claro ? 'rgba(28,28,30,.35)' : 'rgba(255,255,255,.38)'}" stroke-width="1"/>`).join('')}</svg>${talle ? `<em>${talle}</em>` : ''}</span>` }
 const NEGRO = '#22242b', AZUL = '#2f5fb3', BLANCO = '#f4f2ec', BORDO = '#7d2331'
 
 // Logos oficiales: el de Google en lo que dice "con Google", el de WhatsApp en "Hablar por WhatsApp".
@@ -101,8 +115,8 @@ const V = {
     ${tabs([['Qué hay', 8, 1, 'stock'], ['Productos', 3, 0, 'stock'], ['Saldos', 0, 0, 'stock']])}
     <div class="hoja">
       <div class="busca"><span class="bx">${ic('buscar')}</span><span class="rep">${ic('alerta')}Para reponer 2</span></div>
-      ${fila({ cls: 'f-buzo', franja: 'sem-rojo', izq: remera(NEGRO, 'M'), nombre: 'Buzo canguro friza', chip: 'Falta', cuando: 'Negro · M · Taller', cuandoT: 'suave', accion: '' }).replace('</div></div>', `</div><span class="num rojo"><b class="nb">0</b><small>quedan</small></span></div>`)}
-      ${fila({ franja: 'sem-amar', izq: remera(AZUL, 'L'), nombre: 'Campera rompeviento', chip: 'Poco', chipT: 'ambar', cuando: 'Azul · L · Taller', cuandoT: 'suave' }).replace('</div></div>', `</div><span class="num"><b>3</b><small>quedan</small></span></div>`)}
+      ${fila({ cls: 'f-buzo', franja: 'sem-rojo', izq: remera(NEGRO, 'M', 'buzo'), nombre: 'Buzo canguro friza', chip: 'Falta', cuando: 'Negro · M · Taller', cuandoT: 'suave', accion: '' }).replace('</div></div>', `</div><span class="num rojo"><b class="nb">0</b><small>quedan</small></span></div>`)}
+      ${fila({ franja: 'sem-amar', izq: remera(AZUL, 'L', 'buzo'), nombre: 'Campera rompeviento', chip: 'Poco', chipT: 'ambar', cuando: 'Azul · L · Taller', cuandoT: 'suave' }).replace('</div></div>', `</div><span class="num"><b>3</b><small>quedan</small></span></div>`)}
       ${fila({ franja: 'borde', izq: remera(BLANCO, 'S'), nombre: 'Remera oversize', chip: 'Hay', chipT: 'verde', cuando: 'Blanco · S · Local', cuandoT: 'suave' }).replace('</div></div>', `</div><span class="num"><b>24</b><small>quedan</small></span></div>`)}
       <div class="atajos"><span class="at at-contar"><i>${ic('contar')}</i>Contar</span><span class="at"><i>${ic('mas')}</i>Producto</span><span class="at"><i>${ic('caja2')}</i>Lugar</span></div>
     </div></div>`,
@@ -134,28 +148,28 @@ const H = {
   pedido: () => `<div class="hj s-ped"><p class="ht">Pedido nuevo<i class="cx">${ic('x')}</i></p>
     <small class="lb">¿Quién?</small><span class="campo f-cli" data-ph="Nombre del cliente"></span>
     <small class="lb">¿Qué lleva?</small>
-    <div class="renglon oculto">${remera(NEGRO, 'M')}<b>Buzo canguro · Negro M</b><span class="cant"></span></div>
+    <div class="renglon oculto">${remera(NEGRO, 'M', 'buzo')}<b>Buzo canguro · Negro M</b><span class="cant"></span></div>
     <span class="mas-prenda">${ic('mas')}Prenda</span>
     <div class="total oculto"><small>Total</small><b>$195.000</b></div>
     <span class="bt guardar" style="--c:var(--ventas)">${ic('check')}Guardar</span></div>`,
   contar: () => `<div class="hj s-contar"><p class="ht">Contar lo que hay<i class="cx">${ic('x')}</i></p>
     <div class="c1"><small class="lb">¿Qué prenda contás?</small><div class="tiles">
-      <span class="tl t-buzo">${remera(NEGRO)}<span><b>Buzo</b><small>Había 31</small></span></span>
-      <span class="tl">${remera(AZUL)}<span><b>Campera</b><small>Había 36</small></span></span>
+      <span class="tl t-buzo">${remera(NEGRO, '', 'buzo')}<span><b>Buzo</b><small>Había 31</small></span></span>
+      <span class="tl">${remera(AZUL, '', 'buzo')}<span><b>Campera</b><small>Había 36</small></span></span>
       <span class="tl">${remera(BLANCO)}<span><b>Remera</b><small>Había 20</small></span></span>
       <span class="tl nueva">${ic('mas')}Prenda nueva</span></div></div>
-    <div class="c2"><div class="cp">${remera(NEGRO)}<span><b>Buzo canguro friza</b><small>Negro</small></span></div>
+    <div class="c2"><div class="cp">${remera(NEGRO, '', 'buzo')}<span><b>Buzo canguro friza</b><small>Negro</small></span></div>
       <div class="talles"><span class="tc c-m"><small>M</small><b>0</b></span><span class="tc c-l"><small>L</small><b>4</b></span><span class="tc c-xl"><small>XL</small><b>2</b></span></div>
       <span class="bt guardar" style="--c:var(--stock)">${ic('check')}Guardar</span></div></div>`,
   ficha: (modo) => `<div class="hj s-ficha"><p class="ht">Moda Sur<i class="cx">${ic('x')}</i></p>
     <div class="tres"><span><small>Total</small><b>$195.000</b></span><span class="vd"><small>Cobrado</small><b>$0</b></span><span class="rj"><small>Debe</small><b>$195.000</b></span></div>
-    <div class="renglon">${remera(NEGRO)}<b><em>10</em> Buzo canguro Negro</b><small>$195.000</small></div>
+    <div class="renglon">${remera(NEGRO, '', 'buzo')}<b><em>10</em> Buzo canguro Negro</b><small>$195.000</small></div>
     ${modo === 'fabricar' ? `<span class="bt mandar" style="--c:var(--taller)">${ic('maquina')}Mandar al taller</span>` : ''}
     <div class="dos"><span class="bt cobrar" style="--c:var(--caja)">${ic('caja')}Cobrar</span><span class="bt claro">${ic('lapiz')}Editar</span></div></div>`,
   mandar: () => `<div class="hj s-mandar"><p class="ht">Mandar al taller<i class="cx">${ic('x')}</i></p>
     <div class="espara"><i>${ic('ventas')}</i><span><small>Es para</small><b>Moda Sur</b></span></div>
     <small class="lb">¿Qué y cuántas?</small>
-    <div class="renglon">${remera(NEGRO, 'M')}<b>Buzo canguro · Negro M</b><span class="cant">10</span></div>
+    <div class="renglon">${remera(NEGRO, 'M', 'buzo')}<b>Buzo canguro · Negro M</b><span class="cant">10</span></div>
     <span class="bt mandar" style="--c:var(--taller)">${ic('maquina')}Mandar</span></div>`,
   cobrar: () => `<div class="hj s-cobrar"><p class="ht">Cobrar a Moda Sur<i class="cx">${ic('x')}</i></p>
     <small class="lb">¿Cuánto te dio?</small><div class="monto">$<b></b></div>
@@ -368,19 +382,19 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 @property --fy{syntax:'<length>';inherits:false;initial-value:560px}
 @property --fw{syntax:'<length>';inherits:false;initial-value:40px}
 @property --fh{syntax:'<length>';inherits:false;initial-value:40px}
-.foco{position:absolute;inset:0;z-index:22;pointer-events:none;background:rgba(8,10,16,.46);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;
+.foco{position:absolute;inset:0;z-index:22;pointer-events:none;background:rgba(8,10,16,.2);-webkit-backdrop-filter:blur(1.2px);backdrop-filter:blur(1.2px);opacity:0;
   -webkit-mask:radial-gradient(var(--fw) var(--fh) at var(--fx) var(--fy),transparent 88%,#000 100%);mask:radial-gradient(var(--fw) var(--fh) at var(--fx) var(--fy),transparent 88%,#000 100%);
   transition:opacity .35s,--fx .7s var(--curva),--fy .7s var(--curva),--fw .7s var(--curva),--fh .7s var(--curva)}
 .foco.on{opacity:1}.foco.salta{transition:opacity .35s}
-.globo{position:absolute;left:0;top:0;z-index:5;max-width:min(300px,calc(100vw - 16px));padding:10px 16px;border-radius:14px;background:#1b1e29;color:#fff;text-align:left;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 36px -12px rgba(0,0,0,.6);opacity:0;scale:.92;pointer-events:none;transition:opacity .22s,scale .3s var(--curva)}
+.globo{position:absolute;left:0;top:0;z-index:5;max-width:min(280px,calc(100vw - 16px));padding:7px 12px;border-radius:12px;background:#1b1e29;color:#fff;text-align:left;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 10px 22px -10px rgba(0,0,0,.45);opacity:0;scale:.92;pointer-events:none;transition:opacity .22s,scale .3s var(--curva)}
 .globo.arriba{transform-origin:var(--ax,50%) 100%}.globo.abajo{transform-origin:var(--ax,50%) 0}
 .globo.on{opacity:1;scale:1}
-.globo b{display:block;font-size:15px;line-height:1.25}
-.globo::after{content:"";position:absolute;left:var(--ax,50%);width:12px;height:12px;margin-left:-6px;background:#1b1e29;border-radius:2px;transform:rotate(45deg)}
+.globo b{display:block;font-size:13.5px;font-weight:700;line-height:1.25}
+.globo::after{content:"";position:absolute;left:var(--ax,50%);width:10px;height:10px;margin-left:-5px;background:#1b1e29;border-radius:2px;transform:rotate(45deg)}
 .globo.arriba::after{bottom:-5px}.globo.abajo::after{top:-5px}
 @keyframes onda{from{opacity:1;transform:scale(.6)}to{opacity:0;transform:scale(2.1)}}
 /* cómo se usa */
-.como{background:var(--fondo)}
+.como{background:color-mix(in srgb,var(--cc,var(--ventas)) 14%,#fff);transition:background-color .6s}
 .como .in{display:grid;gap:14px;justify-items:center}
 .como .cab2{text-align:center}
 .pest{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:440px}
@@ -402,22 +416,22 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 /* en el celular la instrucción la lleva el globo; la lista queda solo en la compu (o si no hay movimiento) */
 @media (max-width:959px) and (prefers-reduced-motion:no-preference){.grupo-pasos.on{display:none}}
 /* arrancar */
-.arr{background:#fff}
+.arr{background:color-mix(in srgb,var(--stock) 13%,#fff)}.arr .k{color:var(--stock)}
 .arr .in{display:grid;gap:26px;justify-items:center;text-align:center}
 .tres-pasos{display:grid;gap:12px;width:100%;max-width:980px}
-.tp{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:var(--fondo);text-align:left}
+.tp{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent),0 12px 26px -18px var(--c);text-align:left}
 .tp i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none;box-shadow:0 10px 22px -12px var(--c)}.tp i .ic{width:26px;height:26px}
 .tp b{display:block;font-size:18px}.tp small{display:block;color:var(--suave);font-size:15px;line-height:1.4}
 .tp .nn{font-size:13px;font-weight:800;color:var(--c);letter-spacing:.08em}
 /* calculadora */
-.cuenta{background:#fff}
+.cuenta{background:color-mix(in srgb,var(--ventas) 11%,#fff)}.cuenta .k{color:var(--ventas)}
 .cuenta .in{display:grid;gap:18px;justify-items:center;text-align:center}
 .calc{display:flex;flex-direction:column;gap:14px;width:100%;max-width:460px;text-align:left}
-.cin{display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:24px;background:var(--fondo)}
+.cin{display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--borde)}
 .pq{display:flex;flex-direction:column;gap:8px}
 .hl{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;white-space:nowrap}
 .hl i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);flex:none}.hl i .ic{width:16px;height:16px}
-.opc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:4px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--borde)}
+.opc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--c) 7%,#fff);box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 18%,transparent)}
 .opq{display:flex;align-items:center;justify-content:center;height:40px;padding:0 4px;border:0;border-radius:12px;background:transparent;box-shadow:none;font:700 14px 'DM Sans',sans-serif;color:var(--suave);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s,transform .15s}
 .opq:active{transform:scale(.95)}
 .opq.on{background:var(--c);color:#fff;box-shadow:0 8px 16px -10px var(--c)}
@@ -431,8 +445,8 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 .hs{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
 .res .lb{display:block;margin-top:6px;font-size:13.5px;color:rgba(244,241,234,.65);white-space:nowrap}
 .res .cta{min-height:50px;font-size:16px}
-/* precios: lo que se pierde contra lo que cuesta, y los dos planes */
-.precios{background:var(--fondo)}
+/* precios: lo que se pierde contra lo que cuesta, y un solo plan */
+.precios{background:color-mix(in srgb,var(--caja) 13%,#fff)}.precios .k{color:var(--caja)}
 .precios .in{display:grid;gap:16px;justify-items:center;text-align:center}
 .ancla{display:grid;gap:8px;width:100%;max-width:760px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--borde)}
 .ab{display:grid;grid-template-columns:6.2em 1fr auto;align-items:center;gap:10px;font-size:14.5px;text-align:left}
@@ -440,7 +454,9 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 .tr{height:12px;border-radius:99px;background:var(--fondo);overflow:hidden}.tr i{display:block;height:100%;width:var(--p,100%);border-radius:inherit;transition:width .6s var(--curva)}
 .ab.v .tr i{background:linear-gradient(90deg,#ff8a80,var(--rojo))}.ab.v b{color:var(--rojo)}
 .ab.c .tr i{background:var(--verde)}.ab.c b{color:var(--verde)}
-.planes{display:grid;gap:12px;width:100%;max-width:760px}
+.planes{display:grid;gap:12px;width:100%;max-width:520px}
+.ayuda{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--borde);color:var(--tinta);font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap}
+.ayuda span{min-width:0}
 .plan{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--borde);text-align:left}
 .plan.dest{background:linear-gradient(160deg,#262b3d,#11141d);color:var(--crema);box-shadow:0 30px 60px -30px rgba(17,20,29,.8)}
 .plan .pc{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -459,8 +475,8 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 .fin footer{position:absolute;left:0;right:0;bottom:0;background:none}
 footer{padding:26px 18px 34px;text-align:center;color:rgba(244,241,234,.55);font-size:14px;background:#0a0c12}
 footer .logo{font-size:18px}
-@media (max-width:639px){.plan.llave ul{display:none}.plan.llave p{display:block!important;margin:2px 0 10px}.plan.dest p{display:none}}
-@media (min-width:640px){.planes{grid-template-columns:1fr 1fr}.plan{padding:22px}.plan .pc{flex-direction:column;align-items:flex-start;gap:2px}.plan .pr{font-size:34px}}
+@media (max-width:639px){.plan.dest p{display:none}}
+@media (min-width:640px){.plan{padding:22px 24px}.plan .pr{font-size:34px}}
 @media (min-width:960px){.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:980px;align-items:stretch}.cin{justify-content:space-between}.res{justify-content:space-between;padding:26px}.big{font-size:52px}.hs{font-size:32px}.hl{font-size:17px}.opq{height:48px;font-size:15px}.cuenta .in{gap:28px}}
 /* en el celular, letra más chica y más aire: minimalista */
 @media (max-width:959px){
@@ -474,7 +490,7 @@ footer .logo{font-size:18px}
   .plan h3{font-size:17px}.plan .pr{font-size:24px}.plan .pr small{font-size:12.5px}.plan p{font-size:13.5px}.plan ul{font-size:13.5px;gap:4px}.plan li .ic{width:16px;height:16px}.plan .cta,.plan .sec{min-height:44px}
   .tp b{font-size:16px}.tp small{font-size:13.5px}.tp i{width:44px;height:44px;border-radius:14px}.tp i .ic,.tp i.gi .logo-g{width:22px;height:22px}.tp .nn{font-size:11.5px}
   .pasos b{font-size:15px}.pasos small{font-size:13px}
-  .globo b{font-size:14px}
+  .globo b{font-size:13px}
 }
 @media (max-height:700px){.precios .in{gap:12px}.plan p{display:none}.hl{font-size:14px}.pq{gap:5px}.cuenta .in{gap:12px}.tp{padding:12px 14px}.arr .in{gap:16px}.precios .k,.cuenta .k{display:none}.plan{padding:13px 16px}.plan ul{margin:4px 0 9px;gap:3px;font-size:14px}.plan .cta,.plan .sec{min-height:44px}.ancla{padding:10px 14px;gap:6px}.opq{height:34px}.cin{gap:8px;padding:10px 12px}.res{padding:12px 14px;gap:8px}.rh{padding-top:8px}.big{font-size:28px}}
 @media (min-width:640px){.tres-pasos{grid-template-columns:repeat(3,1fr)}.tp{flex-direction:column;text-align:center;padding:24px 18px}}
@@ -571,16 +587,14 @@ const html = `<!DOCTYPE html>
       <div class="plan dest rv" style="--d:.16s"><div class="pc"><h3>Pro <span class="tag">30 días gratis</span></h3><div class="pr">$${PRECIO.toLocaleString('es-AR')}<small>/mes</small></div></div><p>Lo usás vos y tu equipo.</p>
         <ul><li>${ic('check')}Ventas, stock, taller y caja</li><li>${ic('check')}En el celular y en la compu</li><li>${ic('check')}Todo tu equipo, un precio</li></ul>
         <a class="cta" href="${APP}">Probar gratis</a></div>
-      <div class="plan llave rv" style="--d:.24s"><div class="pc"><h3>Llave en mano</h3><div class="pr">A medida</div></div><p>Todo lo de Pro, y lo cargamos por vos.</p>
-        <ul><li>${ic('check')}Cargamos tus prendas y stock</li><li>${ic('check')}Te enseñamos en tu fábrica</li><li>${ic('check')}Ayuda directa por WhatsApp</li></ul>
-        <a class="sec" href="${WA('Hola, quiero info sobre el plan Llave en mano de miTextil.')}" ${AFUERA}>${WHATS}Hablar por WhatsApp</a></div>
     </div>
+    <a class="ayuda rv" style="--d:.24s" href="${WA('Hola, quiero que me ayuden a cargar mi stock en miTextil.')}" ${AFUERA}>${WHATS}<span>¿Te lo cargamos nosotros? Escribinos</span></a>
   </div>
 </section>
 
 <section class="sl arr" id="arrancar">
   <div class="in">
-    <div><span class="k rv">Cómo arrancás</span><h2 class="rv" style="--d:.08s"><span class="ln">Sin instalar nada</span></h2></div>
+    <div><span class="k rv">Cómo arrancás</span><h2 class="rv" style="--d:.08s"><span class="ln">Empezás en 5 minutos</span></h2></div>
     <div class="tres-pasos">
       <div class="tp rv" style="--c:var(--marca);--d:.12s"><i class="gi">${GOOGLE}</i><span><span class="nn">PASO 1</span><b>Entrás con Google</b><small>Sin tarjeta.</small></span></div>
       <div class="tp rv" style="--c:var(--stock);--d:.2s"><i>${ic('contar')}</i><span><span class="nn">PASO 2</span><b>Contás lo que tenés</b><small>Talle por talle.</small></span></div>
@@ -610,7 +624,7 @@ const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // el celular se achica según el alto de la pantalla
 // cada texto en una línea: si no entra, la letra se achica (hasta 60%)
-const UNA='h1 .ln,h2 .ln,.lead,.k,.tp b,.tp small,.pasos b,.pasos small,.plan p,.plan li,.plan h3,footer div,.hl,.opq,.lb,.ab span,.ab b,.plan .pr,.big,.hs,.globo b';
+const UNA='h1 .ln,h2 .ln,.lead,.k,.tp b,.tp small,.pasos b,.pasos small,.plan p,.plan li,.plan h3,footer div,.hl,.opq,.lb,.ab span,.ab b,.plan .pr,.big,.hs,.globo b,.ayuda span';
 function una(r=document){$$(UNA,r).forEach(e=>{if(!e.offsetParent)return;e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);const min=fs*.6;while(e.scrollWidth>e.clientWidth+1&&fs>min){fs-=.5;e.style.fontSize=fs+'px'}})}
 // el celular ocupa el lugar que queda en su tramo, dejando aire arriba y abajo
 function fit(){const d=innerWidth>=960;$$('.sl').forEach(sec=>{const cs=$$('.celw',sec);if(!cs.length)return;cs.forEach(c=>c.style.setProperty('--s','.5'));
@@ -713,7 +727,7 @@ function actualizar(){if(RM)return;M.hero[vis.hero?'start':'stop']();['pedido','
 const io2=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.dataset.mira]=e.isIntersecting);actualizar()},{threshold:.35});
 document.getElementById('inicio').dataset.mira='hero';document.getElementById('como').dataset.mira='como';
 io2.observe(document.getElementById('inicio'));io2.observe(document.getElementById('como'));
-$$('.pe').forEach(b=>b.addEventListener('click',()=>{activa=b.dataset.demo;
+$$('.pe').forEach(b=>b.addEventListener('click',()=>{activa=b.dataset.demo;document.getElementById('como').style.setProperty('--cc',b.style.getPropertyValue('--c'));
   $$('.pe').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
   $$('.escena>.celw').forEach(c=>c.classList.toggle('on',c.dataset.demo===activa));
   $$('.grupo-pasos').forEach(o=>o.classList.toggle('on',o.dataset.demo===activa));
