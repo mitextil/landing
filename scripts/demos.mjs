@@ -9,9 +9,10 @@ for (const [w, h] of [[360, 800], [1366, 720]]) {
   const p = await b.newPage({ viewport: { width: w, height: h } })
   const errores = []; p.on('pageerror', e => errores.push(e.message)); p.on('console', m => m.type() === 'error' && errores.push(m.text()))
   await p.goto(BASE + '/index.html'); await p.waitForTimeout(800)
-  await p.evaluate(() => document.getElementById('como').scrollIntoView())
+  await p.evaluate(() => document.getElementById('como').scrollIntoView()); await p.waitForTimeout(700)
   for (const [k, txt] of Object.entries(FIN)) {
-    await p.click(`.pe[data-demo="${k}"]`)
+    // tocar sin que Playwright mueva la página (con el scroll de tramo en tramo, se iba a la sección siguiente)
+    await p.evaluate(k => document.querySelector(`.pe[data-demo="${k}"]`).click(), k)
     const t0 = Date.now(); let ok = false
     while (Date.now() - t0 < 40000) { if (await p.locator(`#cel-${k} .aviso.on`).filter({ hasText: txt }).count()) { ok = true; break } await p.waitForTimeout(250) }
     await p.screenshot({ path: `shots/demo-${k}-${w}.png` })

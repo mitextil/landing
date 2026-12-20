@@ -75,7 +75,7 @@ const barra = () => `<nav class="barra">
   <span class="bi b-hoy">${ic('home')}<small>Hoy</small></span>
   <span class="bi b-ventas">${ic('ventas')}<small>Ventas</small><i class="bdg">9+</i></span>
   <span class="bi b-mas"><i class="masb">${ic('mas')}</i></span>
-  <span class="bi b-caja">${ic('caja')}<small>Caja</small></span>
+  <span class="bi b-stock">${ic('caja2')}<small>Stock</small><i class="bdg">3</i></span>
   <span class="bi b-masmenu">${ic('grilla')}<small>Más</small></span>
 </nav>`
 
@@ -118,7 +118,7 @@ const V = {
       ${fila({ cls: 'f-buzo', franja: 'sem-rojo', izq: remera(NEGRO, 'M', 'buzo'), nombre: 'Buzo canguro friza', chip: 'Falta', cuando: 'Negro · M · Taller', cuandoT: 'suave', accion: '' }).replace('</div></div>', `</div><span class="num rojo"><b class="nb">0</b><small>quedan</small></span></div>`)}
       ${fila({ franja: 'sem-amar', izq: remera(AZUL, 'L', 'buzo'), nombre: 'Campera rompeviento', chip: 'Poco', chipT: 'ambar', cuando: 'Azul · L · Taller', cuandoT: 'suave' }).replace('</div></div>', `</div><span class="num"><b>3</b><small>quedan</small></span></div>`)}
       ${fila({ franja: 'borde', izq: remera(BLANCO, 'S'), nombre: 'Remera oversize', chip: 'Hay', chipT: 'verde', cuando: 'Blanco · S · Local', cuandoT: 'suave' }).replace('</div></div>', `</div><span class="num"><b>24</b><small>quedan</small></span></div>`)}
-      <div class="atajos"><span class="at at-contar"><i>${ic('contar')}</i>Contar</span><span class="at"><i>${ic('mas')}</i>Producto</span><span class="at"><i>${ic('caja2')}</i>Lugar</span></div>
+      <div class="atajos"><span class="at at-contar">${ic('contar')}Contar lo que hay</span><span class="at"><i>${ic('mas')}</i>Prenda nueva</span><span class="at"><i>${ic('caja2')}</i>Depósito nuevo</span></div>
     </div></div>`,
   taller: () => `<div class="vista" data-v="taller" data-m="taller">
     ${cab('Taller', { accion: `<span class="hb">${ic('mas')}Orden</span>`, marca: 'maquina' })}
@@ -314,8 +314,9 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 .tit{margin:5px 2px 0;font-weight:800;font-size:14.5px}.tit em{font-style:normal;font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(27,29,36,.07);color:var(--suave)}
 .busca{display:flex;gap:6px}.bx{flex:1;height:36px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px var(--borde);display:flex;align-items:center;padding:0 10px;color:var(--suave)}.bx .ic{width:17px;height:17px}
 .rep{display:flex;align-items:center;gap:5px;height:36px;padding:0 10px;border-radius:13px;background:#fff5d6;color:#7a5600;font-weight:800;font-size:12px;white-space:nowrap}.rep .ic{width:15px;height:15px}
-.atajos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto;padding-bottom:8px}
-.at{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--borde);font-weight:800;font-size:12.5px;transition:transform .2s}
+.atajos{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-bottom:8px}
+.at.at-contar{grid-column:1/-1;height:44px;background:var(--stock);color:#fff;box-shadow:0 8px 18px -10px var(--stock);font-size:14px}.at.at-contar .ic{width:19px;height:19px}
+.at{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border-radius:13px;background:#fff;box-shadow:0 0 0 1px var(--borde);font-weight:800;font-size:12px;white-space:nowrap;transition:transform .2s}
 .at i{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--stock);color:#fff}.at i .ic{width:14px;height:14px}
 .saldo{padding:12px 13px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--borde);display:flex;flex-direction:column;gap:3px}
 .saldo small{font-size:11.5px;color:var(--suave)}.sb{font-size:26px;font-weight:800;color:var(--caja);letter-spacing:-.02em;line-height:1.1}
@@ -326,7 +327,7 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 .bi small{font-size:10px;font-weight:700}.bi .ic{width:21px;height:21px}
 .bdg{position:absolute;top:-3px;left:30px;min-width:20px;height:16px;padding:0 4px;border-radius:9px;background:var(--marca);color:#fff;font:800 9px/16px 'DM Sans',sans-serif;font-style:normal;text-align:center}
 .masb{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:var(--marca);color:#fff;box-shadow:0 8px 18px -6px rgba(220,63,74,.8);transition:transform .2s}.masb .ic{width:24px;height:24px;stroke-width:2.6}
-.pant[data-m=hoy] .b-hoy,.pant[data-m=ventas] .b-ventas,.pant[data-m=caja] .b-caja,.pant[data-m=stock] .b-masmenu,.pant[data-m=taller] .b-masmenu{background:rgba(255,255,255,.12);color:#fff}
+.pant[data-m=hoy] .b-hoy,.pant[data-m=ventas] .b-ventas,.pant[data-m=stock] .b-stock,.pant[data-m=caja] .b-masmenu,.pant[data-m=taller] .b-masmenu{background:rgba(255,255,255,.12);color:#fff}
 .velo{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .4s;z-index:10;pointer-events:none}.velo.on{opacity:1}
 .hj{position:absolute;left:0;right:0;bottom:0;z-index:11;background:#fff;border-radius:26px 26px 0 0;padding:10px 16px 26px;display:flex;flex-direction:column;gap:8px;transform:translateY(105%);transition:transform .55s var(--curva)}
 .hj::before{content:"";align-self:center;width:38px;height:4px;border-radius:3px;background:#dcd9d1;margin-bottom:2px}
@@ -403,8 +404,8 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 .pe:hover{transform:translateY(-1px)}
 .pe.on{background:var(--c);color:#fff;box-shadow:0 12px 24px -12px var(--c)}.pe.on i{background:rgba(255,255,255,.2);color:#fff}
 .escena{display:grid;justify-items:center}
-.escena>.celw{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s var(--curva);pointer-events:none}
-.escena>.celw.on{opacity:1;transform:none}
+.escena>.celw{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .22s,transform .22s;pointer-events:none}
+.escena>.celw.on{opacity:1;transform:none;transition:opacity .35s .22s,transform .45s .22s var(--curva)}
 .pasos{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:100%;max-width:440px}
 .pasos li{display:none;grid-template-columns:auto 1fr;gap:12px;align-items:center;padding:10px 14px;border-radius:16px;transition:background .4s,box-shadow .4s}
 .pasos li.on{display:grid;background:#fff;box-shadow:0 0 0 1px var(--borde),0 10px 24px -16px rgba(0,0,0,.3)}
@@ -683,12 +684,13 @@ function motor(cel,guion,onPaso,onFin){
     };return x}
   return{
     start(){if(tk.v)return;tk={v:true};const t=tk;(async()=>{while(t.v){pant.innerHTML=orig;g&&g.classList.remove('on');const x=api(t);try{await guion(x);await x.esp(onFin?1500:2400)}catch(e){if(e!=='fin')console.error('demo',e);return}if(onFin){onFin();return}}})()},
-    stop(){tk.v=false;pant.innerHTML=orig;g&&g.classList.remove('on');const v=pant.querySelector('.vista');if(v){v.classList.add('on');pant.dataset.m=v.dataset.m}},
+    stop(){const t=tk;t.v=false;g&&g.classList.remove('on');const f=pant.querySelector('.foco');f&&f.classList.remove('on');
+      setTimeout(()=>{if(tk!==t||tk.v)return;pant.innerHTML=orig;const v=pant.querySelector('.vista');if(v){v.classList.add('on');pant.dataset.m=v.dataset.m}},300)},
   }
 }
 
 const GUION={
-  hero:async x=>{x.ver('hoy');await x.esp(2600);await x.tap('.cf-ent');x.ver('ventas');await x.esp(2400);await x.tap('.b-masmenu');x.ver('stock');await x.esp(2400);await x.tap('.b-caja');x.ver('caja');await x.esp(2400);await x.tap('.b-hoy')},
+  hero:async x=>{x.ver('hoy');await x.esp(2600);await x.tap('.cf-ent');x.ver('ventas');await x.esp(2400);await x.tap('.b-stock');x.ver('stock');await x.esp(2400);await x.tap('.b-masmenu');x.ver('caja');await x.esp(2400);await x.tap('.b-hoy')},
   pedido:async x=>{x.ver('hoy');x.paso(0);await x.esp(700);await x.tap('.b-mas .masb','Tocá +');x.abrir('.s-menu');await x.esp(650);await x.tap('.op-ped','Elegí Pedido');x.cerrar('.s-menu');x.abrir('.s-ped');x.paso(1);await x.esp(650);
     await x.tap('.f-cli','Escribí el cliente',true);await x.escribir('.f-cli','Moda Sur');await x.tap('.mas-prenda','Sumá la prenda');x.mostrar('.s-ped .renglon');await x.esp(450);await x.tap('.s-ped .cant','Poné cuántas',true);await x.escribir('.s-ped .cant','10',160);x.soltar();x.mostrar('.total');
     x.paso(2);await x.esp(500);await x.tap('.s-ped .guardar','Guardá');x.cerrar('.s-ped');x.ver('ventas');await x.esp(350);x.mostrar('.vista[data-v=ventas] .nuevo');x.aviso('Pedido de Moda Sur anotado');await x.esp(1800)},
@@ -731,7 +733,7 @@ $$('.pe').forEach(b=>b.addEventListener('click',()=>{activa=b.dataset.demo;docum
   $$('.pe').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
   $$('.escena>.celw').forEach(c=>c.classList.toggle('on',c.dataset.demo===activa));
   $$('.grupo-pasos').forEach(o=>o.classList.toggle('on',o.dataset.demo===activa));
-  pasoDe(activa)(0);una();M[activa].stop();actualizar()}));
+  pasoDe(activa)(0);M[activa].stop();actualizar()}));
 `
 }
 
