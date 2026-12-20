@@ -220,11 +220,6 @@ h1 .ln,h2 .ln{display:block;white-space:nowrap}
 @media (min-width:960px){.dsk{display:inline-flex!important}}
 .hero{gap:18px}
 .hero .lead{margin-left:auto;margin-right:auto}
-.chipf{position:absolute;display:none;align-items:center;gap:10px;padding:11px 15px;border-radius:16px;background:rgba(255,255,255,.96);color:var(--tinta);font-weight:700;font-size:15px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);animation:flota 6s ease-in-out infinite;z-index:3;white-space:nowrap}
-.chipf i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;background:var(--c)}
-.chipf i .ic{width:18px;height:18px}
-.chipf small{display:block;font-weight:500;color:var(--suave);font-size:12.5px;line-height:1.2}
-@keyframes flota{50%{transform:translateY(-12px)}}
 /* el celular */
 .celw{--s:.6;position:relative;width:calc(320px*var(--s));height:calc(650px*var(--s));flex:none}
 .cel{position:absolute;left:0;top:0;width:320px;height:650px;transform:scale(var(--s));transform-origin:0 0;border-radius:54px;padding:10px;background:linear-gradient(145deg,#5a5d63 0%,#26272b 22%,#3a3c41 48%,#1b1c1f 74%,#4a4c51 100%);box-shadow:inset 0 0 0 1.5px #8b8e94,inset 0 0 0 3.5px #18191b,0 50px 90px -30px rgba(0,0,0,.65),0 20px 40px -14px rgba(0,0,0,.4)}
@@ -400,7 +395,6 @@ footer .logo{font-size:18px}
   .hero{grid-template-columns:1.1fr .9fr;text-align:left;justify-items:start;gap:40px;align-items:center}
   .hero .lead{margin-left:0}.hero .ctas{justify-content:flex-start}
   .hero .celw{justify-self:center}
-  .chipf{display:flex}
   .como .in{grid-template-columns:minmax(0,480px) auto;justify-content:center;align-items:center;justify-items:start;column-gap:110px;row-gap:16px}
   .como .cab2{text-align:left;grid-column:1}
   .como .escena{grid-column:2;grid-row:1/span 3}
@@ -446,8 +440,6 @@ const html = `<!DOCTYPE html>
       <div class="ctas rv" style="--d:.24s"><a class="cta" href="${APP}">Probar gratis 30 días</a><a class="sec dsk" href="#como">Ver cómo se usa</a></div>
     </div>
     <div class="rv" style="--d:.2s;position:relative">
-      <span class="chipf" style="--c:var(--ventas);left:-215px;top:20%"><i>${ic('ventas')}</i><span>Pedido anotado<small>Moda Sur · 10 buzos</small></span></span>
-      <span class="chipf" style="--c:var(--caja);right:-150px;top:58%;animation-delay:-3s"><i>${ic('entro')}</i><span>Entró $195.000<small>Efectivo</small></span></span>
       ${celular({ id: 'cel-hero', vistas: [V.hoy(), V.ventas(false), V.stock(), V.caja()], f: '0.5', fd: '0.8' })}
     </div>
   </div>
