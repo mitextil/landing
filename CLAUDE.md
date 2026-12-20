@@ -14,6 +14,9 @@
   nuevo puede no entrar, sumarlo a `UNA` y al chequeo de `capturas.mjs`.
 - El celular muestra la app de verdad (mismos colores por sección que `app.mitextil.com`). Si la app cambia una
   pantalla que sale en una demo, actualizar acá su copia (`V` y `H` en build.mjs).
+- **La instrucción de cada paso va en un globo que sigue al dedo** (`.globo`, lo arma `motor()` a partir de la lista
+  `.pasos`): no se pone abajo del celular. En celular la lista se esconde; en la compu queda al costado.
+- En celular la letra va más chica (bloque `@media (max-width:959px)` "minimalista"): no agrandarla.
 - **`demo.html`** es una demo sola (`#pedido`, `#contar`, `#taller`, `#cobrar`) que la app muestra en "Así se hace".
   `build.mjs` la copia también a `../mitextil/public/demo.html`: si cambia una demo, hay que subir también la app.
 - **La calculadora** usa supuestos prudentes, comentados en `build.mjs`:

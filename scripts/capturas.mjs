@@ -16,7 +16,7 @@ for (const [w, h] of tam) {
   for (const id of ['inicio', 'como', 'cuenta', 'precios', 'arrancar', 'fin']) {
     await p.evaluate(i => document.getElementById(i).scrollIntoView(), id); await p.waitForTimeout(id === 'como' || id === 'inicio' ? 5200 : 1100)
     // Textos que no entran en su caja (se cortan o se salen).
-    const cortados = await p.evaluate(() => [...document.querySelectorAll('h1 .ln,h2 .ln,.lead,.k,.pe,.fila b,.chip,.tab,.bt,.aviso,.cf b,.cf small,.tp b,.tp small,.plan li,.plan p,.pasos b,.pasos small,footer div,.hl,.opq,.lb,.big,.hs,.ab span,.ab b,.plan h3,.plan .pr')]
+    const cortados = await p.evaluate(() => [...document.querySelectorAll('h1 .ln,h2 .ln,.lead,.k,.pe,.fila b,.chip,.tab,.bt,.aviso,.cf b,.cf small,.tp b,.tp small,.plan li,.plan p,.pasos b,.pasos small,footer div,.hl,.opq,.lb,.big,.hs,.ab span,.ab b,.plan h3,.plan .pr,.globo b,.globo small')]
       .filter(e => e.offsetParent && (e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().left < -1 || e.getBoundingClientRect().right > innerWidth + 1)).map(e => e.textContent.trim().slice(0, 40)))
     if (cortados.length) console.log('FALLA', w, id, 'cortados', JSON.stringify(cortados))
     // Cada tramo entra entero en la pantalla (el scroll va de tramo en tramo).
