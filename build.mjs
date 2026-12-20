@@ -1,7 +1,7 @@
 // Landing de miTextil (mitextil.com). Se edita ESTE archivo y se corre `node build.mjs`:
 // escribe index.html (no editarlo a mano). Mismo método que agendajuridica.com: el celular
 // con la app de verdad (los mismos colores por sección) y un dedo que la usa, paso a paso.
-import { writeFileSync } from 'node:fs'
+import { writeFileSync, existsSync } from 'node:fs'
 
 const APP = 'https://app.mitextil.com'
 const WHATSAPP = '1150945709' // el mismo número de contacto que agendajuridica.com
@@ -35,6 +35,22 @@ const ic = (n, c = 'ic') => `<svg class="${c}" viewBox="0 0 24 24" fill="none" s
 // La prenda dibujada como en la app: la remera pintada de su color.
 const remera = (color, talle = '') => `<span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l6 2v5h-3v8a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-8h-3v-5l6 -2a3 3 0 0 0 6 0" fill="${color}" stroke="${color === '#f4f2ec' ? '#b9b6ad' : color}" stroke-width="1.4" stroke-linejoin="round"/></svg>${talle ? `<em>${talle}</em>` : ''}</span>`
 const NEGRO = '#22242b', AZUL = '#2f5fb3', BLANCO = '#f4f2ec', BORDO = '#7d2331'
+
+// Logos oficiales: el de Google en lo que dice "con Google", el de WhatsApp en "Hablar por WhatsApp".
+const GOOGLE = '<svg class="logo-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
+const WHATS = '<svg class="logo-w" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
+
+// ── Calculadora: lo que se le escapa por mes a una fábrica sin orden. Tres preguntas de un toque.
+// Supuestos prudentes (el resultado lleva ≈): se pierde el PERDIDA de lo que vende (cobros que se olvidan y ventas
+// que se caen por no saber qué hay), cada persona pierde MIN_PERSONA min por día buscando en WhatsApp y el cuaderno,
+// y cada pedido MIN_PEDIDO min (anotarlo, buscarlo, armar la cuenta). La hora vale HORA. Por defecto ≈ $590.000 y 28 h.
+const PRECIO = 69000 // igual que src/lib/plan.js de la app
+const PERDIDA = 0.02, MIN_PERSONA = 15, MIN_PEDIDO = 8, HORA = 6000
+const PREG = [
+  { k: 'ped', t: '¿Cuántos pedidos por semana?', c: 'ventas', ops: [['Hasta 10', 6], ['10 a 30', 20], ['30 a 60', 45], ['Más de 60', 70]], d: 1 },
+  { k: 'val', t: '¿Cuánto es un pedido?', c: 'caja', ops: [['$100 mil', 100000], ['$250 mil', 250000], ['$500 mil', 500000], ['$1 millón', 1000000]], d: 1 },
+  { k: 'per', t: '¿Cuántos son en la fábrica?', c: 'clientes', ops: [['Solo yo', 1], ['2 a 5', 3], ['6 a 10', 8], ['Más de 10', 12]], d: 1 },
+]
 
 // ── Pantallas de la app (a 300 px de ancho) ──
 const cab = (titulo, { num, accion, marca } = {}) => `<div class="cab"><b>${titulo}</b>${num != null ? `<span class="cnt">${num}</span>` : ''}<span class="sp"></span>${accion || ''}<i class="av">SR</i>${marca ? `<span class="agua">${ic(marca)}</span>` : ''}</div>`
@@ -159,16 +175,16 @@ const celular = ({ id, vistas, hojas = [], f = '0.62', fd = '0.78' }) => `
 // ── Las demos: qué se ve en el celular y los 3 pasos que lo cuentan ──
 const DEMOS = [
   { k: 'pedido', t: 'Anotar un pedido', corto: 'Vender', c: 'ventas', icono: 'ventas',
-    pasos: [['Tocás +', 'El botón rojo de abajo, siempre a mano.'], ['Elegís quién y qué', 'El cliente y las prendas, con talle y color.'], ['Guardás', 'Ya está en Ventas, con lo que falta cobrar.']],
+    pasos: [['Tocás +', 'El botón rojo de abajo.'], ['Elegís quién y qué', 'El cliente y las prendas.'], ['Guardás', 'Queda en Ventas.']],
     cel: { vistas: [V.hoy(), V.ventas(true)], hojas: [H.menu(), H.pedido()] } },
   { k: 'contar', t: 'Contar el stock', corto: 'Contar', c: 'stock', icono: 'contar',
-    pasos: [['Tocás Contar', 'En Stock, abajo.'], ['Elegís la prenda', 'Se ve dibujada, con su color.'], ['Escribís cuántas hay', 'Talle por talle. La cuenta la hace la app.']],
+    pasos: [['Tocás Contar', 'En Stock, abajo.'], ['Elegís la prenda', 'Se ve dibujada.'], ['Escribís cuántas hay', 'Talle por talle.']],
     cel: { vistas: [V.stock()], hojas: [H.contar()] } },
   { k: 'taller', t: 'Mandar al taller', corto: 'Fabricar', c: 'taller', icono: 'maquina',
-    pasos: [['Abrís el pedido', 'El que hay que fabricar.'], ['Tocás Mandar al taller', 'Las prendas ya vienen puestas.'], ['Cuando vuelve, Listo', 'El pedido pasa solo a Entregar.']],
+    pasos: [['Abrís el pedido', 'El que hay que fabricar.'], ['Tocás Mandar', 'Las prendas ya están puestas.'], ['Cuando vuelve, Listo', 'Pasa solo a Entregar.']],
     cel: { vistas: [V.ventas(false), V.taller()], hojas: [H.ficha('fabricar'), H.mandar()] } },
   { k: 'cobrar', t: 'Cobrar', corto: 'Cobrar', c: 'caja', icono: 'caja',
-    pasos: [['Abrís el pedido', 'En Entregar ves quién te debe.'], ['Ponés cuánto te dio', 'Efectivo o transferencia.'], ['Listo, entró a la Caja', 'Y la deuda del cliente se descuenta.']],
+    pasos: [['Abrís el pedido', 'En Entregar.'], ['Ponés cuánto te dio', 'Efectivo o transferencia.'], ['Entra a la Caja', 'Y baja lo que te debe.']],
     cel: { vistas: [V.entregar(), V.caja()], hojas: [H.ficha('entregar'), H.cobrar()] } },
 ]
 
@@ -181,7 +197,7 @@ const CSS = `
 --ventas:#c8333d;--stock:#2f6fae;--taller:#a86400;--caja:#1f7a45;--clientes:#6d4aa8;--verde:#1f7a45;--rojo:#c62828;
 --sem-rojo:#d32f2f;--sem-amar:#e0a100;--curva:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-snap-type:y mandatory}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .ic{width:20px;height:20px;flex:none}
@@ -198,18 +214,20 @@ a{color:inherit}
 @keyframes brillo{0%,60%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
 .cta.chica{min-height:42px;padding:0 18px;font-size:15px}
 .sec{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--crema);font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
-.sl{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px 18px 28px;overflow:hidden}
+.sl{--aire:clamp(22px,5.5vh,72px);position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(62px + var(--aire)) 18px var(--aire);overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
 .osc{color:var(--crema);background:radial-gradient(120% 90% at 50% 0%,#262b3d 0%,#11141d 62%,#0a0c12 100%)}
 .osc::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(28% 24% at 22% 26%,rgba(255,107,107,.22),transparent 70%),radial-gradient(30% 26% at 80% 70%,rgba(66,165,245,.2),transparent 70%),radial-gradient(22% 20% at 60% 18%,rgba(181,139,234,.16),transparent 70%);animation:deriva 18s ease-in-out infinite alternate}
 @keyframes deriva{to{transform:translate(4%,-3%) rotate(4deg) scale(1.06)}}
 .in{width:100%;max-width:1140px;margin:0 auto;position:relative}
+.in>*{max-width:100%}
 h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.025em}
 h1{font-size:clamp(34px,9.4vw,64px);line-height:1.02;font-weight:800}
 h2{font-size:clamp(30px,7.6vw,50px);line-height:1.05;font-weight:800}
 h1 .ln,h2 .ln{display:block;white-space:nowrap}
+.lead,.tp b,.tp small,.pasos b,.pasos small,.plan p,.plan li,.plan h3,footer div{white-space:nowrap}
 .grad{background:linear-gradient(90deg,#FF8A80,#C3A2F2 50%,#6FB6F7);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{margin:14px 0 0;font-size:clamp(17px,4.4vw,20px);color:rgba(244,241,234,.72);max-width:520px}
-.k{display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-bottom:10px}
+.k{display:block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-bottom:10px}
 .osc .k{color:#FF8A80}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--curva),transform .8s var(--curva);transition-delay:var(--d,0s)}
 .vis .rv{opacity:1;transform:none}
@@ -373,23 +391,60 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 .tp i{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none;box-shadow:0 10px 22px -12px var(--c)}.tp i .ic{width:26px;height:26px}
 .tp b{display:block;font-size:18px}.tp small{display:block;color:var(--suave);font-size:15px;line-height:1.4}
 .tp .nn{font-size:13px;font-weight:800;color:var(--c);letter-spacing:.08em}
-/* precios */
+/* calculadora */
+.cuenta{background:#fff}
+.cuenta .in{display:grid;gap:18px;justify-items:center;text-align:center}
+.calc{display:flex;flex-direction:column;gap:14px;width:100%;max-width:460px;text-align:left}
+.cin{display:flex;flex-direction:column;gap:12px}
+.pq{display:flex;flex-direction:column;gap:7px}
+.hl{font-weight:700;font-size:16px;white-space:nowrap}
+.opc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.opq{display:flex;align-items:center;justify-content:center;height:44px;padding:0 4px;border:0;border-radius:14px;background:var(--fondo);box-shadow:0 0 0 1px var(--borde);font:700 14px 'DM Sans',sans-serif;color:var(--tinta);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s,transform .15s}
+.opq:active{transform:scale(.95)}
+.opq.on{background:var(--c);color:#fff;box-shadow:0 10px 20px -12px var(--c)}
+.res{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:24px;color:var(--crema);background:radial-gradient(90% 80% at 100% 0%,rgba(255,107,107,.32),transparent 60%),linear-gradient(160deg,#262b3d,#11141d)}
+.res::before{content:"";position:absolute;width:220px;height:220px;right:-70px;top:-70px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,128,.3),transparent 65%);animation:late 4s ease-in-out infinite;pointer-events:none}
+@keyframes late{50%{transform:scale(1.18);opacity:.6}}
+.res>*{position:relative}
+.rnum{display:block}
+.rh{display:flex;align-items:baseline;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12)}.rh .lb{margin:0}
+.big{display:block;font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap;color:#ff9b94}
+.hs{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.lb{display:block;margin-top:6px;font-size:13.5px;color:rgba(244,241,234,.65);white-space:nowrap}
+.res .cta{min-height:50px;font-size:16px}
+/* precios: lo que se escapa contra lo que cuesta, y los dos planes */
 .precios{background:var(--fondo)}
-.precios .in{display:grid;gap:22px;justify-items:center;text-align:center}
-.planes{display:grid;gap:12px;width:100%;max-width:1020px}
-.plan{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--borde);text-align:left}
+.precios .in{display:grid;gap:16px;justify-items:center;text-align:center}
+.ancla{display:grid;gap:8px;width:100%;max-width:760px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--borde)}
+.ab{display:grid;grid-template-columns:6.2em 1fr auto;align-items:center;gap:10px;font-size:14.5px;text-align:left}
+.ab span{font-weight:700;color:var(--suave);white-space:nowrap}.ab b{font-size:17px;white-space:nowrap}
+.tr{height:12px;border-radius:99px;background:var(--fondo);overflow:hidden}.tr i{display:block;height:100%;width:var(--p,100%);border-radius:inherit;transition:width .6s var(--curva)}
+.ab.v .tr i{background:linear-gradient(90deg,#ff8a80,var(--rojo))}.ab.v b{color:var(--rojo)}
+.ab.c .tr i{background:var(--verde)}.ab.c b{color:var(--verde)}
+.planes{display:grid;gap:12px;width:100%;max-width:760px}
+.plan{position:relative;display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--borde);text-align:left}
 .plan.dest{background:linear-gradient(160deg,#262b3d,#11141d);color:var(--crema);box-shadow:0 30px 60px -30px rgba(17,20,29,.8)}
-.plan .tag{position:absolute;top:18px;right:18px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--marca);color:#fff}
-.plan h3{font-size:18px}.plan .pr{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1.1}.plan .pr small{font-size:16px;font-weight:600;opacity:.7}
+.plan .pc{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.plan h3{display:flex;align-items:center;gap:8px;font-size:19px;white-space:nowrap}
+.plan .tag{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--marca);color:#fff;letter-spacing:0}
+.plan .pr{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}.plan .pr small{font-size:14px;font-weight:600;opacity:.7}
 .plan p{margin:0;color:var(--suave);font-size:15px}.plan.dest p{color:rgba(244,241,234,.7)}
-.plan ul{list-style:none;margin:8px 0 14px;padding:0;display:grid;gap:7px;font-size:15px}
+.plan ul{list-style:none;margin:6px 0 12px;padding:0;display:grid;gap:5px;font-size:15px}
 .plan li{display:flex;gap:8px;align-items:center}.plan li .ic{width:18px;height:18px;color:var(--verde);stroke-width:2.6}.plan.dest li .ic{color:#5ee0a0}
-.plan .cta,.plan .sec{margin-top:auto;width:100%}
+.plan .cta,.plan .sec{margin-top:auto;width:100%;min-height:48px}
 .plan .sec{border-color:var(--borde);color:var(--tinta)}
+.logo-g,.logo-w{width:20px;height:20px;flex:none}
+.cta .g{display:grid;place-items:center;width:30px;height:30px;margin-left:-12px;border-radius:50%;background:#fff;flex:none}.cta .g .logo-g{width:18px;height:18px}
+.tp i.gi{background:#fff;box-shadow:0 0 0 1px var(--borde),0 10px 22px -12px rgba(0,0,0,.35)}.tp i.gi .logo-g{width:26px;height:26px}
 .fin .in{display:grid;gap:18px;justify-items:center;text-align:center}
+.fin footer{position:absolute;left:0;right:0;bottom:0;background:none}
 footer{padding:26px 18px 34px;text-align:center;color:rgba(244,241,234,.55);font-size:14px;background:#0a0c12}
 footer .logo{font-size:18px}
-@media (min-width:640px){.tres-pasos{grid-template-columns:repeat(3,1fr)}.tp{flex-direction:column;text-align:center;padding:24px 18px}.planes{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:639px){.plan.llave ul{display:none}.plan.llave p{display:block!important;margin:2px 0 10px}.plan.dest p{display:none}}
+@media (min-width:640px){.planes{grid-template-columns:1fr 1fr}.plan{padding:22px}.plan .pc{flex-direction:column;align-items:flex-start;gap:2px}.plan .pr{font-size:34px}}
+@media (min-width:960px){.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:980px;align-items:stretch}.cin{justify-content:space-between}.res{justify-content:space-between;padding:26px}.big{font-size:52px}.hs{font-size:32px}.hl{font-size:17px}.opq{height:48px;font-size:15px}.cuenta .in{gap:28px}}
+@media (max-height:700px){.precios .in{gap:12px}.plan p{display:none}.hl{font-size:15px}.pq{gap:5px}.cuenta .in{gap:12px}.tp{padding:12px 14px}.arr .in{gap:16px}.precios .k,.cuenta .k{display:none}.plan{padding:13px 16px}.plan ul{margin:4px 0 9px;gap:3px;font-size:14px}.plan .cta,.plan .sec{min-height:44px}.ancla{padding:10px 14px;gap:6px}.opq{height:40px}.cin{gap:9px}.res{padding:14px;gap:10px}.big{font-size:32px}}
+@media (min-width:640px){.tres-pasos{grid-template-columns:repeat(3,1fr)}.tp{flex-direction:column;text-align:center;padding:24px 18px}}
 @media (min-width:960px){
   .top nav{display:flex}.top .cta{margin-left:0}
   .hero{grid-template-columns:1.1fr .9fr;text-align:left;justify-items:start;gap:40px;align-items:center}
@@ -401,7 +456,7 @@ footer .logo{font-size:18px}
   .pasos li{display:grid}.pasos li:not(.on){opacity:.55}
   .pest,.pasos{max-width:470px;grid-column:1}
 }
-@media (max-width:959px) and (max-height:700px){.sl{padding-top:70px;padding-bottom:16px}.como .k,.hero .k{display:none}.pe{height:44px}.como .in{gap:10px}h2{font-size:28px}}
+@media (max-width:959px) and (max-height:700px){.hero .k{display:none}.pe{height:44px}.como .in{gap:10px}h2{font-size:28px}}
 @media (max-width:380px){.cta{padding:0 20px;font-size:16px}.sec{padding:0 16px;font-size:15px}.pe{font-size:14px;padding:0 9px;gap:7px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 `
@@ -413,10 +468,11 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>miTextil — Tu fábrica ordenada, en el celular</title>
-<meta name="description" content="Pedidos, stock, taller y caja de tu fábrica de ropa, en el celular. Tan simple que lo usás desde el primer día. 30 días gratis.">
-<meta property="og:title" content="miTextil — Tu fábrica ordenada, en el celular">
-<meta property="og:description" content="Pedidos, stock, taller y caja, en un solo lugar. 30 días gratis.">
+<title>miTextil | Tu fábrica en el celular</title>
+<meta name="description" content="Pedidos, stock, taller y caja. 30 días gratis.">
+<meta property="og:title" content="miTextil | Tu fábrica en el celular">
+<meta property="og:description" content="Pedidos, stock, taller y caja. 30 días gratis.">
+<meta property="og:image" content="${APP}/icons/icon-512.png">
 <meta property="og:url" content="https://mitextil.com">
 <meta name="theme-color" content="#11141d">
 <link rel="icon" type="image/png" href="${APP}/icons/icon-192.png">
@@ -427,7 +483,7 @@ const html = `<!DOCTYPE html>
 <body>
 <header class="top">
   <a class="logo" href="/">mi<span>Textil</span></a>
-  <nav aria-label="Secciones"><a href="#como">Cómo se usa</a><a href="#arrancar">Cómo arrancás</a><a href="#precios">Precios</a></nav>
+  <nav aria-label="Secciones"><a href="#como">Cómo se usa</a><a href="#cuenta">Calculadora</a><a href="#precios">Precios</a></nav>
   <a class="cta chica" href="${APP}">Probar gratis</a>
 </header>
 <main>
@@ -436,7 +492,7 @@ const html = `<!DOCTYPE html>
     <div>
       <span class="k rv">Para fábricas y talleres de ropa</span>
       <h1 class="rv" style="--d:.08s"><span class="ln">Tu fábrica ordenada,</span><span class="ln grad">en el celular.</span></h1>
-      <p class="lead rv" style="--d:.16s">Pedidos, stock, taller y caja.<br>Fácil desde el primer día.</p>
+      <p class="lead rv" style="--d:.16s">Pedidos, stock, taller y caja.</p>
       <div class="ctas rv" style="--d:.24s"><a class="cta" href="${APP}">Probar gratis 30 días</a><a class="sec dsk" href="#como">Ver cómo se usa</a></div>
     </div>
     <div class="rv" style="--d:.2s;position:relative">
@@ -447,7 +503,7 @@ const html = `<!DOCTYPE html>
 
 <section class="sl como" id="como">
   <div class="in">
-    <div class="cab2"><span class="k rv">Mirá cómo se usa</span><h2 class="rv" style="--d:.08s"><span class="ln">Cada cosa,</span><span class="ln">en tres toques.</span></h2></div>
+    <div class="cab2"><h2 class="rv"><span class="ln">Mirá algunas funciones</span></h2></div>
     <div class="pest rv" style="--d:.14s" role="tablist" aria-label="Qué querés hacer">
       ${DEMOS.map((d, i) => `<button class="pe${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" data-demo="${d.k}" style="--c:var(--${d.c})"><i>${ic(d.icono)}</i><span class="lg">${d.t}</span><span class="cr">${d.corto}</span></button>`).join('')}
     </div>
@@ -458,44 +514,59 @@ const html = `<!DOCTYPE html>
   </div>
 </section>
 
-<section class="sl arr" id="arrancar">
+<section class="sl cuenta" id="cuenta">
   <div class="in">
-    <div><span class="k rv">Cómo arrancás</span><h2 class="rv" style="--d:.08s"><span class="ln">Hoy mismo,</span><span class="ln">sin instalar nada.</span></h2></div>
-    <div class="tres-pasos">
-      <div class="tp rv" style="--c:var(--marca);--d:.12s"><i>${ic('usuarios')}</i><span><span class="nn">PASO 1</span><b>Entrás con Google</b><small>Desde el celular o la compu. Sin tarjeta.</small></span></div>
-      <div class="tp rv" style="--c:var(--stock);--d:.2s"><i>${ic('contar')}</i><span><span class="nn">PASO 2</span><b>Contás lo que tenés</b><small>Prenda por prenda, talle por talle.</small></span></div>
-      <div class="tp rv" style="--c:var(--ventas);--d:.28s"><i>${ic('ventas')}</i><span><span class="nn">PASO 3</span><b>Anotás tu primer pedido</b><small>Y ya sabés qué entregar y quién te debe.</small></span></div>
+    <div><span class="k rv">Calculadora</span><h2 class="rv" style="--d:.08s"><span class="ln">¿Cuánto se te escapa?</span></h2></div>
+    <div class="calc rv" style="--d:.14s">
+      <div class="cin">${PREG.map(q => `<div class="pq"><span class="hl" id="l-${q.k}">${q.t}</span><div class="opc" role="group" aria-labelledby="l-${q.k}" data-q="${q.k}" style="--c:var(--${q.c})">${q.ops.map(([t, v], i) => `<button class="opq${i === q.d ? ' on' : ''}" type="button" aria-pressed="${i === q.d}" data-v="${v}">${t}</button>`).join('')}</div></div>`).join('')}</div>
+      <div class="res" aria-live="polite">
+        <div class="rnum"><span class="big">≈ <span data-k="plata">$590.000</span></span><span class="lb">se te escapan por mes</span></div>
+        <div class="rh"><span class="hs">≈ <span data-k="horas">28 h</span></span><span class="lb">perdidas buscando y contando</span></div>
+        <a class="cta" href="#precios">Ver cuánto cuesta</a>
+      </div>
     </div>
-    <a class="cta rv" style="--d:.34s" href="${APP}">Empezar gratis</a>
   </div>
 </section>
 
 <section class="sl precios" id="precios">
   <div class="in">
-    <div><span class="k rv">Precios</span><h2 class="rv" style="--d:.08s"><span class="ln">Simple,</span><span class="ln">sin sorpresas.</span></h2></div>
+    <div><span class="k rv">Precios</span><h2 class="rv" style="--d:.08s"><span class="ln">Cuesta menos que un pedido</span></h2></div>
+    <div class="ancla rv" style="--d:.1s">
+      <div class="ab v"><span>Se te escapa</span><span class="tr"><i></i></span><b data-k="ancV">$590.000</b></div>
+      <div class="ab c"><span>miTextil</span><span class="tr"><i id="barP" style="--p:12%"></i></span><b>$${PRECIO.toLocaleString('es-AR')}</b></div>
+    </div>
     <div class="planes">
-      <div class="plan rv" style="--d:.1s"><h3>Prueba</h3><div class="pr">$0</div><p>30 días con todo, sin tarjeta.</p>
-        <ul><li>${ic('check')}Pedidos, stock, taller y caja</li><li>${ic('check')}En el celular y en la compu</li><li>${ic('check')}Tus datos quedan si seguís</li></ul>
-        <a class="sec" href="${APP}">Probar gratis</a></div>
-      <div class="plan dest rv" style="--d:.18s"><span class="tag">El más elegido</span><h3>Pro</h3><div class="pr">$69.000 <small>/mes</small></div><p>Un precio por fábrica, todo incluido.</p>
-        <ul><li>${ic('check')}Todo lo de la prueba</li><li>${ic('check')}Tu equipo, cuando quieras sumarlo</li><li>${ic('check')}Ayuda por WhatsApp</li><li>${ic('check')}Cancelás cuando quieras</li></ul>
-        <a class="cta" href="${APP}">Empezar 30 días gratis</a></div>
-      <div class="plan rv" style="--d:.26s"><h3>Llave en mano</h3><div class="pr">A medida</div><p>Lo dejamos andando por vos.</p>
-        <ul><li>${ic('check')}Cargamos tus prendas y tu stock</li><li>${ic('check')}Te enseñamos en tu fábrica</li><li>${ic('check')}Ayuda directa</li></ul>
-        <a class="sec" href="${WA('Hola, quiero info sobre el plan Llave en mano de miTextil.')}" ${AFUERA}>${ic('wa')}Hablar por WhatsApp</a></div>
+      <div class="plan dest rv" style="--d:.16s"><div class="pc"><h3>Pro <span class="tag">30 días gratis</span></h3><div class="pr">$${PRECIO.toLocaleString('es-AR')}<small>/mes</small></div></div><p>Lo usás vos y tu equipo.</p>
+        <ul><li>${ic('check')}Ventas, stock, taller y caja</li><li>${ic('check')}En el celular y en la compu</li><li>${ic('check')}Todo tu equipo, un precio</li></ul>
+        <a class="cta" href="${APP}">Probar gratis</a></div>
+      <div class="plan llave rv" style="--d:.24s"><div class="pc"><h3>Llave en mano</h3><div class="pr">A medida</div></div><p>Todo lo de Pro, y lo cargamos por vos.</p>
+        <ul><li>${ic('check')}Cargamos tus prendas y stock</li><li>${ic('check')}Te enseñamos en tu fábrica</li><li>${ic('check')}Ayuda directa por WhatsApp</li></ul>
+        <a class="sec" href="${WA('Hola, quiero info sobre el plan Llave en mano de miTextil.')}" ${AFUERA}>${WHATS}Hablar por WhatsApp</a></div>
     </div>
   </div>
 </section>
 
-<section class="sl osc fin" style="min-height:70svh">
+<section class="sl arr" id="arrancar">
   <div class="in">
-    <h2 class="rv"><span class="ln">Dejá el cuaderno.</span><span class="ln grad">Probalo hoy.</span></h2>
-    <p class="lead rv" style="--d:.1s;margin-left:auto;margin-right:auto">30 días gratis. Sin tarjeta.</p>
-    <a class="cta rv" style="--d:.18s" href="${APP}">Empezar gratis con Google</a>
+    <div><span class="k rv">Cómo arrancás</span><h2 class="rv" style="--d:.08s"><span class="ln">Sin instalar nada</span></h2></div>
+    <div class="tres-pasos">
+      <div class="tp rv" style="--c:var(--marca);--d:.12s"><i class="gi">${GOOGLE}</i><span><span class="nn">PASO 1</span><b>Entrás con Google</b><small>Sin tarjeta.</small></span></div>
+      <div class="tp rv" style="--c:var(--stock);--d:.2s"><i>${ic('contar')}</i><span><span class="nn">PASO 2</span><b>Contás lo que tenés</b><small>Talle por talle.</small></span></div>
+      <div class="tp rv" style="--c:var(--ventas);--d:.28s"><i>${ic('ventas')}</i><span><span class="nn">PASO 3</span><b>Anotás un pedido</b><small>Y ya sabés quién te debe.</small></span></div>
+    </div>
+    <a class="cta rv" style="--d:.34s" href="${APP}">Empezar gratis</a>
   </div>
 </section>
+
+<section class="sl osc fin" id="fin">
+  <div class="in">
+    <h2 class="rv"><span class="ln">Dejá el cuaderno</span></h2>
+    <p class="lead rv" style="--d:.1s;margin-left:auto;margin-right:auto">Probalo 30 días gratis, sin tarjeta.</p>
+    <a class="cta rv" style="--d:.18s" href="${APP}"><span class="g">${GOOGLE}</span>Empezar con Google</a>
+  </div>
+  <footer><a class="logo" href="/">mi<span>Textil</span></a><div>© 2026</div></footer>
+</section>
 </main>
-<footer><a class="logo" href="/">mi<span>Textil</span></a><div>© 2026 miTextil · Para fábricas de ropa</div></footer>
 <script>${JS()}</script>
 </body>
 </html>
@@ -506,8 +577,16 @@ function JS() {
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // el celular se achica según el alto de la pantalla
-function fit(){const d=innerWidth>=960;$$('.celw').forEach(c=>{const f=parseFloat(d?c.dataset.fd:c.dataset.f);const s=Math.min(d?1:.92,(innerHeight*f*(!d&&innerHeight<700?.84:1))/650,(innerWidth-36)/320);c.style.setProperty('--s',s.toFixed(3))})}
-fit();addEventListener('resize',fit);
+// cada texto en una línea: si no entra, la letra se achica (hasta 60%)
+const UNA='h1 .ln,h2 .ln,.lead,.k,.tp b,.tp small,.pasos b,.pasos small,.plan p,.plan li,.plan h3,footer div,.hl,.opq,.lb,.ab span,.ab b,.plan .pr,.big,.hs';
+function una(r=document){$$(UNA,r).forEach(e=>{if(!e.offsetParent)return;e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);const min=fs*.6;while(e.scrollWidth>e.clientWidth+1&&fs>min){fs-=.5;e.style.fontSize=fs+'px'}})}
+// el celular ocupa el lugar que queda en su tramo, dejando aire arriba y abajo
+function fit(){const d=innerWidth>=960;$$('.sl').forEach(sec=>{const cs=$$('.celw',sec);if(!cs.length)return;cs.forEach(c=>c.style.setProperty('--s','.5'));
+  const st=getComputedStyle(sec),inn=sec.querySelector('.in'),resto=d?0:inn.offsetHeight-cs[0].offsetHeight;
+  const lugar=innerHeight-parseFloat(st.paddingTop)-parseFloat(st.paddingBottom)-resto;
+  const s=Math.max(.34,Math.min(d?.95:.9,lugar/650,(innerWidth-36)/320));cs.forEach(c=>c.style.setProperty('--s',s.toFixed(3)))})}
+function acomodar(){una();fit()}
+acomodar();addEventListener('resize',acomodar);document.fonts&&document.fonts.ready.then(acomodar);
 // aparece al llegar
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.18});$$('.sl').forEach(s=>io.observe(s));
 // la hora del celular es la de quien mira
@@ -552,9 +631,21 @@ const GUION={
     await x.escribir('.monto b','195.000',120);await x.tap('.fo.ef');x.q('.fo.ef').classList.add('on');x.paso(2);await x.esp(400);await x.tap('.s-cobrar .guardar');x.cerrar('.s-cobrar');x.ver('caja');await x.esp(350);x.mostrar('.vista[data-v=caja] .nuevo');x.q('.sb').textContent='$380.000';x.aviso('Entró $195.000 de Moda Sur');await x.esp(1800)},
 };
 
+// ── la calculadora: pedidos por semana × lo que vale un pedido, y cuántos son ──
+const CALC={ped:20,val:250000,per:3},PERD=${PERDIDA},MPER=${MIN_PERSONA},MPED=${MIN_PEDIDO},HORA=${HORA},PRECIO=${PRECIO};
+const pesos=v=>'$'+Math.round(v).toLocaleString('es-AR');
+const put=(k,v)=>$$('[data-k="'+k+'"]').forEach(e=>{e.textContent=v});
+const ya={};function cuenta(k,v,fmt){const a=ya[k]===undefined?v:ya[k];ya[k]=v;const id=(ya[k+'#']||0)+1;ya[k+'#']=id;if(RM||a===v){put(k,fmt(v));return}const t0=performance.now();const paso=n=>{if(ya[k+'#']!==id)return;const q=Math.min(1,(n-t0)/600),e=1-Math.pow(1-q,3);put(k,fmt(a+(v-a)*e));if(q<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)}
+function calcular(){const ped=CALC.ped*4.3,min=CALC.per*MPER*22+ped*MPED,plata=Math.round((ped*CALC.val*PERD+min/60*HORA)/1000)*1000;
+  cuenta('plata',plata,pesos);cuenta('horas',min/60,h=>Math.round(h)+' h');put('ancV',pesos(plata));
+  const b=document.getElementById('barP');b&&b.style.setProperty('--p',Math.max(2,Math.min(100,PRECIO/plata*100)).toFixed(1)+'%')}
+$$('.opc').forEach(g=>$$('.opq',g).forEach(b=>b.addEventListener('click',()=>{CALC[g.dataset.q]=+b.dataset.v;$$('.opq',g).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});calcular()})));
+calcular();
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){ya.plata=0;ya.horas=0;calcular();o.disconnect()}}),{threshold:.4}).observe(document.querySelector('.res'));
+
 // cada celular corre solo mientras se ve (y, en Cómo se usa, si es el de la pestaña elegida)
 const M={};
-function pasoDe(k){return i=>{const ol=document.querySelector('.pasos[data-demo="'+k+'"]');ol&&$$('li',ol).forEach((l,j)=>l.classList.toggle('on',j===i))}}
+function pasoDe(k){return i=>{const ol=document.querySelector('.pasos[data-demo="'+k+'"]');if(!ol)return;$$('li',ol).forEach((l,j)=>l.classList.toggle('on',j===i));una(ol)}}
 M.hero=motor(document.getElementById('cel-hero'),GUION.hero);
 ['pedido','contar','taller','cobrar'].forEach(k=>M[k]=motor(document.getElementById('cel-'+k),GUION[k],pasoDe(k)));
 $$('.pant').forEach(p=>{const v=p.querySelector('.vista');v&&v.classList.add('on')});
@@ -567,9 +658,58 @@ $$('.pe').forEach(b=>b.addEventListener('click',()=>{activa=b.dataset.demo;
   $$('.pe').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
   $$('.escena>.celw').forEach(c=>c.classList.toggle('on',c.dataset.demo===activa));
   $$('.grupo-pasos').forEach(o=>o.classList.toggle('on',o.dataset.demo===activa));
-  pasoDe(activa)(0);M[activa].stop();actualizar()}));
+  pasoDe(activa)(0);una();M[activa].stop();actualizar()}));
 `
 }
 
 writeFileSync(new URL('./index.html', import.meta.url), html)
+
+// ── demo.html: UNA demo sola (la de #pedido, #contar, #taller o #cobrar), para mostrarla adentro de la app
+// (Así se hace). Mismo celular, mismo guion y mismos 3 pasos que la landing. Se copia a la app (public/demo.html):
+// si cambia una demo acá, se vuelve a correr build.mjs y se sube también la app.
+const JSs = JS()
+const BASE = JSs.slice(0, JSs.indexOf('// el celular ocupa'))
+const MOTOR = JSs.slice(JSs.indexOf('// ── el motor de las demos'), JSs.indexOf('// ── la calculadora'))
+const demo = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>miTextil | Así se hace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
+<style>${CSS.replace(/\n\s*/g, '\n').trim()}
+html,body{height:100%;margin:0;background:transparent;scroll-snap-type:none;overflow:hidden}
+.dm{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8px}
+.dm>.celw{display:none}.dm>.celw.on{display:block}
+.dm .pasos{max-width:420px}
+</style>
+</head>
+<body>
+<main class="dm">
+${DEMOS.map(d => celular({ id: 'cel-' + d.k, ...d.cel }).replace('class="celw"', 'class="celw" data-demo="' + d.k + '"')).join('')}
+${DEMOS.map(pasosHTML).join('')}
+</main>
+<script>${BASE}
+${MOTOR}
+const K=['pedido','contar','taller','cobrar'].includes(location.hash.slice(1))?location.hash.slice(1):'pedido';
+$$('.dm>.celw').forEach(c=>c.classList.toggle('on',c.dataset.demo===K));$$('.grupo-pasos').forEach(o=>o.classList.toggle('on',o.dataset.demo===K));
+$$('.pant').forEach(p=>{const v=p.querySelector('.vista');v&&v.classList.add('on')});
+const OL=document.querySelector('.grupo-pasos.on');
+function paso(i){$$('li',OL).forEach((l,j)=>l.classList.toggle('on',j===i));una(OL)}
+function fit(){const c=document.querySelector('.dm>.celw.on');const s=Math.max(.3,Math.min(1,(innerHeight-16-12-OL.offsetHeight)/650,(innerWidth-16)/320));c.style.setProperty('--s',s.toFixed(3))}
+function acomodar(){una();fit()}
+acomodar();addEventListener('resize',acomodar);document.fonts&&document.fonts.ready.then(acomodar);
+(function hora(){const d=new Date(),t=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');$$('.hr').forEach(e=>e.textContent=t);setTimeout(hora,60000-d.getSeconds()*1000)})();
+const M=motor(document.getElementById('cel-'+K),GUION[K],paso);
+if(!RM)M.start();
+document.addEventListener('visibilitychange',()=>{if(RM)return;document.hidden?M.stop():M.start()});
+</script>
+</body>
+</html>`
+writeFileSync(new URL('./demo.html', import.meta.url), demo)
+const APP_PUBLIC = new URL('../mitextil/public/', import.meta.url)
+if (existsSync(APP_PUBLIC)) writeFileSync(new URL('demo.html', APP_PUBLIC), demo)
+console.log('demo.html', (demo.length / 1024).toFixed(1), 'KB', existsSync(APP_PUBLIC) ? '(también en la app)' : '')
 console.log('index.html', (html.length / 1024).toFixed(1), 'KB')

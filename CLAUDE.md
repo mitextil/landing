@@ -1,11 +1,32 @@
 # CLAUDE.md — mitextil.com (landing)
 
-- **Se edita `build.mjs`, nunca `index.html` a mano** (se regenera con `node build.mjs`).
-- Después de cada cambio: `node scripts/capturas.mjs` (360x800, 320x600, 1366x720: nada cortado ni de costado;
-  mirar las capturas de `shots/`) y `node scripts/demos.mjs` (las 4 demos del celular llegan al final sin errores).
-  Usan el Playwright de `c:\proyectos\agendajuridica`.
+- **Se edita `build.mjs`, nunca `index.html` ni `demo.html` a mano** (se regeneran con `node build.mjs`).
+- Después de cada cambio, correr:
+  - `node scripts/capturas.mjs 360x800 320x600 360x640 390x844 1366x720 1440x810 1280x650`: nada cortado ni de
+    costado, y cada tramo entra entero en la pantalla. Mirar las capturas de `shots/`.
+  - `node scripts/demos.mjs`: las 4 demos del celular llegan al final sin errores.
+  - `node scripts/calculadora.mjs`: las cuentas cambian y el número de Precios es el mismo.
+  - Los tres usan el Playwright de `c:\proyectos\agendajuridica`.
+- **El scroll va de tramo en tramo** (scroll-snap). Cada sección (`.sl`) entra entera en una pantalla, con aire
+  arriba y abajo (`--aire`). Si algo no entra, se acorta el texto o se esconde lo secundario en pantallas bajas;
+  nunca se deja una sección más alta que la pantalla.
+- **Cada texto en una sola línea.** La letra se achica sola hasta 60% (`una()` en el JS, lista `UNA`). Si un texto
+  nuevo puede no entrar, sumarlo a `UNA` y al chequeo de `capturas.mjs`.
 - El celular muestra la app de verdad (mismos colores por sección que `app.mitextil.com`). Si la app cambia una
   pantalla que sale en una demo, actualizar acá su copia (`V` y `H` en build.mjs).
+- **`demo.html`** es una demo sola (`#pedido`, `#contar`, `#taller`, `#cobrar`) que la app muestra en "Así se hace".
+  `build.mjs` la copia también a `../mitextil/public/demo.html`: si cambia una demo, hay que subir también la app.
+- **La calculadora** usa supuestos prudentes, comentados en `build.mjs`:
+  - pierde el 2% de lo que vende;
+  - 15 minutos por persona por día;
+  - 8 minutos por pedido;
+  - la hora vale $6.000.
+
+  Si cambia un supuesto, corregir el comentario y `calculadora.mjs`.
+- Los logos de marca van solo donde se nombra la marca: el de Google en "con Google" y el de WhatsApp en
+  "Hablar por WhatsApp".
+- La pestaña y la vista previa del enlace llevan `miTextil | …`, con una barra vertical y no con un guion largo.
 - Español rioplatense, voseo, frases cortas. Sin promesas que no se puedan respaldar ("usado por…", "funciona sin
-  conexión"). Precio Pro igual a `src/lib/plan.js` de la app; prueba de 30 días como la app.
+  conexión"). El precio Pro (`PRECIO`) tiene que ser igual al de `src/lib/plan.js` de la app. La prueba es de
+  30 días, como en la app.
 - Cada push a `main` publica (Vercel).
