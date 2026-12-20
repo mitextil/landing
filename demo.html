@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>miTextil | Así se hace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
-<style>/* VOICE  fabricante a fabricante, voseo, frases cortas, nada de jerga
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans.woff2) format('woff2-variations'),url(fonts/dm-sans.woff2) format('woff2')}
+/* VOICE  fabricante a fabricante, voseo, frases cortas, nada de jerga
 PICTURE el celular con la app real y un dedo que la usa; cada sección de la app con su color
 COLOUR el oscuro de la app (tinta azulada con la luz del logo) y el crema de la hoja; un color por módulo
 TYPE   DM Sans en todo (la de la app) */
@@ -492,7 +492,7 @@ const UNA='h1 .ln,h2 .ln,.lead,.k,.tp b,.tp small,.pasos b,.pasos small,.plan p,
 function una(r=document){$$(UNA,r).forEach(e=>{if(!e.offsetParent)return;e.style.fontSize='';let fs=parseFloat(getComputedStyle(e).fontSize);const min=fs*.6;while(e.scrollWidth>e.clientWidth+1&&fs>min){fs-=.5;e.style.fontSize=fs+'px'}})}
 
 // ── el motor de las demos: un guion por celular, que se repite mientras se ve ──
-function motor(cel,guion,onPaso){
+function motor(cel,guion,onPaso,onFin){
   const pant=cel.querySelector('.pant'),orig=pant.innerHTML;let tk={v:false};
   // el globo: afuera de la pantalla (la letra no se achica con el celular), al lado de lo que se toca
   const celw=cel.parentNode,ol=celw.dataset.demo&&document.querySelector('.pasos[data-demo="'+celw.dataset.demo+'"]');
@@ -535,7 +535,7 @@ function motor(cel,guion,onPaso){
       async escribir(s,txt,ms=95){const el=q(s);el.classList.add('escribe');el.textContent='';for(const ch of txt){el.textContent+=ch;await x.esp(ms)}await x.esp(250);el.classList.remove('escribe')},
     };return x}
   return{
-    start(){if(tk.v)return;tk={v:true};const t=tk;(async()=>{while(t.v){pant.innerHTML=orig;g&&g.classList.remove('on');const x=api(t);try{await guion(x);await x.esp(2400)}catch(e){if(e!=='fin')console.error('demo',e);return}}})()},
+    start(){if(tk.v)return;tk={v:true};const t=tk;(async()=>{while(t.v){pant.innerHTML=orig;g&&g.classList.remove('on');const x=api(t);try{await guion(x);await x.esp(onFin?1500:2400)}catch(e){if(e!=='fin')console.error('demo',e);return}if(onFin){onFin();return}}})()},
     stop(){tk.v=false;pant.innerHTML=orig;g&&g.classList.remove('on');const v=pant.querySelector('.vista');if(v){v.classList.add('on');pant.dataset.m=v.dataset.m}},
   }
 }

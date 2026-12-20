@@ -1,7 +1,7 @@
 // Landing de miTextil (mitextil.com). Se edita ESTE archivo y se corre `node build.mjs`:
 // escribe index.html (no editarlo a mano). Mismo método que agendajuridica.com: el celular
 // con la app de verdad (los mismos colores por sección) y un dedo que la usa, paso a paso.
-import { writeFileSync, existsSync } from 'node:fs'
+import { writeFileSync, existsSync, copyFileSync, mkdirSync } from 'node:fs'
 
 const APP = 'https://app.mitextil.com'
 const WHATSAPP = '1150945709' // el mismo número de contacto que agendajuridica.com
@@ -189,6 +189,7 @@ const DEMOS = [
 ]
 
 const CSS = `
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url(fonts/dm-sans.woff2) format('woff2-variations'),url(fonts/dm-sans.woff2) format('woff2')}
 /* VOICE  fabricante a fabricante, voseo, frases cortas, nada de jerga
    PICTURE el celular con la app real y un dedo que la usa; cada sección de la app con su color
    COLOUR el oscuro de la app (tinta azulada con la luz del logo) y el crema de la hoja; un color por módulo
@@ -508,8 +509,7 @@ const html = `<!DOCTYPE html>
 <meta property="og:url" content="https://mitextil.com">
 <meta name="theme-color" content="#11141d">
 <link rel="icon" type="image/png" href="${APP}/icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>${CSS.replace(/\n\s*/g, '\n').trim()}</style>
 </head>
 <body>
@@ -625,7 +625,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 (function hora(){const d=new Date(),t=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');$$('.hr').forEach(e=>e.textContent=t);setTimeout(hora,60000-d.getSeconds()*1000)})();
 
 // ── el motor de las demos: un guion por celular, que se repite mientras se ve ──
-function motor(cel,guion,onPaso){
+function motor(cel,guion,onPaso,onFin){
   const pant=cel.querySelector('.pant'),orig=pant.innerHTML;let tk={v:false};
   // el globo: afuera de la pantalla (la letra no se achica con el celular), al lado de lo que se toca
   const celw=cel.parentNode,ol=celw.dataset.demo&&document.querySelector('.pasos[data-demo="'+celw.dataset.demo+'"]');
@@ -668,7 +668,7 @@ function motor(cel,guion,onPaso){
       async escribir(s,txt,ms=95){const el=q(s);el.classList.add('escribe');el.textContent='';for(const ch of txt){el.textContent+=ch;await x.esp(ms)}await x.esp(250);el.classList.remove('escribe')},
     };return x}
   return{
-    start(){if(tk.v)return;tk={v:true};const t=tk;(async()=>{while(t.v){pant.innerHTML=orig;g&&g.classList.remove('on');const x=api(t);try{await guion(x);await x.esp(2400)}catch(e){if(e!=='fin')console.error('demo',e);return}}})()},
+    start(){if(tk.v)return;tk={v:true};const t=tk;(async()=>{while(t.v){pant.innerHTML=orig;g&&g.classList.remove('on');const x=api(t);try{await guion(x);await x.esp(onFin?1500:2400)}catch(e){if(e!=='fin')console.error('demo',e);return}if(onFin){onFin();return}}})()},
     stop(){tk.v=false;pant.innerHTML=orig;g&&g.classList.remove('on');const v=pant.querySelector('.vista');if(v){v.classList.add('on');pant.dataset.m=v.dataset.m}},
   }
 }
@@ -703,7 +703,10 @@ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){ya.plata=0;
 const M={};
 function pasoDe(k){return i=>{const ol=document.querySelector('.pasos[data-demo="'+k+'"]');if(!ol)return;$$('li',ol).forEach((l,j)=>l.classList.toggle('on',j===i));una(ol)}}
 M.hero=motor(document.getElementById('cel-hero'),GUION.hero);
-['pedido','contar','taller','cobrar'].forEach(k=>M[k]=motor(document.getElementById('cel-'+k),GUION[k],pasoDe(k)));
+// al terminar una demo pasa sola a la que sigue (Vender → Contar → Fabricar → Cobrar → Vender)
+const ORDEN=['pedido','contar','taller','cobrar'];
+function siguiente(k){const b=document.querySelector('.pe[data-demo="'+ORDEN[(ORDEN.indexOf(k)+1)%ORDEN.length]+'"]');b&&b.click()}
+ORDEN.forEach(k=>M[k]=motor(document.getElementById('cel-'+k),GUION[k],pasoDe(k),()=>siguiente(k)));
 $$('.pant').forEach(p=>{const v=p.querySelector('.vista');v&&v.classList.add('on')});
 let activa='pedido';const vis={};
 function actualizar(){if(RM)return;M.hero[vis.hero?'start':'stop']();['pedido','contar','taller','cobrar'].forEach(k=>M[k][vis.como&&k===activa?'start':'stop']())}
@@ -733,8 +736,7 @@ const demo = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>miTextil | Así se hace</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>${CSS.replace(/\n\s*/g, '\n').trim()}
 html,body{height:100%;margin:0;background:transparent;scroll-snap-type:none;overflow:hidden}
 .dm{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:8px}
@@ -766,6 +768,7 @@ document.addEventListener('visibilitychange',()=>{if(RM)return;document.hidden?M
 </html>`
 writeFileSync(new URL('./demo.html', import.meta.url), demo)
 const APP_PUBLIC = new URL('../mitextil/public/', import.meta.url)
-if (existsSync(APP_PUBLIC)) writeFileSync(new URL('demo.html', APP_PUBLIC), demo)
+// la letra va en el mismo sitio (sin pedírsela a Google: dos conexiones menos al abrir); demo.html la usa en la app
+if (existsSync(APP_PUBLIC)) { writeFileSync(new URL('demo.html', APP_PUBLIC), demo); mkdirSync(new URL('fonts/', APP_PUBLIC), { recursive: true }); copyFileSync(new URL('./fonts/dm-sans.woff2', import.meta.url), new URL('fonts/dm-sans.woff2', APP_PUBLIC)) }
 console.log('demo.html', (demo.length / 1024).toFixed(1), 'KB', existsSync(APP_PUBLIC) ? '(también en la app)' : '')
 console.log('index.html', (html.length / 1024).toFixed(1), 'KB')

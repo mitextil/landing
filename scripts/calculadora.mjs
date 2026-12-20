@@ -1,12 +1,13 @@
 // La calculadora: arranca en ≈ $598.000 y 28 h; tocar opciones cambia el número; el de Precios es el mismo.
 // Uso: node scripts/calculadora.mjs
 import { createRequire } from 'node:module'
-import { pathToFileURL } from 'node:url'
+import { servir } from './servidor.mjs'
+const BASE = await servir()
 const { chromium } = createRequire('C:/proyectos/agendajuridica/package.json')('playwright')
 const b = await chromium.launch({ channel: 'chrome' }); let mal = 0
 for (const [w, h] of [[360, 800], [1366, 720]]) {
   const p = await b.newPage({ viewport: { width: w, height: h } }); const err = []; p.on('pageerror', e => err.push(e.message))
-  await p.goto(pathToFileURL(process.cwd() + '/index.html').href)
+  await p.goto(BASE + '/index.html')
   await p.evaluate(() => document.getElementById('cuenta').scrollIntoView()); await p.waitForTimeout(1400)
   const leer = () => p.evaluate(() => ['plata', 'horas', 'ancV'].map(k => document.querySelector(`[data-k="${k}"]`).textContent))
   const a = await leer()

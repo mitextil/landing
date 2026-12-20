@@ -35,3 +35,7 @@
   conexión"). El precio Pro (`PRECIO`) tiene que ser igual al de `src/lib/plan.js` de la app. La prueba es de
   30 días, como en la app.
 - Cada push a `main` publica (Vercel).
+- **La letra es propia** (`fonts/dm-sans.woff2`, DM Sans variable latin): nada de Google Fonts (dos conexiones menos).
+  `build.mjs` la copia también a `../mitextil/public/fonts/` para `demo.html`. `vercel.json` la cachea un año.
+- Las pruebas sirven la carpeta por http (`scripts/servidor.mjs`): por file:// el navegador bloquea la letra.
+- En Cómo se usa, al terminar una demo pasa sola a la siguiente (`siguiente()`); `demo.html` (una sola) se repite.

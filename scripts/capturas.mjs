@@ -1,7 +1,8 @@
 // Capturas de la landing en celular y compu: node scripts/capturas.mjs [ancho x alto ...]
 // Usa el Playwright de agendajuridica. Guarda en shots/ y avisa si algo se sale de la pantalla o queda cortado.
 import { createRequire } from 'node:module'
-import { pathToFileURL } from 'node:url'
+import { servir } from './servidor.mjs'
+const BASE = await servir()
 import { mkdirSync } from 'node:fs'
 const { chromium } = createRequire('C:/proyectos/agendajuridica/package.json')('playwright')
 const tam = (process.argv.slice(2).length ? process.argv.slice(2) : ['360x800', '320x600', '1366x720']).map(s => s.split('x').map(Number))
@@ -10,7 +11,7 @@ const b = await chromium.launch({ channel: 'chrome' })
 for (const [w, h] of tam) {
   const p = await b.newPage({ viewport: { width: w, height: h } })
   const errores = []; p.on('pageerror', e => errores.push(e.message))
-  await p.goto(pathToFileURL(process.cwd() + '/index.html').href); await p.waitForTimeout(1200)
+  await p.goto(BASE + '/index.html'); await p.waitForTimeout(1200)
   const ancho = await p.evaluate(() => document.documentElement.scrollWidth)
   if (ancho > w) console.log('FALLA', w, 'se sale de costado', ancho)
   for (const id of ['inicio', 'como', 'cuenta', 'precios', 'arrancar', 'fin']) {

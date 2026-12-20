@@ -1,13 +1,14 @@
 // Que cada demo llegue al final (su último aviso) sin errores: node scripts/demos.mjs
 import { createRequire } from 'node:module'
-import { pathToFileURL } from 'node:url'
+import { servir } from './servidor.mjs'
+const BASE = await servir()
 const { chromium } = createRequire('C:/proyectos/agendajuridica/package.json')('playwright')
 const FIN = { pedido: 'Pedido de Moda Sur anotado', contar: 'Buzo canguro: hay 25', taller: 'Lista · Moda Sur pasó a Entregar', cobrar: 'Entró $195.000 de Moda Sur' }
 const b = await chromium.launch({ channel: 'chrome' })
 for (const [w, h] of [[360, 800], [1366, 720]]) {
   const p = await b.newPage({ viewport: { width: w, height: h } })
   const errores = []; p.on('pageerror', e => errores.push(e.message)); p.on('console', m => m.type() === 'error' && errores.push(m.text()))
-  await p.goto(pathToFileURL(process.cwd() + '/index.html').href); await p.waitForTimeout(800)
+  await p.goto(BASE + '/index.html'); await p.waitForTimeout(800)
   await p.evaluate(() => document.getElementById('como').scrollIntoView())
   for (const [k, txt] of Object.entries(FIN)) {
     await p.click(`.pe[data-demo="${k}"]`)
