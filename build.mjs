@@ -631,7 +631,8 @@ function una(r=document){$$(UNA,r).forEach(e=>{if(!e.offsetParent)return;e.style
 function fit(){const d=innerWidth>=960;$$('.sl').forEach(sec=>{const cs=$$('.celw',sec);if(!cs.length)return;cs.forEach(c=>c.style.setProperty('--s','.5'));
   const st=getComputedStyle(sec),inn=sec.querySelector('.in'),resto=d?0:inn.offsetHeight-cs[0].offsetHeight;
   const lugar=innerHeight-parseFloat(st.paddingTop)-parseFloat(st.paddingBottom)-resto;
-  const s=Math.max(.34,Math.min(d?.95:.9,lugar/650,(innerWidth-36)/320));cs.forEach(c=>c.style.setProperty('--s',s.toFixed(3)))})}
+  // en el celular, un poco más chico que el lugar: que quede aire arriba y abajo
+  const s=Math.max(.34,Math.min(d?.95:.8,(d?lugar:lugar-28)/650*(d?1:.9),(innerWidth-36)/320));cs.forEach(c=>c.style.setProperty('--s',s.toFixed(3)))})}
 function acomodar(){una();fit()}
 acomodar();addEventListener('resize',acomodar);document.fonts&&document.fonts.ready.then(acomodar);
 // aparece al llegar
