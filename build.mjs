@@ -29,6 +29,8 @@ const P = {
   buscar: ['M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0', 'M21 21l-6 -6'],
   lapiz: ['M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4', 'M13.5 6.5l4 4'],
   usuarios: ['M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0', 'M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2', 'M16 3.13a4 4 0 0 1 0 7.75', 'M21 21v-2a4 4 0 0 0 -3 -3.85'],
+  tienda: ['M3 21l18 0', 'M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4', 'M5 21l0 -10.15', 'M19 21l0 -10.15', 'M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4'],
+  bolsa: ['M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304z', 'M9 11v-5a3 3 0 0 1 6 0v5'],
   google: [],
 }
 const ic = (n, c = 'ic') => `<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n].map(d => `<path d="${d}"/>`).join('')}</svg>`
@@ -118,7 +120,7 @@ const V = {
       ${fila({ cls: 'f-buzo', franja: 'sem-rojo', izq: remera(NEGRO, 'M', 'buzo'), nombre: 'Buzo canguro friza', chip: 'Falta', cuando: 'Negro · M · Taller', cuandoT: 'suave', accion: '' }).replace('</div></div>', `</div><span class="num rojo"><b class="nb">0</b><small>quedan</small></span></div>`)}
       ${fila({ franja: 'sem-amar', izq: remera(AZUL, 'L', 'buzo'), nombre: 'Campera rompeviento', chip: 'Poco', chipT: 'ambar', cuando: 'Azul · L · Taller', cuandoT: 'suave' }).replace('</div></div>', `</div><span class="num"><b>3</b><small>quedan</small></span></div>`)}
       ${fila({ franja: 'borde', izq: remera(BLANCO, 'S'), nombre: 'Remera oversize', chip: 'Hay', chipT: 'verde', cuando: 'Blanco · S · Local', cuandoT: 'suave' }).replace('</div></div>', `</div><span class="num"><b>24</b><small>quedan</small></span></div>`)}
-      <div class="atajos"><span class="at at-contar">${ic('contar')}Contar lo que hay</span><span class="at"><i>${ic('mas')}</i>Prenda nueva</span><span class="at"><i>${ic('caja2')}</i>Depósito nuevo</span></div>
+      <div class="atajos"><span class="at at-contar">${ic('contar')}Contar lo que hay</span><span class="at"><i>${ic('mas')}</i>Prenda nueva</span><span class="at"><i>${ic('caja2')}</i>Lugar nuevo</span></div>
     </div></div>`,
   taller: () => `<div class="vista" data-v="taller" data-m="taller">
     ${cab('Taller', { accion: `<span class="hb">${ic('mas')}Orden</span>`, marca: 'maquina' })}
@@ -138,6 +140,23 @@ const V = {
       ${fila({ franja: 'rojo', nombre: '− $48.000', sub: 'Tela · Proveedor' })}
     </div></div>`,
 }
+
+// La tienda: lo que ve el cliente cuando abre el link (src/pages/TiendaPublica.jsx de la app). El negocio es inventado.
+const TIENDA = 'Sol Indumentaria'
+const tarjeta = (cls, color, forma, nombre, talles, precio) => `<div class="tcard ${cls}"><span class="tfoto">${remera(color, '', forma)}</span><b>${nombre}</b><small>Talles ${talles}</small><strong>${precio}</strong></div>`
+V.tienda = () => `<div class="vista vt" data-v="tienda" data-m="tienda">
+    <div class="tcab"><i class="ini">S</i><b>${TIENDA}</b><span class="sp"></span><span class="bolsa">${ic('bolsa')}<em class="nbol oculto">8</em></span></div>
+    <div class="tchips"><span class="on">Todo</span><span>Buzos</span><span>Remeras</span><span>Camperas</span><span>Joggings</span></div>
+    <div class="tgrid">
+      ${tarjeta('tc-buzo', NEGRO, 'buzo', 'Buzo canguro', 'S M L XL', '$19.500')}
+      ${tarjeta('', AZUL, 'buzo', 'Campera rompeviento', 'M L XL', '$23.000')}
+      ${tarjeta('', BLANCO, 'remera', 'Remera oversize', 'S M L XL', '$11.000')}
+      ${tarjeta('', BORDO, 'pantalon', 'Jogging friza', 'S M L', '$15.500')}
+    </div>
+    <span class="verped oculto">${ic('bolsa')}Ver mi pedido · $156.000</span></div>`
+V.wa = () => `<div class="vista vw" data-v="wa" data-m="wa">
+    <div class="wcab"><i class="ini">S</i><span><b>${TIENDA}</b><small>en línea</small></span></div>
+    <div class="wchat"><div class="msg oculto"><p>Hola! Te hago este pedido desde tu tienda:</p><p><b>Buzo canguro Negro 5M 3L</b></p><p>Total aprox.: $156.000</p><small>${'9:41'}</small></div></div></div>`
 
 // Hojas que suben desde abajo, como en la app.
 const H = {
@@ -171,17 +190,26 @@ const H = {
     <small class="lb">¿Qué y cuántas?</small>
     <div class="renglon">${remera(NEGRO, 'M', 'buzo')}<b>Buzo canguro · Negro M</b><span class="cant">10</span></div>
     <span class="bt mandar" style="--c:var(--taller)">${ic('maquina')}Mandar</span></div>`,
+  prenda: () => `<div class="hj s-prenda"><p class="ht">Buzo canguro<i class="cx">${ic('x')}</i></p>
+    <div class="pf">${remera(NEGRO, '', 'buzo')}<span><b>$19.500</b><small>Negro</small></span></div>
+    <small class="lb">¿Cuántas de cada talle?</small>
+    <div class="steps">${['S', 'M', 'L', 'XL'].map(t => `<span class="stp st-${t.toLowerCase()}"><small>${t}</small><i class="men">−</i><b>0</b><i class="mas">+</i></span>`).join('')}</div>
+    <span class="bt agregar" style="--c:var(--tienda)">${ic('bolsa')}Agregar al pedido</span></div>`,
+  carrito: () => `<div class="hj s-carrito"><p class="ht">Tu pedido<i class="cx">${ic('x')}</i></p>
+    <div class="renglon">${remera(NEGRO, '', 'buzo')}<b>Buzo canguro Negro</b><small>5 M · 3 L</small></div>
+    <div class="total"><small>Total aproximado</small><b>$156.000</b></div>
+    <span class="bt wa" style="--c:#1fa855">${ic('wa')}Mandar por WhatsApp</span></div>`,
   cobrar: () => `<div class="hj s-cobrar"><p class="ht">Cobrar a Moda Sur<i class="cx">${ic('x')}</i></p>
     <small class="lb">¿Cuánto te dio?</small><div class="monto">$<b></b></div>
     <div class="formas"><span class="fo ef">Efectivo</span><span class="fo">Transferencia</span></div>
     <span class="bt guardar" style="--c:var(--caja)">${ic('check')}Guardar</span></div>`,
 }
 
-const celular = ({ id, vistas, hojas = [], f = '0.62', fd = '0.78' }) => `
+const celular = ({ id, vistas, hojas = [], f = '0.62', fd = '0.78', conBarra = true }) => `
 <div class="celw" data-f="${f}" data-fd="${fd}"><div class="cel" id="${id}"><div class="pant" data-m="hoy">
   <div class="estado"><span class="hr">9:41</span><span class="se"><i></i><i></i><i></i><b></b></span></div><div class="isla"></div>
   ${vistas.join('')}
-  ${barra()}
+  ${conBarra ? barra() : ''}
   <div class="velo"></div>${hojas.join('')}
   <div class="aviso"></div><div class="foco"></div><div class="dedo"></div><div class="home"></div>
 </div></div></div>`
@@ -210,7 +238,7 @@ const CSS = `
    TYPE   DM Sans en todo (la de la app) */
 :root{--tinta:#1b1d24;--suave:#5d5f68;--fondo:#f5f4f0;--borde:#e4e2dc;--papel:#fff;--crema:#f4f1ea;--marca:#dc3f4a;
 --ventas:#c8333d;--stock:#2f6fae;--taller:#a86400;--caja:#1f7a45;--clientes:#6d4aa8;--verde:#1f7a45;--rojo:#c62828;
---sem-rojo:#d32f2f;--sem-amar:#e0a100;--curva:cubic-bezier(.22,1,.36,1)}
+--sem-rojo:#d32f2f;--sem-amar:#e0a100;--tienda:#a52a74;--curva:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-snap-type:y mandatory}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
@@ -241,6 +269,7 @@ h2{font-size:clamp(30px,7.6vw,50px);line-height:1.05;font-weight:800}
 h1 .ln,h2 .ln{display:block;white-space:nowrap}
 .lead,.tp b,.tp small,.pasos b,.pasos small,.plan p,.plan li,.plan h3,footer div{white-space:nowrap}
 .grad{background:linear-gradient(90deg,#FF8A80,#C3A2F2 50%,#6FB6F7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tienda .lead{color:var(--suave);margin-left:auto;margin-right:auto}
 .lead{margin:14px 0 0;font-size:clamp(17px,4.4vw,20px);color:rgba(244,241,234,.72);max-width:520px}
 .k{display:block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-bottom:10px}
 .osc .k{color:#FF8A80}
@@ -416,6 +445,35 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 .grupo-pasos{display:none}.grupo-pasos.on{display:grid}
 /* en el celular la instrucción la lleva el globo; la lista queda solo en la compu (o si no hay movimiento) */
 @media (max-width:959px) and (prefers-reduced-motion:no-preference){.grupo-pasos.on{display:none}}
+/* tu tienda: el celular muestra lo que ve el cliente (sin la barra de la app) */
+.tienda{background:color-mix(in srgb,var(--tienda) 11%,#fff)}.tienda .k{color:var(--tienda)}
+.tienda .in{display:grid;gap:14px;justify-items:center}.tienda .cab2{text-align:center}
+.vista.vt,.vista.vw{inset:0;background:#faf6f8}
+.vista[data-m=tienda]{--mod:var(--tienda);--modf:#fbf0f6}
+.tcab{display:flex;align-items:center;gap:8px;padding:50px 14px 12px;background:linear-gradient(135deg,#86245f,#4a1234);color:#fff}
+.tcab b{font-size:16.5px;font-weight:800;white-space:nowrap}.tcab .sp{flex:1}
+.ini{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--tienda);font-style:normal;font-weight:800;font-size:14px;flex:none}
+.bolsa{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16)}.bolsa .ic{width:19px;height:19px}
+.nbol{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#fff;color:var(--tienda);font:800 10px/18px 'DM Sans',sans-serif;font-style:normal;text-align:center}
+.tchips{display:flex;gap:5px;padding:10px 12px 8px;overflow:hidden}.tchips span{flex:none;padding:5px 10px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--borde);font-weight:700;font-size:12px}.tchips .on{background:var(--tinta);color:#fff;box-shadow:none}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:2px 12px}
+.tcard{display:flex;flex-direction:column;gap:1px;transition:transform .2s}
+.tfoto{display:grid;place-items:center;aspect-ratio:1/1.05;border-radius:14px;background:#f1e6ec;margin-bottom:5px}
+.tfoto .prenda{width:100%;height:100%;background:none}.tfoto .prenda svg{width:64%;height:64%}
+.tcard b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden}.tcard small{font-size:10.5px;color:var(--suave);white-space:nowrap}.tcard strong{font-size:13.5px;font-weight:800}
+.verped{position:absolute;left:12px;right:12px;bottom:22px;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:16px;background:var(--tinta);color:#fff;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);transition:transform .2s}.verped .ic{width:18px;height:18px}
+.pf{display:flex;align-items:center;gap:10px}.pf .prenda{width:56px;height:56px;border-radius:16px;background:#f1e6ec}.pf .prenda svg{width:40px;height:40px}.pf b{display:block;font-size:19px;font-weight:800}.pf small{font-size:12px;color:var(--suave);font-weight:700}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.stp{display:flex;align-items:center;gap:6px;height:46px;padding:0 6px 0 12px;border-radius:14px;box-shadow:0 0 0 1px var(--borde);transition:box-shadow .3s,background .3s}
+.stp small{flex:1;font-size:13px;font-weight:800;color:var(--suave)}.stp b{min-width:18px;text-align:center;font-size:17px;font-weight:800}
+.stp i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px;background:#f3eef1;color:var(--tienda);transition:transform .2s}.stp i.mas{background:var(--tienda);color:#fff}
+.stp.cambio{background:#fbf0f6;box-shadow:0 0 0 2px var(--tienda)}
+.s-carrito .renglon .prenda{--modf:#f1e6ec}
+.wcab{display:flex;align-items:center;gap:9px;padding:50px 14px 10px;background:#075e54;color:#fff}.wcab b{display:block;font-size:15px;white-space:nowrap}.wcab small{font-size:11px;opacity:.8}
+.vista.vw{background:#ece5dd}
+.wchat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 12px 140px}
+.msg{align-self:flex-end;max-width:94%;padding:9px 11px 6px;border-radius:12px 12px 2px 12px;background:#d9fdd3;box-shadow:0 1px 1px rgba(0,0,0,.1);font-size:12px}
+.msg p{margin:0 0 4px;white-space:nowrap}.msg small{display:block;text-align:right;font-size:10px;color:var(--suave)}
 /* arrancar */
 .arr{background:color-mix(in srgb,var(--stock) 13%,#fff)}.arr .k{color:var(--stock)}
 .arr .in{display:grid;gap:26px;justify-items:center;text-align:center}
@@ -505,6 +563,10 @@ footer .logo{font-size:18px}
   .como .escena{grid-column:2;grid-row:1/span 3}
   .pasos li{display:grid}.pasos li:not(.on){opacity:.55}
   .pest,.pasos{max-width:470px;grid-column:1}
+  .tienda .in{grid-template-columns:auto minmax(0,480px);justify-content:center;align-items:center;justify-items:start;column-gap:110px;row-gap:16px}
+  .tienda .cab2{text-align:left;grid-column:2;align-self:end}
+  .tienda .escena{grid-column:1;grid-row:1/span 2}
+  .tienda .pasos{grid-column:2;align-self:start}
 }
 @media (max-width:959px) and (max-height:700px){.hero .k{display:none}.pe{height:42px}.como .in{gap:10px}h2{font-size:22px}}
 @media (max-width:380px){.cta{padding:0 20px;font-size:16px}.sec{padding:0 16px;font-size:15px}.pe{font-size:14px;padding:0 9px;gap:7px}}
@@ -513,15 +575,18 @@ footer .logo{font-size:18px}
 
 const pasosHTML = (d) => `<ol class="pasos grupo-pasos${d.k === 'pedido' ? ' on' : ''}" data-demo="${d.k}" style="--c:var(--${d.c})">${d.pasos.map(([t, s], i) => `<li${i === 0 ? ' class="on"' : ''}><span class="n">${i + 1}</span><span><b>${t}</b><small>${s}</small></span></li>`).join('')}</ol>`
 
+// Los 3 pasos de la tienda, como los de cada demo.
+const TIENDA_PASOS = { k: 'tienda', c: 'tienda', pasos: [['Mandás tu link', 'Por WhatsApp, Instagram o TikTok.'], ['Tu cliente arma el pedido', 'Prendas, colores y talles.'], ['Te llega por WhatsApp', 'Ya armado, con el total.']] }
+
 const html = `<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>miTextil | Tu fábrica en el celular</title>
-<meta name="description" content="Pedidos, stock, taller y caja. 30 días gratis.">
+<meta name="description" content="Pedidos, stock, taller, caja y tu tienda. 30 días gratis.">
 <meta property="og:title" content="miTextil | Tu fábrica en el celular">
-<meta property="og:description" content="Pedidos, stock, taller y caja. 30 días gratis.">
+<meta property="og:description" content="Pedidos, stock, taller, caja y tu tienda. 30 días gratis.">
 <meta property="og:image" content="${APP}/icons/icon-512.png">
 <meta property="og:url" content="https://mitextil.com">
 <meta name="theme-color" content="#11141d">
@@ -532,7 +597,7 @@ const html = `<!DOCTYPE html>
 <body>
 <header class="top">
   <a class="logo" href="/">mi<span>Textil</span></a>
-  <nav aria-label="Secciones"><a href="#cuenta">Calculadora</a><a href="#como">Cómo se usa</a><a href="#precios">Precios</a></nav>
+  <nav aria-label="Secciones"><a href="#cuenta">Calculadora</a><a href="#como">Cómo se usa</a><a href="#precios">Precios</a><a href="#tienda">Tienda</a></nav>
   <a class="cta chica" href="${APP}">Probar gratis</a>
 </header>
 <main>
@@ -586,10 +651,20 @@ const html = `<!DOCTYPE html>
     </div>
     <div class="planes">
       <div class="plan dest rv" style="--d:.16s"><div class="pc"><h3>Pro <span class="tag">30 días gratis</span></h3><div class="pr">$${PRECIO.toLocaleString('es-AR')}<small>/mes</small></div></div><p>Lo usás vos y tu equipo.</p>
-        <ul><li>${ic('check')}Ventas, stock, taller y caja</li><li>${ic('check')}En el celular y en la compu</li><li>${ic('check')}Todo tu equipo, un precio</li></ul>
+        <ul><li>${ic('check')}Ventas, stock, taller y caja</li><li>${ic('check')}Tu tienda con tu link</li><li>${ic('check')}En el celular y en la compu</li><li>${ic('check')}Todo tu equipo, un precio</li></ul>
         <a class="cta" href="${APP}">Probar gratis</a></div>
     </div>
     <a class="ayuda rv" style="--d:.24s" href="${WA('Hola, quiero que me ayuden a cargar mi stock en miTextil.')}" ${AFUERA}>${WHATS}<span>¿Te lo cargamos nosotros? Escribinos</span></a>
+  </div>
+</section>
+
+<section class="sl tienda" id="tienda">
+  <div class="in">
+    <div class="cab2"><span class="k rv">Tu tienda</span><h2 class="rv" style="--d:.08s"><span class="ln">Que te pidan solos</span></h2><p class="lead rv" style="--d:.12s">Tus prendas en un link, con precio.</p></div>
+    <div class="escena rv" style="--d:.2s">
+      ${celular({ id: 'cel-tienda', vistas: [V.tienda(), V.wa()], hojas: [H.prenda(), H.carrito()], f: '0.5', fd: '0.8', conBarra: false }).replace('class="celw"', 'class="celw on" data-demo="tienda"')}
+    </div>
+    ${pasosHTML(TIENDA_PASOS).replace('class="pasos grupo-pasos"', 'class="pasos grupo-pasos on"')}
   </div>
 </section>
 
@@ -700,6 +775,10 @@ const GUION={
     x.soltar();await x.esp(300);await x.tap('.s-contar .guardar','Guardá');x.cerrar('.s-contar');const nb=x.q('.f-buzo .nb');nb.textContent='12';nb.parentNode.classList.remove('rojo');x.q('.f-buzo').style.setProperty('--f','var(--borde)');x.q('.f-buzo .chip').className='chip verde';x.q('.f-buzo .chip').textContent='Hay';x.aviso('Buzo canguro: hay 25');await x.esp(1800)},
   taller:async x=>{x.ver('ventas');x.paso(0);await x.esp(700);await x.tap('.f-moda','Abrí el pedido');x.abrir('.s-ficha');await x.esp(700);x.paso(1);await x.tap('.s-ficha .mandar','Tocá Mandar');x.cerrar('.s-ficha');x.abrir('.s-mandar');await x.esp(800);await x.tap('.s-mandar .mandar','Confirmá');x.cerrar('.s-mandar');
     x.ver('taller');await x.esp(300);x.mostrar('.vista[data-v=taller] .nuevo');x.aviso('Moda Sur: va para el taller');x.paso(2);await x.esp(1800);await x.tap('.vista[data-v=taller] .nuevo .red','Cuando vuelve, Listo');x.q('.vista[data-v=taller] .nuevo').classList.add('lista');x.aviso('Lista · Moda Sur pasó a Entregar');await x.esp(1800)},
+  tienda:async x=>{x.ver('tienda');x.paso(0);await x.esp(1300);x.paso(1);await x.tap('.tc-buzo','Tu cliente elige una prenda');x.abrir('.s-prenda');await x.esp(650);
+    for(const [c,n,t] of [['.st-m','5','¿Cuántas del M?'],['.st-l','3','Y del L']]){await x.tap(c+' .mas',t);x.q(c).classList.add('cambio');await x.escribir(c+' b',n,150)}
+    await x.tap('.s-prenda .agregar','Lo suma al pedido');x.cerrar('.s-prenda');x.mostrar('.verped');x.mostrar('.nbol');await x.esp(900);
+    await x.tap('.verped','Mira su pedido');x.abrir('.s-carrito');x.paso(2);await x.esp(700);await x.tap('.s-carrito .wa','Te lo manda por WhatsApp');x.cerrar('.s-carrito');x.ver('wa');await x.esp(500);x.mostrar('.msg');await x.esp(900);x.aviso('Te llegó un pedido de $156.000');await x.esp(2200)},
   cobrar:async x=>{x.ver('entregar');x.paso(0);await x.esp(700);await x.tap('.f-moda','Abrí el pedido');x.abrir('.s-ficha');await x.esp(700);await x.tap('.s-ficha .cobrar','Tocá Cobrar');x.cerrar('.s-ficha');x.abrir('.s-cobrar');x.paso(1);await x.esp(650);
     await x.mirar('.monto','Poné cuánto te dio');await x.escribir('.monto b','195.000',120);await x.tap('.fo.ef','¿Efectivo o transferencia?');x.q('.fo.ef').classList.add('on');x.paso(2);await x.esp(400);await x.tap('.s-cobrar .guardar','Guardá');x.cerrar('.s-cobrar');x.ver('caja');await x.esp(350);x.mostrar('.vista[data-v=caja] .nuevo');x.q('.sb').textContent='$380.000';x.aviso('Entró $195.000 de Moda Sur');await x.esp(1800)},
 };
@@ -724,16 +803,18 @@ M.hero=motor(document.getElementById('cel-hero'),GUION.hero);
 const ORDEN=['pedido','contar','taller','cobrar'];
 function siguiente(k){const b=document.querySelector('.pe[data-demo="'+ORDEN[(ORDEN.indexOf(k)+1)%ORDEN.length]+'"]');b&&b.click()}
 ORDEN.forEach(k=>M[k]=motor(document.getElementById('cel-'+k),GUION[k],pasoDe(k),()=>siguiente(k)));
+M.tienda=motor(document.getElementById('cel-tienda'),GUION.tienda,pasoDe('tienda'));
 $$('.pant').forEach(p=>{const v=p.querySelector('.vista');v&&v.classList.add('on')});
 let activa='pedido';const vis={};
-function actualizar(){if(RM)return;M.hero[vis.hero?'start':'stop']();['pedido','contar','taller','cobrar'].forEach(k=>M[k][vis.como&&k===activa?'start':'stop']())}
+function actualizar(){if(RM)return;M.hero[vis.hero?'start':'stop']();M.tienda[vis.tienda?'start':'stop']();['pedido','contar','taller','cobrar'].forEach(k=>M[k][vis.como&&k===activa?'start':'stop']())}
 const io2=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.dataset.mira]=e.isIntersecting);actualizar()},{threshold:.35});
 document.getElementById('inicio').dataset.mira='hero';document.getElementById('como').dataset.mira='como';
-io2.observe(document.getElementById('inicio'));io2.observe(document.getElementById('como'));
+document.getElementById('tienda').dataset.mira='tienda';
+io2.observe(document.getElementById('inicio'));io2.observe(document.getElementById('como'));io2.observe(document.getElementById('tienda'));
 $$('.pe').forEach(b=>b.addEventListener('click',()=>{activa=b.dataset.demo;document.getElementById('como').style.setProperty('--cc',b.style.getPropertyValue('--c'));
   $$('.pe').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
-  $$('.escena>.celw').forEach(c=>c.classList.toggle('on',c.dataset.demo===activa));
-  $$('.grupo-pasos').forEach(o=>o.classList.toggle('on',o.dataset.demo===activa));
+  $$('#como .escena>.celw').forEach(c=>c.classList.toggle('on',c.dataset.demo===activa));
+  $$('#como .grupo-pasos').forEach(o=>o.classList.toggle('on',o.dataset.demo===activa));
   pasoDe(activa)(0);M[activa].stop();actualizar()}));
 `
 }

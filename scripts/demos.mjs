@@ -18,6 +18,12 @@ for (const [w, h] of [[360, 800], [1366, 720]]) {
     await p.screenshot({ path: `shots/demo-${k}-${w}.png` })
     console.log(ok ? 'OK  ' : 'FALLA', w, k, ok ? `${((Date.now() - t0) / 1000).toFixed(1)} s` : '')
   }
+  // la tienda corre sola mientras se ve
+  await p.evaluate(() => document.getElementById('tienda').scrollIntoView())
+  { const t0 = Date.now(); let ok = false
+    while (Date.now() - t0 < 40000) { if (await p.locator('#cel-tienda .aviso.on').filter({ hasText: 'Te llegó un pedido de $156.000' }).count()) { ok = true; break } await p.waitForTimeout(250) }
+    await p.screenshot({ path: `shots/demo-tienda-${w}.png` })
+    console.log(ok ? 'OK  ' : 'FALLA', w, 'tienda', ok ? `${((Date.now() - t0) / 1000).toFixed(1)} s` : '') }
   await p.evaluate(() => document.getElementById('inicio').scrollIntoView()); await p.waitForTimeout(12000)
   console.log(errores.length ? 'FALLA errores ' + JSON.stringify(errores) : 'OK   sin errores ' + w)
   await p.close()

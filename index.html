@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>miTextil | Tu fábrica en el celular</title>
-<meta name="description" content="Pedidos, stock, taller y caja. 30 días gratis.">
+<meta name="description" content="Pedidos, stock, taller, caja y tu tienda. 30 días gratis.">
 <meta property="og:title" content="miTextil | Tu fábrica en el celular">
-<meta property="og:description" content="Pedidos, stock, taller y caja. 30 días gratis.">
+<meta property="og:description" content="Pedidos, stock, taller, caja y tu tienda. 30 días gratis.">
 <meta property="og:image" content="https://app.mitextil.com/icons/icon-512.png">
 <meta property="og:url" content="https://mitextil.com">
 <meta name="theme-color" content="#11141d">
@@ -19,7 +19,7 @@ COLOUR el oscuro de la app (tinta azulada con la luz del logo) y el crema de la 
 TYPE   DM Sans en todo (la de la app) */
 :root{--tinta:#1b1d24;--suave:#5d5f68;--fondo:#f5f4f0;--borde:#e4e2dc;--papel:#fff;--crema:#f4f1ea;--marca:#dc3f4a;
 --ventas:#c8333d;--stock:#2f6fae;--taller:#a86400;--caja:#1f7a45;--clientes:#6d4aa8;--verde:#1f7a45;--rojo:#c62828;
---sem-rojo:#d32f2f;--sem-amar:#e0a100;--curva:cubic-bezier(.22,1,.36,1)}
+--sem-rojo:#d32f2f;--sem-amar:#e0a100;--tienda:#a52a74;--curva:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-snap-type:y mandatory}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
@@ -50,6 +50,7 @@ h2{font-size:clamp(30px,7.6vw,50px);line-height:1.05;font-weight:800}
 h1 .ln,h2 .ln{display:block;white-space:nowrap}
 .lead,.tp b,.tp small,.pasos b,.pasos small,.plan p,.plan li,.plan h3,footer div{white-space:nowrap}
 .grad{background:linear-gradient(90deg,#FF8A80,#C3A2F2 50%,#6FB6F7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tienda .lead{color:var(--suave);margin-left:auto;margin-right:auto}
 .lead{margin:14px 0 0;font-size:clamp(17px,4.4vw,20px);color:rgba(244,241,234,.72);max-width:520px}
 .k{display:block;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-bottom:10px}
 .osc .k{color:#FF8A80}
@@ -225,6 +226,35 @@ transition:opacity .35s,--fx .7s var(--curva),--fy .7s var(--curva),--fw .7s var
 .grupo-pasos{display:none}.grupo-pasos.on{display:grid}
 /* en el celular la instrucción la lleva el globo; la lista queda solo en la compu (o si no hay movimiento) */
 @media (max-width:959px) and (prefers-reduced-motion:no-preference){.grupo-pasos.on{display:none}}
+/* tu tienda: el celular muestra lo que ve el cliente (sin la barra de la app) */
+.tienda{background:color-mix(in srgb,var(--tienda) 11%,#fff)}.tienda .k{color:var(--tienda)}
+.tienda .in{display:grid;gap:14px;justify-items:center}.tienda .cab2{text-align:center}
+.vista.vt,.vista.vw{inset:0;background:#faf6f8}
+.vista[data-m=tienda]{--mod:var(--tienda);--modf:#fbf0f6}
+.tcab{display:flex;align-items:center;gap:8px;padding:50px 14px 12px;background:linear-gradient(135deg,#86245f,#4a1234);color:#fff}
+.tcab b{font-size:16.5px;font-weight:800;white-space:nowrap}.tcab .sp{flex:1}
+.ini{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--tienda);font-style:normal;font-weight:800;font-size:14px;flex:none}
+.bolsa{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16)}.bolsa .ic{width:19px;height:19px}
+.nbol{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#fff;color:var(--tienda);font:800 10px/18px 'DM Sans',sans-serif;font-style:normal;text-align:center}
+.tchips{display:flex;gap:5px;padding:10px 12px 8px;overflow:hidden}.tchips span{flex:none;padding:5px 10px;border-radius:99px;background:#fff;box-shadow:0 0 0 1px var(--borde);font-weight:700;font-size:12px}.tchips .on{background:var(--tinta);color:#fff;box-shadow:none}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:2px 12px}
+.tcard{display:flex;flex-direction:column;gap:1px;transition:transform .2s}
+.tfoto{display:grid;place-items:center;aspect-ratio:1/1.05;border-radius:14px;background:#f1e6ec;margin-bottom:5px}
+.tfoto .prenda{width:100%;height:100%;background:none}.tfoto .prenda svg{width:64%;height:64%}
+.tcard b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden}.tcard small{font-size:10.5px;color:var(--suave);white-space:nowrap}.tcard strong{font-size:13.5px;font-weight:800}
+.verped{position:absolute;left:12px;right:12px;bottom:22px;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:16px;background:var(--tinta);color:#fff;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);transition:transform .2s}.verped .ic{width:18px;height:18px}
+.pf{display:flex;align-items:center;gap:10px}.pf .prenda{width:56px;height:56px;border-radius:16px;background:#f1e6ec}.pf .prenda svg{width:40px;height:40px}.pf b{display:block;font-size:19px;font-weight:800}.pf small{font-size:12px;color:var(--suave);font-weight:700}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.stp{display:flex;align-items:center;gap:6px;height:46px;padding:0 6px 0 12px;border-radius:14px;box-shadow:0 0 0 1px var(--borde);transition:box-shadow .3s,background .3s}
+.stp small{flex:1;font-size:13px;font-weight:800;color:var(--suave)}.stp b{min-width:18px;text-align:center;font-size:17px;font-weight:800}
+.stp i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:17px;background:#f3eef1;color:var(--tienda);transition:transform .2s}.stp i.mas{background:var(--tienda);color:#fff}
+.stp.cambio{background:#fbf0f6;box-shadow:0 0 0 2px var(--tienda)}
+.s-carrito .renglon .prenda{--modf:#f1e6ec}
+.wcab{display:flex;align-items:center;gap:9px;padding:50px 14px 10px;background:#075e54;color:#fff}.wcab b{display:block;font-size:15px;white-space:nowrap}.wcab small{font-size:11px;opacity:.8}
+.vista.vw{background:#ece5dd}
+.wchat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:14px 12px 140px}
+.msg{align-self:flex-end;max-width:94%;padding:9px 11px 6px;border-radius:12px 12px 2px 12px;background:#d9fdd3;box-shadow:0 1px 1px rgba(0,0,0,.1);font-size:12px}
+.msg p{margin:0 0 4px;white-space:nowrap}.msg small{display:block;text-align:right;font-size:10px;color:var(--suave)}
 /* arrancar */
 .arr{background:color-mix(in srgb,var(--stock) 13%,#fff)}.arr .k{color:var(--stock)}
 .arr .in{display:grid;gap:26px;justify-items:center;text-align:center}
@@ -314,6 +344,10 @@ h1{font-size:clamp(30px,8.4vw,46px)}h2{font-size:clamp(23px,6.3vw,34px)}
 .como .escena{grid-column:2;grid-row:1/span 3}
 .pasos li{display:grid}.pasos li:not(.on){opacity:.55}
 .pest,.pasos{max-width:470px;grid-column:1}
+.tienda .in{grid-template-columns:auto minmax(0,480px);justify-content:center;align-items:center;justify-items:start;column-gap:110px;row-gap:16px}
+.tienda .cab2{text-align:left;grid-column:2;align-self:end}
+.tienda .escena{grid-column:1;grid-row:1/span 2}
+.tienda .pasos{grid-column:2;align-self:start}
 }
 @media (max-width:959px) and (max-height:700px){.hero .k{display:none}.pe{height:42px}.como .in{gap:10px}h2{font-size:22px}}
 @media (max-width:380px){.cta{padding:0 20px;font-size:16px}.sec{padding:0 16px;font-size:15px}.pe{font-size:14px;padding:0 9px;gap:7px}}
@@ -322,7 +356,7 @@ h1{font-size:clamp(30px,8.4vw,46px)}h2{font-size:clamp(23px,6.3vw,34px)}
 <body>
 <header class="top">
   <a class="logo" href="/">mi<span>Textil</span></a>
-  <nav aria-label="Secciones"><a href="#cuenta">Calculadora</a><a href="#como">Cómo se usa</a><a href="#precios">Precios</a></nav>
+  <nav aria-label="Secciones"><a href="#cuenta">Calculadora</a><a href="#como">Cómo se usa</a><a href="#precios">Precios</a><a href="#tienda">Tienda</a></nav>
   <a class="cta chica" href="https://app.mitextil.com">Probar gratis</a>
 </header>
 <main>
@@ -375,7 +409,7 @@ h1{font-size:clamp(30px,8.4vw,46px)}h2{font-size:clamp(23px,6.3vw,34px)}
 <div class="fila " style="--f:var(--sem-amar)"><span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#2f5fb3" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5.5 L5 7 L3 11 L2.5 19.5 H5 L6 12.5 V21.5 H18 V12.5 L19 19.5 H21.5 L21 11 L19 7 L15 5.5 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M8.5 7 C8 4 9.6 2 12 2 C14.4 2 16 4 15.5 7 C14.5 8.4 13.3 9 12 9 C10.7 9 9.5 8.4 8.5 7 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M10 6.4 C10.5 7.3 11.2 7.7 12 7.7 C12.8 7.7 13.5 7.3 14 6.4" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M8.5 15.5 H15.5 L16.5 19 H7.5 Z" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M6 20 H18" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M10.6 9 V11.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M13.4 9 V11.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/></svg><em>L</em></span><div class="fi"><b>Campera rompeviento</b><span class="lin"><em class="chip ambar">Poco</em><small class="suave">Azul · L · Taller</small></span></div><span class="num"><b>3</b><small>quedan</small></span></div>
       
 <div class="fila " style="--f:var(--borde)"><span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#f4f2ec" stroke-linejoin="round" stroke-linecap="round"><path d="M8 3 L4 5.5 L2 9.5 L5 11 L6 9.8 V21 H18 V9.8 L19 11 L22 9.5 L20 5.5 L16 3 C15.3 4.6 13.8 5.5 12 5.5 C10.2 5.5 8.7 4.6 8 3 Z" stroke="rgba(28,28,30,.4)" stroke-width="1"/></svg><em>S</em></span><div class="fi"><b>Remera oversize</b><span class="lin"><em class="chip verde">Hay</em><small class="suave">Blanco · S · Local</small></span></div><span class="num"><b>24</b><small>quedan</small></span></div>
-      <div class="atajos"><span class="at at-contar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6h9"/><path d="M11 12h9"/><path d="M12 18h8"/><path d="M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4"/><path d="M6 10v-6l-2 2"/></svg>Contar lo que hay</span><span class="at"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg></i>Prenda nueva</span><span class="at"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9l-8 4.5l-8 -4.5v-9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12v9"/><path d="M12 12l-8 -4.5"/></svg></i>Depósito nuevo</span></div>
+      <div class="atajos"><span class="at at-contar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6h9"/><path d="M11 12h9"/><path d="M12 18h8"/><path d="M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4"/><path d="M6 10v-6l-2 2"/></svg>Contar lo que hay</span><span class="at"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg></i>Prenda nueva</span><span class="at"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9l-8 4.5l-8 -4.5v-9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12v9"/><path d="M12 12l-8 -4.5"/></svg></i>Lugar nuevo</span></div>
     </div></div><div class="vista" data-v="caja" data-m="caja">
     <div class="cab"><b>Caja</b><span class="sp"></span><i class="av">SR</i><span class="agua"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2z"/><path d="M12 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2"/></svg></span></div>
     <div class="tabs"><span class="tab on" style="--c:var(--caja)">Hoy</span><span class="tab" style="--c:var(--caja)">Semana</span><span class="tab" style="--c:var(--caja)">Mes</span></div>
@@ -486,7 +520,7 @@ h1{font-size:clamp(30px,8.4vw,46px)}h2{font-size:clamp(23px,6.3vw,34px)}
 <div class="fila " style="--f:var(--sem-amar)"><span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#2f5fb3" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5.5 L5 7 L3 11 L2.5 19.5 H5 L6 12.5 V21.5 H18 V12.5 L19 19.5 H21.5 L21 11 L19 7 L15 5.5 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M8.5 7 C8 4 9.6 2 12 2 C14.4 2 16 4 15.5 7 C14.5 8.4 13.3 9 12 9 C10.7 9 9.5 8.4 8.5 7 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M10 6.4 C10.5 7.3 11.2 7.7 12 7.7 C12.8 7.7 13.5 7.3 14 6.4" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M8.5 15.5 H15.5 L16.5 19 H7.5 Z" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M6 20 H18" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M10.6 9 V11.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M13.4 9 V11.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/></svg><em>L</em></span><div class="fi"><b>Campera rompeviento</b><span class="lin"><em class="chip ambar">Poco</em><small class="suave">Azul · L · Taller</small></span></div><span class="num"><b>3</b><small>quedan</small></span></div>
       
 <div class="fila " style="--f:var(--borde)"><span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#f4f2ec" stroke-linejoin="round" stroke-linecap="round"><path d="M8 3 L4 5.5 L2 9.5 L5 11 L6 9.8 V21 H18 V9.8 L19 11 L22 9.5 L20 5.5 L16 3 C15.3 4.6 13.8 5.5 12 5.5 C10.2 5.5 8.7 4.6 8 3 Z" stroke="rgba(28,28,30,.4)" stroke-width="1"/></svg><em>S</em></span><div class="fi"><b>Remera oversize</b><span class="lin"><em class="chip verde">Hay</em><small class="suave">Blanco · S · Local</small></span></div><span class="num"><b>24</b><small>quedan</small></span></div>
-      <div class="atajos"><span class="at at-contar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6h9"/><path d="M11 12h9"/><path d="M12 18h8"/><path d="M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4"/><path d="M6 10v-6l-2 2"/></svg>Contar lo que hay</span><span class="at"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg></i>Prenda nueva</span><span class="at"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9l-8 4.5l-8 -4.5v-9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12v9"/><path d="M12 12l-8 -4.5"/></svg></i>Depósito nuevo</span></div>
+      <div class="atajos"><span class="at at-contar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6h9"/><path d="M11 12h9"/><path d="M12 18h8"/><path d="M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4"/><path d="M6 10v-6l-2 2"/></svg>Contar lo que hay</span><span class="at"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg></i>Prenda nueva</span><span class="at"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9l-8 4.5l-8 -4.5v-9l8 -4.5"/><path d="M12 12l8 -4.5"/><path d="M12 12v9"/><path d="M12 12l-8 -4.5"/></svg></i>Lugar nuevo</span></div>
     </div></div>
   <nav class="barra">
   <span class="bi b-hoy"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg><small>Hoy</small></span>
@@ -601,10 +635,45 @@ h1{font-size:clamp(30px,8.4vw,46px)}h2{font-size:clamp(23px,6.3vw,34px)}
     </div>
     <div class="planes">
       <div class="plan dest rv" style="--d:.16s"><div class="pc"><h3>Pro <span class="tag">30 días gratis</span></h3><div class="pr">$69.000<small>/mes</small></div></div><p>Lo usás vos y tu equipo.</p>
-        <ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Ventas, stock, taller y caja</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>En el celular y en la compu</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Todo tu equipo, un precio</li></ul>
+        <ul><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Ventas, stock, taller y caja</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Tu tienda con tu link</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>En el celular y en la compu</li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5l10 -10"/></svg>Todo tu equipo, un precio</li></ul>
         <a class="cta" href="https://app.mitextil.com">Probar gratis</a></div>
     </div>
     <a class="ayuda rv" style="--d:.24s" href="https://wa.me/5491150945709?text=Hola%2C%20quiero%20que%20me%20ayuden%20a%20cargar%20mi%20stock%20en%20miTextil." target="_blank" rel="noopener"><svg class="logo-w" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span>¿Te lo cargamos nosotros? Escribinos</span></a>
+  </div>
+</section>
+
+<section class="sl tienda" id="tienda">
+  <div class="in">
+    <div class="cab2"><span class="k rv">Tu tienda</span><h2 class="rv" style="--d:.08s"><span class="ln">Que te pidan solos</span></h2><p class="lead rv" style="--d:.12s">Tus prendas en un link, con precio.</p></div>
+    <div class="escena rv" style="--d:.2s">
+      
+<div class="celw on" data-demo="tienda" data-f="0.5" data-fd="0.8"><div class="cel" id="cel-tienda"><div class="pant" data-m="hoy">
+  <div class="estado"><span class="hr">9:41</span><span class="se"><i></i><i></i><i></i><b></b></span></div><div class="isla"></div>
+  <div class="vista vt" data-v="tienda" data-m="tienda">
+    <div class="tcab"><i class="ini">S</i><b>Sol Indumentaria</b><span class="sp"></span><span class="bolsa"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304z"/><path d="M9 11v-5a3 3 0 0 1 6 0v5"/></svg><em class="nbol oculto">8</em></span></div>
+    <div class="tchips"><span class="on">Todo</span><span>Buzos</span><span>Remeras</span><span>Camperas</span><span>Joggings</span></div>
+    <div class="tgrid">
+      <div class="tcard tc-buzo"><span class="tfoto"><span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#22242b" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5.5 L5 7 L3 11 L2.5 19.5 H5 L6 12.5 V21.5 H18 V12.5 L19 19.5 H21.5 L21 11 L19 7 L15 5.5 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M8.5 7 C8 4 9.6 2 12 2 C14.4 2 16 4 15.5 7 C14.5 8.4 13.3 9 12 9 C10.7 9 9.5 8.4 8.5 7 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M10 6.4 C10.5 7.3 11.2 7.7 12 7.7 C12.8 7.7 13.5 7.3 14 6.4" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M8.5 15.5 H15.5 L16.5 19 H7.5 Z" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M6 20 H18" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M10.6 9 V11.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M13.4 9 V11.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/></svg></span></span><b>Buzo canguro</b><small>Talles S M L XL</small><strong>$19.500</strong></div>
+      <div class="tcard "><span class="tfoto"><span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#2f5fb3" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5.5 L5 7 L3 11 L2.5 19.5 H5 L6 12.5 V21.5 H18 V12.5 L19 19.5 H21.5 L21 11 L19 7 L15 5.5 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M8.5 7 C8 4 9.6 2 12 2 C14.4 2 16 4 15.5 7 C14.5 8.4 13.3 9 12 9 C10.7 9 9.5 8.4 8.5 7 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M10 6.4 C10.5 7.3 11.2 7.7 12 7.7 C12.8 7.7 13.5 7.3 14 6.4" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M8.5 15.5 H15.5 L16.5 19 H7.5 Z" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M6 20 H18" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M10.6 9 V11.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M13.4 9 V11.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/></svg></span></span><b>Campera rompeviento</b><small>Talles M L XL</small><strong>$23.000</strong></div>
+      <div class="tcard "><span class="tfoto"><span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#f4f2ec" stroke-linejoin="round" stroke-linecap="round"><path d="M8 3 L4 5.5 L2 9.5 L5 11 L6 9.8 V21 H18 V9.8 L19 11 L22 9.5 L20 5.5 L16 3 C15.3 4.6 13.8 5.5 12 5.5 C10.2 5.5 8.7 4.6 8 3 Z" stroke="rgba(28,28,30,.4)" stroke-width="1"/></svg></span></span><b>Remera oversize</b><small>Talles S M L XL</small><strong>$11.000</strong></div>
+      <div class="tcard "><span class="tfoto"><span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#7d2331" stroke-linejoin="round" stroke-linecap="round"><path d="M6 2.5 H18 L19 20 L18.6 21.5 H13.4 L13 20 L12 9.5 L11 20 L10.6 21.5 H5.4 L5 20 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M6 5 H18" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M5.2 19.6 H10.8" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M13.2 19.6 H18.8" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M11 5 L10.6 7.4" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M13 5 L13.4 7.4" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/></svg></span></span><b>Jogging friza</b><small>Talles S M L</small><strong>$15.500</strong></div>
+    </div>
+    <span class="verped oculto"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304z"/><path d="M9 11v-5a3 3 0 0 1 6 0v5"/></svg>Ver mi pedido · $156.000</span></div><div class="vista vw" data-v="wa" data-m="wa">
+    <div class="wcab"><i class="ini">S</i><span><b>Sol Indumentaria</b><small>en línea</small></span></div>
+    <div class="wchat"><div class="msg oculto"><p>Hola! Te hago este pedido desde tu tienda:</p><p><b>Buzo canguro Negro 5M 3L</b></p><p>Total aprox.: $156.000</p><small>9:41</small></div></div></div>
+  
+  <div class="velo"></div><div class="hj s-prenda"><p class="ht">Buzo canguro<i class="cx"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></i></p>
+    <div class="pf"><span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#22242b" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5.5 L5 7 L3 11 L2.5 19.5 H5 L6 12.5 V21.5 H18 V12.5 L19 19.5 H21.5 L21 11 L19 7 L15 5.5 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M8.5 7 C8 4 9.6 2 12 2 C14.4 2 16 4 15.5 7 C14.5 8.4 13.3 9 12 9 C10.7 9 9.5 8.4 8.5 7 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M10 6.4 C10.5 7.3 11.2 7.7 12 7.7 C12.8 7.7 13.5 7.3 14 6.4" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M8.5 15.5 H15.5 L16.5 19 H7.5 Z" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M6 20 H18" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M10.6 9 V11.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M13.4 9 V11.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/></svg></span><span><b>$19.500</b><small>Negro</small></span></div>
+    <small class="lb">¿Cuántas de cada talle?</small>
+    <div class="steps"><span class="stp st-s"><small>S</small><i class="men">−</i><b>0</b><i class="mas">+</i></span><span class="stp st-m"><small>M</small><i class="men">−</i><b>0</b><i class="mas">+</i></span><span class="stp st-l"><small>L</small><i class="men">−</i><b>0</b><i class="mas">+</i></span><span class="stp st-xl"><small>XL</small><i class="men">−</i><b>0</b><i class="mas">+</i></span></div>
+    <span class="bt agregar" style="--c:var(--tienda)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304z"/><path d="M9 11v-5a3 3 0 0 1 6 0v5"/></svg>Agregar al pedido</span></div><div class="hj s-carrito"><p class="ht">Tu pedido<i class="cx"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></i></p>
+    <div class="renglon"><span class="prenda"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#22242b" stroke-linejoin="round" stroke-linecap="round"><path d="M9 5.5 L5 7 L3 11 L2.5 19.5 H5 L6 12.5 V21.5 H18 V12.5 L19 19.5 H21.5 L21 11 L19 7 L15 5.5 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M8.5 7 C8 4 9.6 2 12 2 C14.4 2 16 4 15.5 7 C14.5 8.4 13.3 9 12 9 C10.7 9 9.5 8.4 8.5 7 Z" stroke="rgba(0,0,0,.18)" stroke-width="1"/><path d="M10 6.4 C10.5 7.3 11.2 7.7 12 7.7 C12.8 7.7 13.5 7.3 14 6.4" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M8.5 15.5 H15.5 L16.5 19 H7.5 Z" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M6 20 H18" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M10.6 9 V11.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/><path d="M13.4 9 V11.5" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="1"/></svg></span><b>Buzo canguro Negro</b><small>5 M · 3 L</small></div>
+    <div class="total"><small>Total aproximado</small><b>$156.000</b></div>
+    <span class="bt wa" style="--c:#1fa855"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9"/><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1"/></svg>Mandar por WhatsApp</span></div>
+  <div class="aviso"></div><div class="foco"></div><div class="dedo"></div><div class="home"></div>
+</div></div></div>
+    </div>
+    <ol class="pasos grupo-pasos on" data-demo="tienda" style="--c:var(--tienda)"><li class="on"><span class="n">1</span><span><b>Mandás tu link</b><small>Por WhatsApp, Instagram o TikTok.</small></span></li><li><span class="n">2</span><span><b>Tu cliente arma el pedido</b><small>Prendas, colores y talles.</small></span></li><li><span class="n">3</span><span><b>Te llega por WhatsApp</b><small>Ya armado, con el total.</small></span></li></ol>
   </div>
 </section>
 
@@ -709,6 +778,10 @@ const GUION={
     x.soltar();await x.esp(300);await x.tap('.s-contar .guardar','Guardá');x.cerrar('.s-contar');const nb=x.q('.f-buzo .nb');nb.textContent='12';nb.parentNode.classList.remove('rojo');x.q('.f-buzo').style.setProperty('--f','var(--borde)');x.q('.f-buzo .chip').className='chip verde';x.q('.f-buzo .chip').textContent='Hay';x.aviso('Buzo canguro: hay 25');await x.esp(1800)},
   taller:async x=>{x.ver('ventas');x.paso(0);await x.esp(700);await x.tap('.f-moda','Abrí el pedido');x.abrir('.s-ficha');await x.esp(700);x.paso(1);await x.tap('.s-ficha .mandar','Tocá Mandar');x.cerrar('.s-ficha');x.abrir('.s-mandar');await x.esp(800);await x.tap('.s-mandar .mandar','Confirmá');x.cerrar('.s-mandar');
     x.ver('taller');await x.esp(300);x.mostrar('.vista[data-v=taller] .nuevo');x.aviso('Moda Sur: va para el taller');x.paso(2);await x.esp(1800);await x.tap('.vista[data-v=taller] .nuevo .red','Cuando vuelve, Listo');x.q('.vista[data-v=taller] .nuevo').classList.add('lista');x.aviso('Lista · Moda Sur pasó a Entregar');await x.esp(1800)},
+  tienda:async x=>{x.ver('tienda');x.paso(0);await x.esp(1300);x.paso(1);await x.tap('.tc-buzo','Tu cliente elige una prenda');x.abrir('.s-prenda');await x.esp(650);
+    for(const [c,n,t] of [['.st-m','5','¿Cuántas del M?'],['.st-l','3','Y del L']]){await x.tap(c+' .mas',t);x.q(c).classList.add('cambio');await x.escribir(c+' b',n,150)}
+    await x.tap('.s-prenda .agregar','Lo suma al pedido');x.cerrar('.s-prenda');x.mostrar('.verped');x.mostrar('.nbol');await x.esp(900);
+    await x.tap('.verped','Mira su pedido');x.abrir('.s-carrito');x.paso(2);await x.esp(700);await x.tap('.s-carrito .wa','Te lo manda por WhatsApp');x.cerrar('.s-carrito');x.ver('wa');await x.esp(500);x.mostrar('.msg');await x.esp(900);x.aviso('Te llegó un pedido de $156.000');await x.esp(2200)},
   cobrar:async x=>{x.ver('entregar');x.paso(0);await x.esp(700);await x.tap('.f-moda','Abrí el pedido');x.abrir('.s-ficha');await x.esp(700);await x.tap('.s-ficha .cobrar','Tocá Cobrar');x.cerrar('.s-ficha');x.abrir('.s-cobrar');x.paso(1);await x.esp(650);
     await x.mirar('.monto','Poné cuánto te dio');await x.escribir('.monto b','195.000',120);await x.tap('.fo.ef','¿Efectivo o transferencia?');x.q('.fo.ef').classList.add('on');x.paso(2);await x.esp(400);await x.tap('.s-cobrar .guardar','Guardá');x.cerrar('.s-cobrar');x.ver('caja');await x.esp(350);x.mostrar('.vista[data-v=caja] .nuevo');x.q('.sb').textContent='$380.000';x.aviso('Entró $195.000 de Moda Sur');await x.esp(1800)},
 };
@@ -733,16 +806,18 @@ M.hero=motor(document.getElementById('cel-hero'),GUION.hero);
 const ORDEN=['pedido','contar','taller','cobrar'];
 function siguiente(k){const b=document.querySelector('.pe[data-demo="'+ORDEN[(ORDEN.indexOf(k)+1)%ORDEN.length]+'"]');b&&b.click()}
 ORDEN.forEach(k=>M[k]=motor(document.getElementById('cel-'+k),GUION[k],pasoDe(k),()=>siguiente(k)));
+M.tienda=motor(document.getElementById('cel-tienda'),GUION.tienda,pasoDe('tienda'));
 $$('.pant').forEach(p=>{const v=p.querySelector('.vista');v&&v.classList.add('on')});
 let activa='pedido';const vis={};
-function actualizar(){if(RM)return;M.hero[vis.hero?'start':'stop']();['pedido','contar','taller','cobrar'].forEach(k=>M[k][vis.como&&k===activa?'start':'stop']())}
+function actualizar(){if(RM)return;M.hero[vis.hero?'start':'stop']();M.tienda[vis.tienda?'start':'stop']();['pedido','contar','taller','cobrar'].forEach(k=>M[k][vis.como&&k===activa?'start':'stop']())}
 const io2=new IntersectionObserver(es=>{es.forEach(e=>vis[e.target.dataset.mira]=e.isIntersecting);actualizar()},{threshold:.35});
 document.getElementById('inicio').dataset.mira='hero';document.getElementById('como').dataset.mira='como';
-io2.observe(document.getElementById('inicio'));io2.observe(document.getElementById('como'));
+document.getElementById('tienda').dataset.mira='tienda';
+io2.observe(document.getElementById('inicio'));io2.observe(document.getElementById('como'));io2.observe(document.getElementById('tienda'));
 $$('.pe').forEach(b=>b.addEventListener('click',()=>{activa=b.dataset.demo;document.getElementById('como').style.setProperty('--cc',b.style.getPropertyValue('--c'));
   $$('.pe').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});
-  $$('.escena>.celw').forEach(c=>c.classList.toggle('on',c.dataset.demo===activa));
-  $$('.grupo-pasos').forEach(o=>o.classList.toggle('on',o.dataset.demo===activa));
+  $$('#como .escena>.celw').forEach(c=>c.classList.toggle('on',c.dataset.demo===activa));
+  $$('#como .grupo-pasos').forEach(o=>o.classList.toggle('on',o.dataset.demo===activa));
   pasoDe(activa)(0);M[activa].stop();actualizar()}));
 </script>
 </body>

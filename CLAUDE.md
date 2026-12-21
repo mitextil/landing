@@ -4,13 +4,13 @@
 - Después de cada cambio, correr:
   - `node scripts/capturas.mjs 360x800 320x600 360x640 390x844 1366x720 1440x810 1280x650`: nada cortado ni de
     costado, y cada tramo entra entero en la pantalla. Mirar las capturas de `shots/`.
-  - `node scripts/demos.mjs`: las 4 demos del celular llegan al final sin errores.
+  - `node scripts/demos.mjs`: las 4 demos del celular y la de la tienda llegan al final sin errores.
   - `node scripts/calculadora.mjs`: las cuentas cambian y el número de Precios es el mismo.
   - Los tres usan el Playwright de `c:\proyectos\agendajuridica`.
 - **El scroll va de tramo en tramo** (scroll-snap). Cada sección (`.sl`) entra entera en una pantalla, con aire
   arriba y abajo (`--aire`). Si algo no entra, se acorta el texto o se esconde lo secundario en pantallas bajas;
   nunca se deja una sección más alta que la pantalla.
-- **Orden de secciones:** inicio (celular) → calculadora → demos (celular) → precios → cómo arrancás → final.
+- **Orden de secciones:** inicio (celular) → calculadora → demos (celular) → precios → tu tienda (celular) → cómo arrancás → final.
   Se alterna celular / sin celular para que no aparezca el teléfono en dos tramos seguidos.
 - **Cada texto en una sola línea.** La letra se achica sola hasta 60% (`una()` en el JS, lista `UNA`). Si un texto
   nuevo puede no entrar, sumarlo a `UNA` y al chequeo de `capturas.mjs`.
@@ -41,3 +41,7 @@
   `build.mjs` la copia también a `../mitextil/public/fonts/` para `demo.html`. `vercel.json` la cachea un año.
 - Las pruebas sirven la carpeta por http (`scripts/servidor.mjs`): por file:// el navegador bloquea la letra.
 - En Cómo se usa, al terminar una demo pasa sola a la siguiente (`siguiente()`); `demo.html` (una sola) se repite.
+- **Tu tienda** (`#tienda`): el celular muestra lo que ve el cliente en `tienda.mitextil.com/<negocio>` (sin la barra de
+  la app) y el pedido que llega por WhatsApp. El negocio de la demo es inventado (`TIENDA`): nunca el nombre de un
+  cliente real. Si cambia la tienda en la app (`src/pages/TiendaPublica.jsx`), actualizar `V.tienda`, `H.prenda` y
+  `H.carrito`. Las pestañas de Cómo se usa solo tocan su sección (`#como ...`).
