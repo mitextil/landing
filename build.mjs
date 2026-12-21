@@ -425,7 +425,7 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 .tp b{display:block;font-size:18px}.tp small{display:block;color:var(--suave);font-size:15px;line-height:1.4}
 .tp .nn{font-size:13px;font-weight:800;color:var(--c);letter-spacing:.08em}
 /* calculadora */
-.cuenta{background:color-mix(in srgb,var(--ventas) 11%,#fff)}.cuenta .k{color:var(--ventas)}
+.cuenta{background:color-mix(in srgb,var(--clientes) 11%,#fff)}.cuenta .k{color:var(--clientes)}
 .cuenta .in{display:grid;gap:18px;justify-items:center;text-align:center}
 .calc{display:flex;flex-direction:column;gap:14px;width:100%;max-width:460px;text-align:left}
 .cin{display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--borde)}
@@ -532,7 +532,7 @@ const html = `<!DOCTYPE html>
 <body>
 <header class="top">
   <a class="logo" href="/">mi<span>Textil</span></a>
-  <nav aria-label="Secciones"><a href="#como">Cómo se usa</a><a href="#cuenta">Calculadora</a><a href="#precios">Precios</a></nav>
+  <nav aria-label="Secciones"><a href="#cuenta">Calculadora</a><a href="#como">Cómo se usa</a><a href="#precios">Precios</a></nav>
   <a class="cta chica" href="${APP}">Probar gratis</a>
 </header>
 <main>
@@ -550,19 +550,6 @@ const html = `<!DOCTYPE html>
   </div>
 </section>
 
-<section class="sl como" id="como">
-  <div class="in">
-    <div class="cab2"><h2 class="rv"><span class="ln">Mirá algunas funciones</span></h2></div>
-    <div class="pest rv" style="--d:.14s" role="tablist" aria-label="Qué querés hacer">
-      ${DEMOS.map((d, i) => `<button class="pe${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" data-demo="${d.k}" style="--c:var(--${d.c})"><i>${ic(d.icono)}</i><span class="lg">${d.t}</span><span class="cr">${d.corto}</span></button>`).join('')}
-    </div>
-    <div class="escena rv" style="--d:.2s">
-      ${DEMOS.map((d, i) => celular({ id: 'cel-' + d.k, ...d.cel, f: '0.5', fd: '0.8' }).replace('class="celw"', `class="celw${i === 0 ? ' on' : ''}" data-demo="${d.k}"`)).join('')}
-    </div>
-    ${DEMOS.map(pasosHTML).join('')}
-  </div>
-</section>
-
 <section class="sl cuenta" id="cuenta">
   <div class="in">
     <div><span class="k rv">Calculadora</span><h2 class="rv" style="--d:.08s"><span class="ln">¿Cuánto estás perdiendo?</span></h2></div>
@@ -574,6 +561,19 @@ const html = `<!DOCTYPE html>
         <a class="cta" href="#precios">Ver cuánto cuesta</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sl como" id="como">
+  <div class="in">
+    <div class="cab2"><h2 class="rv"><span class="ln">Mirá algunas funciones</span></h2></div>
+    <div class="pest rv" style="--d:.14s" role="tablist" aria-label="Qué querés hacer">
+      ${DEMOS.map((d, i) => `<button class="pe${i === 0 ? ' on' : ''}" role="tab" aria-selected="${i === 0}" data-demo="${d.k}" style="--c:var(--${d.c})"><i>${ic(d.icono)}</i><span class="lg">${d.t}</span><span class="cr">${d.corto}</span></button>`).join('')}
+    </div>
+    <div class="escena rv" style="--d:.2s">
+      ${DEMOS.map((d, i) => celular({ id: 'cel-' + d.k, ...d.cel, f: '0.5', fd: '0.8' }).replace('class="celw"', `class="celw${i === 0 ? ' on' : ''}" data-demo="${d.k}"`)).join('')}
+    </div>
+    ${DEMOS.map(pasosHTML).join('')}
   </div>
 </section>
 

@@ -234,7 +234,7 @@ transition:opacity .35s,--fx .7s var(--curva),--fy .7s var(--curva),--fw .7s var
 .tp b{display:block;font-size:18px}.tp small{display:block;color:var(--suave);font-size:15px;line-height:1.4}
 .tp .nn{font-size:13px;font-weight:800;color:var(--c);letter-spacing:.08em}
 /* calculadora */
-.cuenta{background:color-mix(in srgb,var(--ventas) 11%,#fff)}.cuenta .k{color:var(--ventas)}
+.cuenta{background:color-mix(in srgb,var(--clientes) 11%,#fff)}.cuenta .k{color:var(--clientes)}
 .cuenta .in{display:grid;gap:18px;justify-items:center;text-align:center}
 .calc{display:flex;flex-direction:column;gap:14px;width:100%;max-width:460px;text-align:left}
 .cin{display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--borde)}
@@ -322,7 +322,7 @@ h1{font-size:clamp(30px,8.4vw,46px)}h2{font-size:clamp(23px,6.3vw,34px)}
 <body>
 <header class="top">
   <a class="logo" href="/">mi<span>Textil</span></a>
-  <nav aria-label="Secciones"><a href="#como">Cómo se usa</a><a href="#cuenta">Calculadora</a><a href="#precios">Precios</a></nav>
+  <nav aria-label="Secciones"><a href="#cuenta">Calculadora</a><a href="#como">Cómo se usa</a><a href="#precios">Precios</a></nav>
   <a class="cta chica" href="https://app.mitextil.com">Probar gratis</a>
 </header>
 <main>
@@ -398,6 +398,20 @@ h1{font-size:clamp(30px,8.4vw,46px)}h2{font-size:clamp(23px,6.3vw,34px)}
   <div class="velo"></div>
   <div class="aviso"></div><div class="foco"></div><div class="dedo"></div><div class="home"></div>
 </div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sl cuenta" id="cuenta">
+  <div class="in">
+    <div><span class="k rv">Calculadora</span><h2 class="rv" style="--d:.08s"><span class="ln">¿Cuánto estás perdiendo?</span></h2></div>
+    <div class="calc rv" style="--d:.14s">
+      <div class="cin"><div class="pq" style="--c:var(--ventas)"><span class="hl" id="l-ped"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 12h.01"/><path d="M13 12h2"/><path d="M9 16h.01"/><path d="M13 16h2"/></svg></i>Pedidos por semana</span><div class="opc" role="group" aria-labelledby="l-ped" data-q="ped" style="--c:var(--ventas)"><button class="opq" type="button" aria-pressed="false" data-v="6">Hasta 10</button><button class="opq on" type="button" aria-pressed="true" data-v="20">10 a 30</button><button class="opq" type="button" aria-pressed="false" data-v="45">30 a 60</button><button class="opq" type="button" aria-pressed="false" data-v="70">Más de 60</button></div></div><div class="pq" style="--c:var(--caja)"><span class="hl" id="l-val"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2z"/><path d="M12 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2"/></svg></i>Lo que vale un pedido</span><div class="opc" role="group" aria-labelledby="l-val" data-q="val" style="--c:var(--caja)"><button class="opq" type="button" aria-pressed="false" data-v="100000">$100 mil</button><button class="opq on" type="button" aria-pressed="true" data-v="250000">$250 mil</button><button class="opq" type="button" aria-pressed="false" data-v="500000">$500 mil</button><button class="opq" type="button" aria-pressed="false" data-v="1000000">$1 millón</button></div></div><div class="pq" style="--c:var(--clientes)"><span class="hl" id="l-per"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg></i>Personas en la fábrica</span><div class="opc" role="group" aria-labelledby="l-per" data-q="per" style="--c:var(--clientes)"><button class="opq" type="button" aria-pressed="false" data-v="1">Solo yo</button><button class="opq on" type="button" aria-pressed="true" data-v="3">2 a 5</button><button class="opq" type="button" aria-pressed="false" data-v="8">6 a 10</button><button class="opq" type="button" aria-pressed="false" data-v="12">Más de 10</button></div></div></div>
+      <div class="res" aria-live="polite">
+        <div class="rnum"><span class="big">≈ <span data-k="plata">$590.000</span></span><span class="lb">perdés por mes</span></div>
+        <div class="rh"><span class="hs">≈ <span data-k="horas">28 h</span></span><span class="lb">por mes, buscando y contando</span></div>
+        <a class="cta" href="#precios">Ver cuánto cuesta</a>
+      </div>
     </div>
   </div>
 </section>
@@ -575,20 +589,6 @@ h1{font-size:clamp(30px,8.4vw,46px)}h2{font-size:clamp(23px,6.3vw,34px)}
 </div></div></div>
     </div>
     <ol class="pasos grupo-pasos on" data-demo="pedido" style="--c:var(--ventas)"><li class="on"><span class="n">1</span><span><b>Tocás +</b><small>El botón rojo de abajo.</small></span></li><li><span class="n">2</span><span><b>Elegís quién y qué</b><small>El cliente y las prendas.</small></span></li><li><span class="n">3</span><span><b>Guardás</b><small>Queda en Ventas.</small></span></li></ol><ol class="pasos grupo-pasos" data-demo="contar" style="--c:var(--stock)"><li class="on"><span class="n">1</span><span><b>Tocás Contar</b><small>En Stock, abajo.</small></span></li><li><span class="n">2</span><span><b>Elegís la prenda</b><small>Se ve dibujada.</small></span></li><li><span class="n">3</span><span><b>Escribís cuántas hay</b><small>Talle por talle.</small></span></li></ol><ol class="pasos grupo-pasos" data-demo="taller" style="--c:var(--taller)"><li class="on"><span class="n">1</span><span><b>Abrís el pedido</b><small>El que hay que fabricar.</small></span></li><li><span class="n">2</span><span><b>Tocás Mandar</b><small>Las prendas ya están puestas.</small></span></li><li><span class="n">3</span><span><b>Cuando vuelve, Listo</b><small>Pasa solo a Entregar.</small></span></li></ol><ol class="pasos grupo-pasos" data-demo="cobrar" style="--c:var(--caja)"><li class="on"><span class="n">1</span><span><b>Abrís el pedido</b><small>En Entregar.</small></span></li><li><span class="n">2</span><span><b>Ponés cuánto te dio</b><small>Efectivo o transferencia.</small></span></li><li><span class="n">3</span><span><b>Entra a la Caja</b><small>Y baja lo que te debe.</small></span></li></ol>
-  </div>
-</section>
-
-<section class="sl cuenta" id="cuenta">
-  <div class="in">
-    <div><span class="k rv">Calculadora</span><h2 class="rv" style="--d:.08s"><span class="ln">¿Cuánto estás perdiendo?</span></h2></div>
-    <div class="calc rv" style="--d:.14s">
-      <div class="cin"><div class="pq" style="--c:var(--ventas)"><span class="hl" id="l-ped"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 12h.01"/><path d="M13 12h2"/><path d="M9 16h.01"/><path d="M13 16h2"/></svg></i>Pedidos por semana</span><div class="opc" role="group" aria-labelledby="l-ped" data-q="ped" style="--c:var(--ventas)"><button class="opq" type="button" aria-pressed="false" data-v="6">Hasta 10</button><button class="opq on" type="button" aria-pressed="true" data-v="20">10 a 30</button><button class="opq" type="button" aria-pressed="false" data-v="45">30 a 60</button><button class="opq" type="button" aria-pressed="false" data-v="70">Más de 60</button></div></div><div class="pq" style="--c:var(--caja)"><span class="hl" id="l-val"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2z"/><path d="M12 14a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2"/></svg></i>Lo que vale un pedido</span><div class="opc" role="group" aria-labelledby="l-val" data-q="val" style="--c:var(--caja)"><button class="opq" type="button" aria-pressed="false" data-v="100000">$100 mil</button><button class="opq on" type="button" aria-pressed="true" data-v="250000">$250 mil</button><button class="opq" type="button" aria-pressed="false" data-v="500000">$500 mil</button><button class="opq" type="button" aria-pressed="false" data-v="1000000">$1 millón</button></div></div><div class="pq" style="--c:var(--clientes)"><span class="hl" id="l-per"><i><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/></svg></i>Personas en la fábrica</span><div class="opc" role="group" aria-labelledby="l-per" data-q="per" style="--c:var(--clientes)"><button class="opq" type="button" aria-pressed="false" data-v="1">Solo yo</button><button class="opq on" type="button" aria-pressed="true" data-v="3">2 a 5</button><button class="opq" type="button" aria-pressed="false" data-v="8">6 a 10</button><button class="opq" type="button" aria-pressed="false" data-v="12">Más de 10</button></div></div></div>
-      <div class="res" aria-live="polite">
-        <div class="rnum"><span class="big">≈ <span data-k="plata">$590.000</span></span><span class="lb">perdés por mes</span></div>
-        <div class="rh"><span class="hs">≈ <span data-k="horas">28 h</span></span><span class="lb">por mes, buscando y contando</span></div>
-        <a class="cta" href="#precios">Ver cuánto cuesta</a>
-      </div>
-    </div>
   </div>
 </section>
 

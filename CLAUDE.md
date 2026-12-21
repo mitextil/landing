@@ -10,6 +10,8 @@
 - **El scroll va de tramo en tramo** (scroll-snap). Cada sección (`.sl`) entra entera en una pantalla, con aire
   arriba y abajo (`--aire`). Si algo no entra, se acorta el texto o se esconde lo secundario en pantallas bajas;
   nunca se deja una sección más alta que la pantalla.
+- **Orden de secciones:** inicio (celular) → calculadora → demos (celular) → precios → cómo arrancás → final.
+  Se alterna celular / sin celular para que no aparezca el teléfono en dos tramos seguidos.
 - **Cada texto en una sola línea.** La letra se achica sola hasta 60% (`una()` en el JS, lista `UNA`). Si un texto
   nuevo puede no entrar, sumarlo a `UNA` y al chequeo de `capturas.mjs`.
 - El celular muestra la app de verdad (mismos colores por sección que `app.mitextil.com`). Si la app cambia una
