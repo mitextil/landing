@@ -868,5 +868,72 @@ writeFileSync(new URL('./demo.html', import.meta.url), demo)
 const APP_PUBLIC = new URL('../mitextil/public/', import.meta.url)
 // la letra va en el mismo sitio (sin pedírsela a Google: dos conexiones menos al abrir); demo.html la usa en la app
 if (existsSync(APP_PUBLIC)) { writeFileSync(new URL('demo.html', APP_PUBLIC), demo); mkdirSync(new URL('fonts/', APP_PUBLIC), { recursive: true }); copyFileSync(new URL('./fonts/dm-sans.woff2', import.meta.url), new URL('fonts/dm-sans.woff2', APP_PUBLIC)) }
+// ── video.html: la página que graba scripts/videos.mjs (un video de "cómo se usa" por tarea, 1080×1920).
+// No se publica (.vercelignore). Es la misma demo que la landing y que la app: si cambia una demo, se vuelve
+// a correr build.mjs y scripts/videos.mjs. Arriba la tarea, al medio el celular, abajo los pasos; al final, la placa.
+const VIDEOS = [
+  ...DEMOS.map(d => ({ k: d.k, t: d.t, c: d.c, icono: d.icono, pasos: d.pasos, cel: d.cel })),
+  { k: 'tienda', t: 'Que te pidan por tu tienda', c: 'tienda', icono: 'tienda', pasos: TIENDA_PASOS.pasos,
+    cel: { vistas: [V.tienda(), V.wa()], hojas: [H.prenda(), H.carrito()], conBarra: false } },
+]
+const video = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>miTextil | Video</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>${CSS.replace(/\n\s*/g, '\n').trim()}
+html,body{height:100%;margin:0;scroll-snap-type:none;overflow:hidden}
+body{background:color-mix(in srgb,var(--c) 13%,#fff)}
+.vv{height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:96px 56px 80px;gap:36px}
+.vc{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;width:100%}
+.vc .logo{font-size:50px;color:var(--tinta)}
+.vc .k{margin:0;font-size:26px;color:var(--c)}
+.vc h1{display:flex;align-items:center;justify-content:center;gap:24px;margin:0;font-size:76px;line-height:1.05;letter-spacing:-.02em;white-space:nowrap;max-width:100%}
+.vc h1 .ln{white-space:nowrap;overflow:hidden}
+.vc h1 i{width:104px;height:104px;border-radius:30px;display:grid;place-items:center;background:var(--c);color:#fff;flex:none;box-shadow:0 22px 44px -22px var(--c)}.vc h1 i .ic{width:56px;height:56px}
+.vv .escena{flex:1;min-height:0;width:100%;display:grid;place-items:center}
+.vv .celw{display:none}.vv .celw.on{display:block}
+.vv .grupo-pasos{display:none!important}.vv .grupo-pasos.on{display:grid!important;max-width:900px;gap:12px}
+.vv .pasos li{display:grid;padding:22px 32px;border-radius:36px}.vv .pasos li:not(.on){opacity:.5}
+.vv .pasos b{font-size:40px}.vv .pasos small{font-size:30px}.vv .pasos .n{width:72px;height:72px;font-size:34px}.vv .pasos li{gap:26px}
+.vv .globo{max-width:none;padding:16px 26px;border-radius:24px}.vv .globo b{font-size:32px}
+.vv .globo::after{width:20px;height:20px;margin-left:-10px}.vv .globo.arriba::after{bottom:-10px}.vv .globo.abajo::after{top:-10px}
+.placa{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#262b3d 0%,#11141d 62%,#0a0c12 100%);opacity:0;transition:opacity .6s}
+.placa.on{opacity:1}.placa .logo{font-size:120px}.placa p{margin:0;font-size:48px;font-weight:700;color:rgba(244,241,234,.8)}.placa b{font-size:40px;color:#fff;letter-spacing:.01em}
+</style>
+</head>
+<body>
+<main class="vv">
+  <div class="vc"><a class="logo">mi<span>Textil</span></a><span class="k">Cómo se usa</span>${VIDEOS.map(v => `<h1 data-video="${v.k}" style="--c:var(--${v.c});display:none"><i>${ic(v.icono)}</i><span class="ln">${v.t}</span></h1>`).join('')}</div>
+  <div class="escena">${VIDEOS.map(v => celular({ id: 'cel-' + v.k, ...v.cel }).replace('class="celw"', 'class="celw" data-demo="' + v.k + '"')).join('')}</div>
+  ${VIDEOS.map(v => pasosHTML({ k: v.k, c: v.c, pasos: v.pasos })).join('')}
+</main>
+<div class="placa"><a class="logo">mi<span>Textil</span></a><p>Así de fácil.</p><b>app.mitextil.com</b></div>
+<script>${BASE}
+${MOTOR}
+const COLOR=${JSON.stringify(Object.fromEntries(VIDEOS.map(v => [v.k, v.c])))};
+const K=COLOR[location.hash.slice(1)]?location.hash.slice(1):'pedido';
+document.body.style.setProperty('--c','var(--'+COLOR[K]+')');
+$$('h1[data-video]').forEach(h=>h.style.display=h.dataset.video===K?'flex':'none');
+$$('.vv .celw').forEach(c=>c.classList.toggle('on',c.dataset.demo===K));$$('.grupo-pasos').forEach(o=>o.classList.toggle('on',o.dataset.demo===K));
+$$('.pant').forEach(p=>{const v=p.querySelector('.vista');v&&v.classList.add('on')});
+const OL=document.querySelector('.grupo-pasos.on');
+function paso(i){$$('li',OL).forEach((l,j)=>l.classList.toggle('on',j===i));una(OL)}
+function fit(){const c=document.querySelector('.vv .celw.on'),e=document.querySelector('.vv .escena');c.style.setProperty('--s','.3');const s=Math.max(.3,Math.min(3,(e.clientHeight-8)/650,(innerWidth-112)/320));c.style.setProperty('--s',s.toFixed(3))}
+function acomodar(){una();fit()}
+acomodar();addEventListener('resize',acomodar);
+$$('.hr').forEach(e=>e.textContent='9:41');
+// una sola vez: la demo, la placa y listo (el que graba espera window.TERMINO)
+const M=motor(document.getElementById('cel-'+K),GUION[K],paso,()=>{document.querySelector('.placa').classList.add('on');setTimeout(()=>{window.TERMINO=true},2600)});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{acomodar();paso(0);window.LISTO=true;window.empezar=()=>setTimeout(()=>M.start(),1200)});
+</script>
+</body>
+</html>`
+writeFileSync(new URL('./video.html', import.meta.url), video)
+console.log('video.html', (video.length / 1024).toFixed(1), 'KB')
 console.log('demo.html', (demo.length / 1024).toFixed(1), 'KB', existsSync(APP_PUBLIC) ? '(también en la app)' : '')
 console.log('index.html', (html.length / 1024).toFixed(1), 'KB')

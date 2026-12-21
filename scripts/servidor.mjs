@@ -6,7 +6,7 @@ const TIPOS = { '.html': 'text/html; charset=utf-8', '.woff2': 'font/woff2', '.j
 export async function servir(dir = process.cwd()) {
   const srv = createServer(async (req, res) => {
     const ruta = decodeURIComponent(new URL(req.url, 'http://x').pathname)
-    try { const f = join(dir, ruta === '/' ? 'index.html' : ruta); res.writeHead(200, { 'content-type': TIPOS[extname(f)] || 'application/octet-stream' }); res.end(await readFile(f)) }
+    try { const f = join(dir, ruta === '/' ? 'index.html' : ruta), cuerpo = await readFile(f); res.writeHead(200, { 'content-type': TIPOS[extname(f)] || 'application/octet-stream' }); res.end(cuerpo) }
     catch { res.writeHead(404); res.end() }
   })
   await new Promise(ok => srv.listen(0, '127.0.0.1', ok))

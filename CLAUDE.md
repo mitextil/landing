@@ -23,6 +23,9 @@
 - En celular la letra va más chica (bloque `@media (max-width:959px)` "minimalista"): no agrandarla.
 - **`demo.html`** es una demo sola (`#pedido`, `#contar`, `#taller`, `#cobrar`) que la app muestra en "Así se hace".
   `build.mjs` la copia también a `../mitextil/public/demo.html`: si cambia una demo, hay que subir también la app.
+- **`video.html`** es la misma demo armada para grabar (1080×1920, título arriba, pasos abajo, placa final). No se publica.
+  `node scripts/videos.mjs [pedido contar taller cobrar tienda]` deja un MP4 por tarea en `videos/` (fuera de git; usa ffmpeg).
+  Si cambia una demo, se vuelven a grabar.
 - **La calculadora** usa supuestos prudentes, comentados en `build.mjs`:
   - pierde el 2% de lo que vende;
   - 15 minutos por persona por día;
