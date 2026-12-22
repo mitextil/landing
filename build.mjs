@@ -98,7 +98,7 @@ const V = {
     </div></div>`,
   ventas: (conNuevo) => `<div class="vista" data-v="ventas" data-m="ventas">
     ${cab('Ventas', { num: 13, marca: 'ventas' })}
-    ${tabs([['Fabricar', 3, 1, 'taller'], ['Entregar', 2, 0, 'verde'], ['Clientes', 5, 0, 'clientes']])}
+    ${tabs([['Fabricar', 3, 1, 'taller'], ['Entregar', 2, 0, 'verde'], ['Escribirles', 5, 0, 'clientes']])}
     <div class="hoja">
       ${conNuevo ? fila({ cls: 'nuevo oculto', franja: 'ventas', nombre: 'Moda Sur', sub: '10 u. · Buzo canguro Negro', chip: 'Falta $195.000', cuando: 'nuevo', cuandoT: 'suave', accion: 'Listo' }) : ''}
       ${fila({ cls: 'f-moda', franja: 'ventas', nombre: conNuevo ? 'Textiles del Once' : 'Moda Sur', sub: conNuevo ? '15 u. · Campera inflable' : '10 u. · Buzo canguro Negro', chip: conNuevo ? 'Falta $275.000' : 'Falta $195.000', cuando: 'hoy', accion: 'Listo' })}
@@ -107,14 +107,14 @@ const V = {
     </div></div>`,
   entregar: () => `<div class="vista" data-v="entregar" data-m="ventas">
     ${cab('Ventas', { num: 13, marca: 'ventas' })}
-    ${tabs([['Fabricar', 3, 0, 'taller'], ['Entregar', 2, 1, 'verde'], ['Clientes', 5, 0, 'clientes']])}
+    ${tabs([['Fabricar', 3, 0, 'taller'], ['Entregar', 2, 1, 'verde'], ['Escribirles', 5, 0, 'clientes']])}
     <div class="hoja">
       ${fila({ cls: 'f-moda', franja: 'ventas', nombre: 'Moda Sur', sub: '10 u. · Buzo canguro Negro', chip: 'Debe $195.000', cuando: 'hoy', accion: 'Entregar', icono: 'camion', accionT: 'verdeacc' })}
       ${fila({ franja: 'borde', nombre: 'Local La Ganga', sub: '8 u. · Remera oversize', chip: 'Pagado', chipT: 'verde', accion: 'Entregar', icono: 'camion', accionT: 'verdeacc' })}
     </div></div>`,
   stock: () => `<div class="vista" data-v="stock" data-m="stock">
     ${cab('Stock', { accion: `<span class="hb">${ic('entro')}Entró</span>`, marca: 'caja2' })}
-    ${tabs([['Qué hay', 8, 1, 'stock'], ['Productos', 3, 0, 'stock'], ['Saldos', 0, 0, 'stock']])}
+    ${tabs([['Qué hay', 8, 1, 'stock'], ['Prendas', 3, 0, 'stock'], ['Saldos', 0, 0, 'stock']])}
     <div class="hoja">
       <div class="busca"><span class="bx">${ic('buscar')}</span><span class="rep">${ic('alerta')}Para reponer 2</span></div>
       ${fila({ cls: 'f-buzo', franja: 'sem-rojo', izq: remera(NEGRO, 'M', 'buzo'), nombre: 'Buzo canguro friza', chip: 'Falta', cuando: 'Negro · M · Taller', cuandoT: 'suave', accion: '' }).replace('</div></div>', `</div><span class="num rojo"><b class="nb">0</b><small>quedan</small></span></div>`)}
@@ -158,12 +158,25 @@ V.wa = () => `<div class="vista vw" data-v="wa" data-m="wa">
     <div class="wcab"><i class="ini">S</i><span><b>${TIENDA}</b><small>en línea</small></span></div>
     <div class="wchat"><div class="msg oculto"><p>Hola! Te hago este pedido desde tu tienda:</p><p><b>Buzo canguro Negro 5M 3L</b></p><p>Total aprox.: $156.000</p><small>${'9:41'}</small></div></div></div>`
 
+// Caja después de un gasto: a dónde fue la plata (src/pages/Caja.jsx, Resumen).
+V.gasto = () => `<div class="vista" data-v="gasto" data-m="caja">
+    ${cab('Caja', { marca: 'caja' })}
+    ${tabs([['Resumen', null, 1, 'caja'], ['Movimientos', null, 0, 'caja'], ['En qué', null, 0, 'caja']])}
+    <div class="hoja">
+      <div class="saldo"><small>Te quedó en diciembre</small><b class="sb">$525.500</b><small class="suave">¿A dónde fue la plata?</small>
+        <span class="barg"><i class="bg-tela" style="--w:30%;background:#2f6fae"></i><i style="--w:22%;background:#e07b39"></i><i style="--w:15%;background:#1aa39a"></i><i style="--w:33%;background:#1f7a45"></i></span>
+        <span class="leyg"><em style="--c:#2f6fae">Tela <b class="tela-n">$560.000</b></em><em style="--c:#e07b39">Taller $310.000</em></span></div>
+      ${fila({ cls: 'nuevo oculto', franja: 'rojo', nombre: '− $120.000', sub: 'Tela / materia prima · hoy' })}
+      ${fila({ franja: 'rojo', nombre: '− $310.000', sub: 'Mano de obra · ayer' })}
+      ${fila({ franja: 'caja', nombre: '+ $185.000', sub: 'Textiles del Once · ayer' })}
+    </div></div>`
+
 // Hojas que suben desde abajo, como en la app.
 const H = {
   menu: () => `<div class="hj s-menu"><p class="ht">¿Qué hacés?</p><div class="ops">
     <span class="op op-ped" style="--c:var(--ventas)"><i>${ic('ventas')}</i>Pedido</span>
     <span class="op" style="--c:var(--caja)"><i>${ic('entro')}</i>Cobré</span>
-    <span class="op" style="--c:var(--rojo)"><i>${ic('salio')}</i>Gasté</span></div></div>`,
+    <span class="op op-gas" style="--c:var(--rojo)"><i>${ic('salio')}</i>Gasté</span></div></div>`,
   pedido: () => `<div class="hj s-ped"><p class="ht">Pedido nuevo<i class="cx">${ic('x')}</i></p>
     <small class="lb">¿Quién?</small><span class="campo f-cli" data-ph="Nombre del cliente"></span>
     <small class="lb">¿Qué lleva?</small>
@@ -204,6 +217,17 @@ const H = {
     <div class="formas"><span class="fo ef">Efectivo</span><span class="fo">Transferencia</span></div>
     <span class="bt guardar" style="--c:var(--caja)">${ic('check')}Guardar</span></div>`,
 }
+
+// Salió plata (src/components/CargarPlata.jsx): cuánto y en qué. Y Entregar (Pedidos.jsx): ¿te pagó?
+H.gasto = () => `<div class="hj s-gasto"><p class="ht">Salió plata<i class="cx">${ic('x')}</i></p>
+    <small class="lb">¿Cuánto?</small><div class="monto rojo">$<b></b></div>
+    <small class="lb">¿En qué?</small>
+    <div class="formas cuatro"><span class="fo fo-tela">Tela</span><span class="fo">Insumos</span><span class="fo">Mano de obra</span><span class="fo">Alquiler</span></div>
+    <span class="bt guardar" style="--c:var(--rojo)">${ic('check')}Guardar</span></div>`
+H.entregar = () => `<div class="hj s-entregar"><p class="ht">Entregar a Moda Sur<i class="cx">${ic('x')}</i></p>
+    <div class="falta"><small>Falta cobrar</small><b>$195.000</b></div>
+    <span class="bt pago" style="--c:var(--verde)">Me pagó $195.000</span>
+    <span class="bt claro debe">Me queda debiendo</span></div>`
 
 const celular = ({ id, vistas, hojas = [], f = '0.62', fd = '0.78', conBarra = true }) => `
 <div class="celw" data-f="${f}" data-fd="${fd}"><div class="cel" id="${id}"><div class="pant" data-m="hoy">
@@ -397,6 +421,12 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 .tc.cambio{background:#e8f1fa;box-shadow:0 0 0 2px var(--stock)}
 .monto{display:flex;align-items:baseline;justify-content:center;gap:2px;height:60px;border-radius:16px;background:#edf6f0;color:var(--caja);font-size:30px;font-weight:800;--mod:var(--caja)}
 .monto b{font-weight:800}
+.monto.rojo{background:#fdecea;color:var(--rojo);--mod:var(--rojo)}
+.cuatro .fo{background:#f5f4f0;color:var(--tinta)}.cuatro .fo.on{background:var(--tinta);color:#fff}
+.falta{padding:12px 16px;border-radius:16px;background:#fff1ef;color:#8a2f26}.falta small{display:block;font-size:12px}.falta b{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.fila.sale{animation:sale .7s var(--curva) forwards}@keyframes sale{to{opacity:0;transform:translateX(60%);height:0;margin:0;padding:0}}
+.barg{display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px;margin:4px 0 2px}.barg i{width:var(--w);transition:width .9s var(--curva)}
+.leyg{display:flex;gap:12px;font-size:11px;color:var(--suave)}.leyg em{font-style:normal;display:flex;align-items:center;gap:4px}.leyg em::before{content:'';width:8px;height:8px;border-radius:3px;background:var(--c)}.leyg b{color:var(--tinta)}
 .formas{display:grid;grid-template-columns:1fr 1fr;gap:7px}.fo{display:grid;place-items:center;height:40px;border-radius:99px;background:#edf6f0;color:var(--caja);font-weight:800;font-size:13.5px;transition:background .3s,color .3s}.fo.on{background:var(--caja);color:#fff}
 .aviso{position:absolute;left:12px;right:12px;bottom:80px;z-index:15;padding:13px 15px;border-radius:15px;background:var(--tinta);color:#fff;font-weight:700;font-size:13.5px;white-space:nowrap;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(14px);transition:opacity .35s,transform .45s var(--curva)}
 .aviso.on{opacity:1;transform:none}
@@ -461,7 +491,7 @@ small.rojo,.rojo{color:#b3261e!important}small.ambart{color:#7a5600!important}sm
 .tfoto{display:grid;place-items:center;aspect-ratio:1/1.05;border-radius:14px;background:#f1e6ec;margin-bottom:5px}
 .tfoto .prenda{width:100%;height:100%;background:none}.tfoto .prenda svg{width:64%;height:64%}
 .tcard b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden}.tcard small{font-size:10.5px;color:var(--suave);white-space:nowrap}.tcard strong{font-size:13.5px;font-weight:800}
-.verped{position:absolute;left:12px;right:12px;bottom:22px;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:16px;background:var(--tinta);color:#fff;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);transition:transform .2s}.verped .ic{width:18px;height:18px}
+.verped{position:absolute;left:12px;right:12px;bottom:22px;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:16px;background:var(--tinta);color:#fff;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);transition:transform .2s}.verped .ic{width:18px;height:18px}.verped.oculto{display:none}
 .pf{display:flex;align-items:center;gap:10px}.pf .prenda{width:56px;height:56px;border-radius:16px;background:#f1e6ec}.pf .prenda svg{width:40px;height:40px}.pf b{display:block;font-size:19px;font-weight:800}.pf small{font-size:12px;color:var(--suave);font-weight:700}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .stp{display:flex;align-items:center;gap:6px;height:46px;padding:0 6px 0 12px;border-radius:14px;box-shadow:0 0 0 1px var(--borde);transition:box-shadow .3s,background .3s}
@@ -779,6 +809,13 @@ const GUION={
     for(const [c,n,t] of [['.st-m','5','¿Cuántas del M?'],['.st-l','3','Y del L']]){await x.tap(c+' .mas',t);x.q(c).classList.add('cambio');await x.escribir(c+' b',n,150)}
     await x.tap('.s-prenda .agregar','Lo suma al pedido');x.cerrar('.s-prenda');x.mostrar('.verped');x.mostrar('.nbol');await x.esp(900);
     await x.tap('.verped','Mira su pedido');x.abrir('.s-carrito');x.paso(2);await x.esp(700);await x.tap('.s-carrito .wa','Te lo manda por WhatsApp');x.cerrar('.s-carrito');x.ver('wa');await x.esp(500);x.mostrar('.msg');await x.esp(900);x.aviso('Te llegó un pedido de $156.000');await x.esp(2200)},
+  gaste:async x=>{x.ver('hoy');x.paso(0);await x.esp(700);await x.tap('.b-mas .masb','Tocá +');x.abrir('.s-menu');await x.esp(650);await x.tap('.op-gas','Elegí Gasté');x.cerrar('.s-menu');x.abrir('.s-gasto');x.paso(1);await x.esp(650);
+    await x.mirar('.s-gasto .monto','¿Cuánto salió?');await x.escribir('.s-gasto .monto b','120.000',120);await x.tap('.fo-tela','¿En qué? Tela');x.q('.fo-tela').classList.add('on');x.paso(2);await x.esp(400);
+    await x.tap('.s-gasto .guardar','Guardá');x.cerrar('.s-gasto');x.ver('gasto');await x.esp(350);x.mostrar('.vista[data-v=gasto] .nuevo');x.q('.vista[data-v=gasto] .sb').textContent='$405.500';x.q('.bg-tela').style.setProperty('--w','40%');x.q('.tela-n').textContent='$680.000';x.aviso('Salió $120.000 en Tela');await x.esp(2200)},
+  entregar:async x=>{x.ver('entregar');x.paso(0);await x.esp(900);await x.tap('.vista[data-v=entregar] .f-moda .red','Tocá Entregar');x.abrir('.s-entregar');x.paso(1);await x.esp(650);
+    await x.mirar('.s-entregar .falta','Te avisa si te debe');await x.esp(300);await x.tap('.s-entregar .pago','¿Te pagó? Tocá');x.cerrar('.s-entregar');await x.esp(300);x.q('.vista[data-v=entregar] .f-moda').classList.add('sale');x.aviso('Entregado a Moda Sur');x.paso(2);await x.esp(1700);
+    x.ver('stock');const nb=x.q('.f-buzo .nb');nb.parentNode.classList.remove('rojo');x.q('.f-buzo .chip').className='chip verde';x.q('.f-buzo .chip').textContent='Hay';nb.textContent='22';await x.esp(700);
+    await x.mirar('.f-buzo .num','Baja del stock solo');for(let n=21;n>=12;n--){nb.textContent=String(n);await x.esp(70)}x.soltar();x.aviso('Buzo canguro: quedan 12');await x.esp(2000)},
   cobrar:async x=>{x.ver('entregar');x.paso(0);await x.esp(700);await x.tap('.f-moda','Abrí el pedido');x.abrir('.s-ficha');await x.esp(700);await x.tap('.s-ficha .cobrar','Tocá Cobrar');x.cerrar('.s-ficha');x.abrir('.s-cobrar');x.paso(1);await x.esp(650);
     await x.mirar('.monto','Poné cuánto te dio');await x.escribir('.monto b','195.000',120);await x.tap('.fo.ef','¿Efectivo o transferencia?');x.q('.fo.ef').classList.add('on');x.paso(2);await x.esp(400);await x.tap('.s-cobrar .guardar','Guardá');x.cerrar('.s-cobrar');x.ver('caja');await x.esp(350);x.mostrar('.vista[data-v=caja] .nuevo');x.q('.sb').textContent='$380.000';x.aviso('Entró $195.000 de Moda Sur');await x.esp(1800)},
 };
@@ -873,6 +910,12 @@ if (existsSync(APP_PUBLIC)) { writeFileSync(new URL('demo.html', APP_PUBLIC), de
 // a correr build.mjs y scripts/videos.mjs. Arriba la tarea, al medio el celular, abajo los pasos; al final, la placa.
 const VIDEOS = [
   ...DEMOS.map(d => ({ k: d.k, t: d.t, c: d.c, icono: d.icono, pasos: d.pasos, cel: d.cel })),
+  { k: 'entregar', t: 'Entregar', c: 'verde', icono: 'camion',
+    pasos: [['Tocás Entregar', 'En Ventas, el pedido listo.'], ['¿Te pagó?', 'Si te debe, queda anotado.'], ['Baja del stock solo', 'Sin contar de nuevo.']],
+    cel: { vistas: [V.entregar(), V.stock()], hojas: [H.entregar()] } },
+  { k: 'gaste', t: 'Anotar un gasto', c: 'rojo', icono: 'salio',
+    pasos: [['Tocás +', 'El botón rojo de abajo.'], ['Cuánto y en qué', 'Tela, taller, alquiler…'], ['Ves a dónde va la plata', 'En Caja, por cosa.']],
+    cel: { vistas: [V.hoy(), V.gasto()], hojas: [H.menu(), H.gasto()] } },
   { k: 'tienda', t: 'Que te pidan por tu tienda', c: 'tienda', icono: 'tienda', pasos: TIENDA_PASOS.pasos,
     cel: { vistas: [V.tienda(), V.wa()], hojas: [H.prenda(), H.carrito()], conBarra: false } },
 ]
@@ -934,6 +977,185 @@ const M=motor(document.getElementById('cel-'+K),GUION[K],paso,()=>{document.quer
 </body>
 </html>`
 writeFileSync(new URL('./video.html', import.meta.url), video)
+// ── tiktok.html: los 3 videos para vender (docs/TIKTOK.md en la app). No se publica (.vercelignore).
+// Cada uno: el gancho (texto gigante que entra en 3D + objetos que se mueven), el dolor, el celular con la app de
+// verdad haciendo lo suyo y el cierre. `node scripts/tiktok.mjs` los graba a 1080×1920 con música.
+// Clientes: los de la vista "Te deben" (inventados, como todos los de la landing).
+V.deben = () => `<div class="vista" data-v="deben" data-m="clientes">
+    ${cab('Clientes', { num: 4, marca: 'usuarios' })}
+    ${tabs([['Todos', 4, 1, 'clientes'], ['Compraron', 4, 0, 'clientes'], ['Preguntaron', 0, 0, 'clientes']])}
+    <div class="hoja">
+      <div class="saldo"><small>Te deben</small><b class="sb" style="color:var(--rojo)">$1.200.000</b></div>
+      ${fila({ cls: 'f-marta', franja: 'rojo', nombre: 'Marta Gómez', chip: 'Debe $340.000', cuando: 'hace 4 meses', accion: 'Cobrar', icono: 'wa', accionT: 'verdeacc' })}
+      ${fila({ franja: 'rojo', nombre: 'Mayorista El Abasto', chip: 'Debe $420.000', cuando: 'hace 1 mes', cuandoT: 'suave', accion: 'Cobrar', icono: 'wa', accionT: 'verdeacc' })}
+      ${fila({ franja: 'rojo', nombre: 'Local La Ganga', chip: 'Debe $275.000', cuando: 'hace 2 semanas', cuandoT: 'suave', accion: 'Cobrar', icono: 'wa', accionT: 'verdeacc' })}
+      ${fila({ franja: 'rojo', nombre: 'Textiles del Once', chip: 'Debe $165.000', cuando: 'esta semana', cuandoT: 'suave', accion: 'Cobrar', icono: 'wa', accionT: 'verdeacc' })}
+    </div></div>`
+V.wacob = () => `<div class="vista vw" data-v="wacob" data-m="wa">
+    <div class="wcab"><i class="ini">M</i><span><b>Marta Gómez</b><small>en línea</small></span></div>
+    <div class="wchat"><div class="msg yo oculto"><p class="tx"></p><small>9:41 ✓✓</small></div></div></div>`
+
+const BILLETES = Array.from({ length: 14 }, (_, i) => {
+  const a = (i * 137.5) % 360, r = 700 + (i % 4) * 160
+  return `<span class="billete" style="--x:${Math.round(Math.cos(a * Math.PI / 180) * r)}px;--y:${Math.round(Math.sin(a * Math.PI / 180) * r - 300)}px;--z:${200 + (i % 5) * 160}px;--r:${(i % 2 ? 1 : -1) * (180 + i * 40)}deg;--d:${(i * 0.07).toFixed(2)}s"><b>$</b></span>`
+}).join('')
+const RENGLONES = ['Marta — $340 (agosto)', 'Abasto debe 420 mil', 'Ganga: 275, seña?', 'Once 165 — ¿pagó?', 'Celina taller 50 u.', 'Flores mañana??']
+const HOJAS = [0, 1, 2, 3].map(i => `<span class="pg" style="--d:${(0.9 + i * 0.45).toFixed(2)}s">${RENGLONES.slice(i % 3, i % 3 + 4).map(t => `<i>${t}</i>`).join('')}</span>`).join('')
+const NOTIS = [['Cliente nuevo', '¿Precio por mayor?'], ['Sofi', '🎤 Audio (0:48)'], ['Local Flores', 'Quiero 20 buzos M'], ['+54 9 11 …', '¿Hacen envíos?'], ['Rocío', '¿Tenés en negro?'], ['Grupo Feria', 'Juan: jaja'], ['Moda Sur', 'Pasame el catálogo'], ['+54 9 351 …', 'Hola, info'], ['Mayorista', '50 remeras L'], ['Lu', '¿Sigue el precio?']]
+const TIKTOKS = [
+  { k: 'plata', c: 'caja', titulo: 'Sabé a dónde va cada peso', cel: { vistas: [V.gasto(), V.hoy()], hojas: [H.menu(), H.gasto()] },
+    gancho: [['Vendiste', ''], ['$3.000.000', 'l-gr l-ve l-cuenta'], ['este mes.', '']], pregunta: '¿Y dónde están?',
+    dolor: ['Tela. El taller. El flete.', 'Lo que sacaste vos.', 'Nadie sabe. Ni vos.'],
+    escena: `<div class="billetes">${BILLETES}</div>` },
+  { k: 'cuaderno', c: 'clientes', titulo: 'Cobrá lo que es tuyo', cel: { vistas: [V.deben(), V.wacob()] },
+    gancho: [['Este cuaderno', ''], ['tiene $1.200.000', 'l-gr l-ro'], ['que te deben.', '']], pregunta: '¿Quién? ¿Desde cuándo?',
+    dolor: ['La seña, ¿cuánto era?', 'Ella dice que te pagó.', 'Y vos no te acordás.'],
+    escena: `<div class="cuaderno"><span class="tapa"></span>${HOJAS}</div>` },
+  { k: 'mensajes', c: 'tienda', titulo: 'Que te pidan sin preguntar', cel: { vistas: [V.tienda(), V.wa()], hojas: [H.prenda(), H.carrito()], conBarra: false },
+    gancho: [['87 mensajes', 'l-gr'], ['sin leer.', '']], pregunta: '3 eran pedidos.',
+    dolor: ['"¿Precio?" "¿Hay en M?"', 'Audios. Stickers. Grupos.', 'Y el pedido se pierde.'],
+    escena: `<div class="notis"><span class="contador"><b>0</b></span>${NOTIS.map(([n, t], i) => `<span class="noti" style="--i:${i}"><i>${ic('wa')}</i><span><b>${n}</b><small>${t}</small></span></span>`).join('')}</div>` },
+]
+const tiktok = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>miTextil | TikTok</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>${CSS.replace(/\n\s*/g, '\n').trim()}
+html,body{height:100%;margin:0;scroll-snap-type:none;overflow:hidden}
+body{background:radial-gradient(130% 90% at 50% 10%,color-mix(in srgb,var(--c) 38%,#1a1d29) 0%,#11141d 58%,#07080c 100%)}
+.tk{position:fixed;inset:0;overflow:hidden;perspective:1400px;color:#fff;font-family:inherit}
+.esc-gancho{justify-content:flex-start!important;padding-top:230px!important}
+.esc{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:0 70px;box-sizing:border-box}
+.esc.on{display:flex}
+.lin{max-width:940px;font-size:104px;font-weight:800;line-height:1.02;letter-spacing:-.035em;white-space:nowrap}
+.lin.l-gr{font-size:150px}.lin.l-ve{color:#5fe39a}.lin.l-ro{color:#ff6b61}
+.w{display:block;opacity:0;transform:translateY(80px) rotateX(-80deg) scale(.9);transform-origin:50% 100%;transition:opacity .4s,transform .75s cubic-bezier(.2,1.1,.3,1.15)}
+.w.on{opacity:1;transform:none}.w.va{opacity:0;transform:translateY(-120px) rotateX(70deg);transition:opacity .35s,transform .5s ease-in}
+.preg{font-size:96px;font-weight:800;color:var(--amar,#ffd36b);letter-spacing:-.03em;opacity:0;transform:scale(.4) rotate(-6deg);transition:opacity .3s,transform .6s cubic-bezier(.2,1.4,.3,1)}
+.preg.on{opacity:1;transform:none}
+.dolor{display:flex;flex-direction:column;gap:30px}
+.dolor .w{font-size:78px;font-weight:700;letter-spacing:-.02em;color:rgba(255,255,255,.92);white-space:nowrap}
+.dolor .w:last-child{color:#ff8a80;font-weight:800}
+.tiembla{animation:tiembla .5s}@keyframes tiembla{20%{transform:translateX(-14px) rotate(-1deg)}40%{transform:translateX(12px) rotate(1deg)}60%{transform:translateX(-8px)}80%{transform:translateX(5px)}}
+/* billetes que se van volando */
+.billetes{position:absolute;left:50%;top:70%;transform-style:preserve-3d}
+.billete{position:absolute;left:-130px;top:-60px;width:260px;height:124px;border-radius:16px;background:linear-gradient(135deg,#59c487,#1f7a45 70%);box-shadow:inset 0 0 0 6px rgba(255,255,255,.25),0 30px 60px -20px rgba(0,0,0,.6);display:grid;place-items:center;opacity:0}
+.billete b{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:54px;color:#fff}
+.vuelan .billete{animation:vuela 2.2s cubic-bezier(.3,.1,.2,1) var(--d) forwards}
+@keyframes vuela{0%{opacity:0;transform:translate3d(0,120px,0) rotateX(60deg) scale(.6)}15%{opacity:1;transform:translate3d(0,0,80px) rotateX(10deg)}100%{opacity:0;transform:translate3d(var(--x),var(--y),var(--z)) rotateX(var(--r)) rotateY(var(--r)) rotateZ(calc(var(--r)/3))}}
+/* el cuaderno en 3D, con las hojas que pasan */
+.cuaderno{position:absolute;left:50%;top:72%;width:560px;height:720px;margin:-360px 0 0 -280px;transform-style:preserve-3d;transform:rotateX(38deg) rotateZ(-8deg);opacity:0;transition:opacity .5s,transform 1s cubic-bezier(.2,1,.3,1)}
+.cuaderno.on{opacity:1;transform:rotateX(28deg) rotateZ(-4deg)}
+.tapa{position:absolute;inset:-14px -14px -14px -30px;border-radius:18px;background:linear-gradient(135deg,#3b2a6b,#241848);box-shadow:0 60px 90px -30px #000;transform:translateZ(-6px)}
+.pg{position:absolute;inset:0;border-radius:6px 14px 14px 6px;background:#fbf8ef repeating-linear-gradient(transparent 0 58px,#c8d6ea 58px 61px);transform-origin:0 50%;display:flex;flex-direction:column;gap:5px;padding:70px 34px 0 76px;box-sizing:border-box;box-shadow:inset 40px 0 0 -38px #e8a0a0}
+.pg i{font-style:normal;font-family:'Segoe Print','Comic Sans MS',cursive;font-size:38px;color:#2a3a8f;height:56px;line-height:56px;white-space:nowrap;transform:rotate(-1.5deg)}
+.pg i:nth-child(2){text-decoration:line-through;color:#7a2a2a}
+.cuaderno.pasa .pg{animation:pasa 1s cubic-bezier(.4,0,.2,1) var(--d) forwards}
+@keyframes pasa{to{transform:rotateY(-172deg);filter:brightness(.7)}}
+/* las notificaciones que no paran */
+.notis{position:absolute;left:50%;top:44%;width:860px;margin-left:-430px;height:1300px}
+.noti{position:absolute;left:0;right:0;top:calc(var(--i) * 118px);display:flex;align-items:center;gap:22px;padding:22px 28px;border-radius:30px;background:rgba(255,255,255,.95);color:#111;box-shadow:0 26px 50px -24px #000;opacity:0;transform:translateY(-140px) scale(.9) rotateX(-40deg)}
+.noti i{width:72px;height:72px;border-radius:20px;background:#25d366;color:#fff;display:grid;place-items:center;flex:none}.noti i .ic{width:42px;height:42px}
+.noti b{display:block;font-size:34px;text-align:left}.noti small{display:block;font-size:30px;color:#555;text-align:left;white-space:nowrap}
+.llueven .noti{animation:llueve .5s cubic-bezier(.2,1.2,.3,1) calc(var(--i) * .22s) forwards}
+@keyframes llueve{to{opacity:1;transform:none}}
+.contador{position:absolute;right:-30px;top:-110px;width:150px;height:150px;border-radius:50%;background:#ff3b30;display:grid;place-items:center;font-size:70px;font-weight:800;color:#fff;box-shadow:0 20px 40px -14px #ff3b30;z-index:2;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.5,.3,1)}
+.llueven .contador{transform:scale(1)}
+.atenua{opacity:.18;filter:blur(3px);transition:opacity .6s,filter .6s}
+/* la app */
+.esc-app{justify-content:flex-start;padding-top:96px;gap:34px}
+.esc-app .con{font-size:44px;font-weight:700;color:rgba(255,255,255,.7);letter-spacing:.02em}
+.esc-app .con b{color:#fff}
+.esc-app h2{margin:0;font-size:84px;font-weight:800;letter-spacing:-.03em;line-height:1.02;white-space:nowrap}
+.esc-app .celw{--s:2.3;transform:rotateY(32deg) rotateX(14deg) translateZ(-500px);opacity:0;transition:transform 1.1s cubic-bezier(.2,1,.3,1),opacity .5s}
+.esc-app .celw.entra3d{transform:none;opacity:1}
+.tk .pasos{display:none!important}
+.tk .globo{max-width:none;padding:16px 26px;border-radius:24px}.tk .globo b{font-size:32px}
+.tk .globo::after{width:20px;height:20px;margin-left:-10px}.tk .globo.arriba::after{bottom:-10px}.tk .globo.abajo::after{top:-10px}
+.msg.yo .tx{white-space:normal;max-width:250px;margin:0 0 4px}
+.barg.cero i{width:0!important}
+/* el cierre */
+.esc-fin{gap:34px;justify-content:flex-end;padding-bottom:330px}
+.esc-fin .logo{font-size:150px;opacity:0;transform:scale(.6);transition:opacity .5s,transform .9s cubic-bezier(.2,1.4,.3,1)}
+.esc-fin .logo.on{opacity:1;transform:none}
+.esc-fin .f-cta{font-size:76px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.esc-fin .f-url{font-size:64px;font-weight:800;padding:26px 54px;border-radius:999px;background:#fff;color:#11141d}
+.esc-fin .orbita{position:absolute;left:0;right:0;top:0;height:52%;pointer-events:none;transform-style:preserve-3d}
+.esc-fin .orbita i{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:34px;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 26px 50px -20px #000;animation:orbita 6s linear infinite;animation-delay:calc(var(--n) * -1s)}
+.esc-fin .orbita i .ic{width:64px;height:64px}
+@keyframes orbita{from{transform:rotateY(0) translateZ(400px) rotateY(0) rotateX(-8deg)}to{transform:rotateY(360deg) translateZ(400px) rotateY(-360deg) rotateX(-8deg)}}
+</style>
+</head>
+<body>
+<main class="tk">
+${TIKTOKS.map(t => `<div class="tt" data-tt="${t.k}" style="display:none;--c:var(--${t.c})">
+  <section class="esc esc-gancho">${t.escena}${t.gancho.map(([x, c]) => `<span class="w lin ${c}">${x}</span>`).join('')}<span class="preg">${t.pregunta}</span></section>
+  <section class="esc esc-dolor"><div class="dolor">${t.dolor.map(x => `<span class="w">${x}</span>`).join('')}</div></section>
+  <section class="esc esc-app"><span class="con">Con <b>miTextil</b></span><h2>${t.titulo}</h2>
+    ${celular({ id: 'cel-' + t.k, ...t.cel }).replace('class="celw"', 'class="celw" data-demo="' + t.k + '"')}
+    ${pasosHTML({ k: t.k, c: t.c, pasos: [['', '']] })}</section>
+</div>`).join('')}
+  <section class="esc esc-fin"><div class="orbita">${['ventas', 'contar', 'maquina', 'caja', 'usuarios', 'tienda'].map((n, i) => `<i style="--n:${i};--c:var(--${['ventas', 'stock', 'taller', 'caja', 'clientes', 'tienda'][i]})">${ic(n)}</i>`).join('')}</div>
+    <a class="logo">mi<span>Textil</span></a><span class="w f-cta">Probalo 30 días gratis</span><span class="w f-url">mitextil.com</span></section>
+</main>
+<script>${BASE}
+${MOTOR}
+const K=${JSON.stringify(TIKTOKS.map(t => t.k))}.includes(location.hash.slice(1))?location.hash.slice(1):'plata';
+const TT=document.querySelector('.tt[data-tt="'+K+'"]');TT.style.display='block';document.body.style.setProperty('--c',TT.style.getPropertyValue('--c'));
+$$('.pant').forEach(p=>{const v=p.querySelector('.vista');v&&v.classList.add('on')});
+$$('.hr').forEach(e=>e.textContent='9:41');
+const esp=ms=>new Promise(ok=>setTimeout(ok,ms));
+const esc=s=>{$$('.esc').forEach(e=>e.classList.remove('on'));const e=(s==='.esc-fin'?document:TT).querySelector(s);e.classList.add('on');return e};
+function ajustar(){$$('.lin,.preg,.dolor .w,.esc-app h2,.f-cta').forEach(e=>{e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>940&&f>40){f-=4;e.style.fontSize=f+'px'}})}
+async function palabras(e,ms=420){for(const w of $$('.w',e)){w.classList.add('on');await esp(ms)}}
+function contar(el,a,b,ms,pre='$'){const t0=performance.now();return new Promise(ok=>{const f=n=>{const q=Math.min(1,(n-t0)/ms),v=Math.round(a+(b-a)*(1-Math.pow(1-q,3)));el.textContent=pre+v.toLocaleString('es-AR');q<1?requestAnimationFrame(f):ok()};requestAnimationFrame(f)})}
+// lo que hace la app en cada video (con el mismo motor y los mismos globos que la landing)
+const APP={
+  plata:async x=>{x.ver('gasto');const bg=x.q('.barg');bg.classList.add('cero');await x.esp(900);bg.classList.remove('cero');await x.esp(1000);
+    await x.mirar('.vista[data-v=gasto] .saldo','A dónde fue cada peso');await x.esp(1200);x.soltar();
+    await x.tap('.b-mas .masb','Gastaste? Tocá +');x.abrir('.s-menu');await x.esp(450);await x.tap('.op-gas');x.cerrar('.s-menu');x.abrir('.s-gasto');await x.esp(450);
+    await x.escribir('.s-gasto .monto b','120.000',70);await x.tap('.fo-tela','¿En qué? Tela');x.q('.fo-tela').classList.add('on');await x.tap('.s-gasto .guardar');x.cerrar('.s-gasto');
+    await x.esp(300);x.mostrar('.vista[data-v=gasto] .nuevo');x.q('.vista[data-v=gasto] .sb').textContent='$405.500';x.q('.bg-tela').style.setProperty('--w','40%');x.q('.tela-n').textContent='$680.000';x.aviso('Salió $120.000 en Tela');await x.esp(1600)},
+  cuaderno:async x=>{x.ver('deben');await x.esp(900);await x.mirar('.vista[data-v=deben] .saldo','Quién te debe, y cuánto');await x.esp(900);
+    await x.mirar('.f-marta .chip','Marta: hace 4 meses');await x.esp(700);await x.tap('.f-marta .red','Un toque: WhatsApp');x.ver('wacob');await x.esp(500);x.mostrar('.msg.yo');
+    await x.escribir('.msg.yo .tx','Hola Marta! Te escribo por los $340.000 que quedaron del pedido 🙂',38);await x.esp(400);x.aviso('Cobrale sin vueltas');await x.esp(1800)},
+  mensajes:async x=>{x.ver('tienda');await x.esp(900);await x.tap('.tc-buzo','Tu cliente elige');x.abrir('.s-prenda');await x.esp(450);
+    for(const [c,n] of [['.st-m','5'],['.st-l','3']]){await x.tap(c+' .mas');x.q(c).classList.add('cambio');x.q(c+' b').textContent=n}
+    await x.tap('.s-prenda .agregar','Arma su pedido solo');x.cerrar('.s-prenda');x.mostrar('.verped');x.mostrar('.nbol');await x.esp(600);
+    await x.tap('.verped');x.abrir('.s-carrito');await x.esp(500);await x.tap('.s-carrito .wa','Y te lo manda');x.cerrar('.s-carrito');x.ver('wa');await x.esp(400);x.mostrar('.msg');await x.esp(700);x.aviso('Pedido de $156.000, ya armado');await x.esp(1900)},
+};
+async function correr(){
+  // 1) el gancho
+  const g=esc('.esc-gancho');await esp(300);
+  const ws=$$('.w',g);
+  for(const w of ws){w.classList.add('on');if(w.classList.contains('l-cuenta'))await contar(w,0,3000000,1100);await esp(520)}
+  if(K==='plata'){g.querySelector('.billetes').classList.add('vuelan')}
+  if(K==='cuaderno'){const c=g.querySelector('.cuaderno');c.classList.add('on');await esp(400);c.classList.add('pasa')}
+  if(K==='mensajes'){const n=g.querySelector('.notis');n.classList.add('llueven');contar(n.querySelector('.contador b'),0,87,2400,'').then(()=>{n.querySelector('.contador b').textContent='87'});n.querySelector('.contador b').textContent='0'}
+  await esp(K==='plata'?700:1100);ws.forEach(w=>{w.classList.remove('on');w.classList.add('va')});
+  if(K!=='plata')g.querySelector('.cuaderno,.notis').classList.add('atenua');
+  await esp(450);const p=g.querySelector('.preg');p.classList.add('on');await esp(1500);
+  // 2) el dolor
+  const d=esc('.esc-dolor');await esp(200);await palabras(d,650);d.querySelector('.dolor').classList.add('tiembla');await esp(1100);
+  // 3) la app
+  const a=esc('.esc-app');const cw=a.querySelector('.celw');cw.style.setProperty('--s','2.3');await esp(80);cw.classList.add('entra3d');await esp(1000);
+  await new Promise(ok=>{const M=motor(document.getElementById('cel-'+K),APP[K],null,ok);M.start()});
+  // 4) el cierre
+  const f=esc('.esc-fin');f.querySelector('.logo').classList.add('on');await esp(500);await palabras(f,500);await esp(2600);
+  window.TERMINO=true;
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{$$('.esc,.tt').forEach(e=>e.dataset.d=e.style.display);$$('.esc').forEach(e=>e.classList.add('on'));ajustar();$$('.esc').forEach(e=>e.classList.remove('on'));window.LISTO=true;window.empezar=()=>setTimeout(correr,300)});
+</script>
+</body>
+</html>`
+writeFileSync(new URL('./tiktok.html', import.meta.url), tiktok)
+console.log('tiktok.html', (tiktok.length / 1024).toFixed(1), 'KB')
+
 console.log('video.html', (video.length / 1024).toFixed(1), 'KB')
 console.log('demo.html', (demo.length / 1024).toFixed(1), 'KB', existsSync(APP_PUBLIC) ? '(también en la app)' : '')
 console.log('index.html', (html.length / 1024).toFixed(1), 'KB')

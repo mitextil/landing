@@ -1,13 +1,15 @@
-// Videos de "cómo se usa": node scripts/videos.mjs [pedido contar taller cobrar tienda]
+// Videos de "cómo se usa": node scripts/videos.mjs [pedido contar taller cobrar tienda entregar gaste] [--sin-musica]
 // Graba video.html (la misma demo de la landing) a 1080×1920 y deja un MP4 por tarea en videos/.
 // Captura con el screencast de Chrome (más nítido que el video de Playwright) y arma 30 cuadros por segundo con ffmpeg.
 import { createRequire } from 'node:module'
 import { spawn } from 'node:child_process'
-import { mkdirSync, statSync } from 'node:fs'
+import { mkdirSync, statSync, writeFileSync, rmSync } from 'node:fs'
+import { musica } from './musica.mjs'
 import { servir } from './servidor.mjs'
 const { chromium } = createRequire('C:/proyectos/agendajuridica/package.json')('playwright')
-const TODAS = ['pedido', 'contar', 'taller', 'cobrar', 'tienda']
-const NOMBRE = { pedido: '1-anotar-un-pedido', contar: '2-contar-el-stock', taller: '3-mandar-al-taller', cobrar: '4-cobrar', tienda: '5-tu-tienda' }
+const TODAS = ['pedido', 'contar', 'taller', 'cobrar', 'tienda', 'entregar', 'gaste']
+const NOMBRE = { pedido: '1-anotar-un-pedido', contar: '2-contar-el-stock', taller: '3-mandar-al-taller', cobrar: '4-cobrar', tienda: '5-tu-tienda', entregar: '6-entregar', gaste: '7-anotar-un-gasto' }
+const CON_MUSICA = !process.argv.includes('--sin-musica')
 const elegidas = process.argv.slice(2).filter(k => TODAS.includes(k))
 const BASE = await servir()
 mkdirSync('videos', { recursive: true })
@@ -31,7 +33,11 @@ for (const k of elegidas.length ? elegidas : TODAS) {
   // cuadros a 30 por segundo: en cada instante, el último que mandó Chrome (si no cambió nada, repite)
   const t0 = cuadros[0].t, fin = cuadros.at(-1).t - t0 + 0.4, fps = 30
   const sal = 'videos/' + NOMBRE[k] + '.mp4'
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
+  // la música (scripts/musica.mjs, hecha acá): dura lo mismo que el video y termina con fundido
+  const wav = 'videos/.' + k + '.wav'
+  if (CON_MUSICA) writeFileSync(wav, musica(fin, 'alegre'))
+  const audio = CON_MUSICA ? ['-i', wav, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '160k', '-filter:a', 'volume=0.8', '-shortest'] : []
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-', ...audio,
     '-vf', 'scale=1080:1920,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-r', String(fps), '-movflags', '+faststart', sal], { stdio: ['pipe', 'inherit', 'inherit'] })
   let j = 0
   for (let n = 0; n * (1 / fps) <= fin; n++) {
@@ -41,6 +47,7 @@ for (const k of elegidas.length ? elegidas : TODAS) {
   }
   ff.stdin.end()
   const codigo = await new Promise(ok => ff.on('close', ok))
+  if (CON_MUSICA) rmSync(wav, { force: true })
   console.log(k, codigo === 0 ? 'OK' : 'ffmpeg falló', sal, fin.toFixed(1) + ' s', cuadros.length + ' cuadros', codigo === 0 ? (statSync(sal).size / 1e6).toFixed(1) + ' MB' : '')
 }
 await b.close()
